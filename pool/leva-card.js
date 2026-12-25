@@ -29,6 +29,9 @@
     "bulb": ["...yyyy...","..yyyyyy..",".yyywwyyy.",".yywyyyyy.",".yyyyyyyy.","..yyyyyy..","...yyyy...","...aaaa...","...aaaa...","....aa...."],
     "crew": ["..........","..ss...ss.",".ssss.ssss",".ssss.ssss","..ss...ss.",".pppp.vvvv","pppppvvvvv","pppppvvvvv","pppppvvvvv",".........."],
     "tball": ["...hhhh...","..hhhhhw..",".hhhhhwhh.","hhhhhwhhhh","hhhhwhhhhh","hhhwhhhhhh","hhwhhhhhhh",".whhhhhhh.","..hhhhhh..","...hhhh..."],
+    "crown": ["..........","y...yy...y","yy..yy..yy","yyyyyyyyyy","yyyyyyyyyy","ypyycyypyy","yyyyyyyyyy","oooooooooo","yyyyyyyyyy",".........."],
+    "court": ["yyyywRRRRR","yyyywRRRRR","ykyywRRRRR","yyyywRRRRR","wwwwwwwwww","ggggwbbbbb","ggggwbbbbb","ggggwbbbbb","ggggwbbbbb",".........."],
+    "icecone": ["...nnnn...","..nnsnnn..",".nnnnnsnn.",".nsnnnnnn.",".nnnnsnnn.","..wwwwww..","..osssoo..","...osoo...","...ooso...","....oo...."],
     "stars": ["y.......y.","....yy....","....yy....",".yyyyyyyy.","..yyyyyy..","...yyyy...","..yyyyyy..","..yy..yy..","y........y",".........."]
   };
   // swim levels: your points move you up one swim skill at a time (the pool page keeps the same list)
@@ -41,6 +44,9 @@
     {id: 'jumps', name: 'Off the Board', desc: 'Do all four jumps into the pool: cannonball, pencil, front flip, back flip.', pts: 30, icon: 'board', park: true},
     {id: 'parklist', name: 'Park Regular', desc: 'Finish a whole park list in one day.', pts: 20, icon: 'tree', park: true},
     {id: 'stars', name: 'Star Catcher', desc: 'Find every star in the park.', pts: 60, icon: 'stars', park: true},
+    {id: 'roofking', name: 'King of the Roof', desc: 'Beat the whole crew at roof ball in the park.', pts: 60, icon: 'crown', park: true},
+    {id: 'square', name: 'King of the Court', desc: 'Win a game of four square on the deck.', pts: 40, icon: 'court', park: true},
+    {id: 'walk', name: 'Walked It Home', desc: "Get three ice creams home in Walk, Don't Run.", pts: 30, icon: 'icecone', park: true},
     {id: 'mind', name: 'Mind Reader', desc: 'Make all 8 discoveries about how the crew thinks.', pts: 60, icon: 'bulb', park: true}
   ];
   // two badges the park and the pool page share: you can win them in either place

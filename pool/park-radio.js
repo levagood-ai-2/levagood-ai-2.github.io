@@ -15,16 +15,9 @@ export function createParkRadio(o){
   prefs.vol = Math.max(0, Math.min(1, +prefs.vol || 0));
   const audio = new Audio(); audio.preload = 'none';
 
-  const css = document.createElement('style');
-  css.textContent = '#pk-radio{position:fixed;right:12px;top:56px;z-index:5;display:flex;align-items:center;gap:6px;padding:6px 8px;border-radius:12px;background:rgba(14,18,30,.78);color:#fff;font:600 12px/1 "Inter Tight",system-ui,sans-serif;backdrop-filter:blur(6px)}'
-    + '#pk-radio button{appearance:none;border:0;border-radius:8px;background:rgba(255,255,255,.12);color:#fff;font:700 13px/1 inherit;min-width:30px;height:30px;padding:0 8px;cursor:pointer}'
-    + '#pk-radio button:hover{background:rgba(255,255,255,.22)}#pk-radio .on{background:#2FAE5A}#pk-radio .lbl{min-width:92px;text-align:center;opacity:.9}'
-    + '#pk-radio.off .lbl,#pk-radio.off .st,#pk-radio.off .vl{display:none}'
-    + '@media (max-width:700px){#pk-radio{right:8px}#pk-radio .lbl{min-width:70px}}';
-  document.head.appendChild(css);
-  const el = document.createElement('div'); el.id = 'pk-radio'; el.className = 'off'; el.setAttribute('role', 'group'); el.setAttribute('aria-label', 'Deck radio');
-  el.innerHTML = '<button class="pw" aria-pressed="false" aria-label="Deck radio power">Radio</button><button class="st" data-d="-1" aria-label="Station down">&lsaquo;</button><span class="lbl"></span><button class="st" data-d="1" aria-label="Station up">&rsaquo;</button><button class="vl" data-v="-0.1" aria-label="Volume down">&minus;</button><button class="vl" data-v="0.1" aria-label="Volume up">+</button>';
-  document.body.appendChild(el);
+  const el = document.createElement('div'); el.id = 'pk-radio'; el.className = 'glass off'; el.setAttribute('role', 'group'); el.setAttribute('aria-label', 'Deck radio');
+  el.innerHTML = '<button class="pw" aria-pressed="false" aria-label="Deck radio power"><svg width="22" height="20" viewBox="0 0 22 20" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" d="M5 5L17 1.6"/><rect x="1" y="5" width="20" height="14" rx="3" fill="currentColor"/><circle cx="7" cy="12" r="3.6" fill="#0b2a3c"/><path stroke="#0b2a3c" stroke-width="1.8" stroke-linecap="round" d="M13.5 9.6h4.5M13.5 12.4h4.5M13.5 15.2h4.5"/></svg><span>Radio</span></button><button class="st" data-d="-1" aria-label="Station down">&lsaquo;</button><span class="lbl"></span><button class="st" data-d="1" aria-label="Station up">&rsaquo;</button><button class="vl" data-v="-0.1" aria-label="Volume down">&minus;</button><button class="vl" data-v="0.1" aria-label="Volume up">+</button>';
+  const bar = document.querySelector('.bar'), clock = bar && bar.querySelector('.clock'); if (clock) bar.insertBefore(el, clock); else document.body.appendChild(el);
   const lbl = el.querySelector('.lbl'), pw = el.querySelector('.pw');
   const level = () => { audio.volume = Math.max(0, Math.min(1, prefs.vol * near)); };
   function paint(msg){ el.classList.toggle('off', !on); pw.classList.toggle('on', on); pw.setAttribute('aria-pressed', String(on)); lbl.textContent = msg || STATIONS[idx].label; }
@@ -39,5 +32,6 @@ export function createParkRadio(o){
   // walk away and it fades; it never goes fully silent on the deck, and it is quiet from across the park
   setInterval(() => { if (!on || !o.where) return; const w = o.where(), d = Math.hypot(w[0] - o.pos[0], w[1] - o.pos[1]); near = Math.max(0.12, Math.min(1, 1.15 - d / 45)); level(); }, 400);
   paint();
-  return {get on(){ return on; }, el, stations: STATIONS};
+  let turns = 0; const cycle = () => { if (!on){ on = true; turns = 0; play(); } else { idx = (idx + 1) % STATIONS.length; prefs.station = STATIONS[idx].id; save(); if (++turns >= STATIONS.length){ on = false; stop(); paint(); return 'Radio off'; } play(); } return 'Radio: ' + STATIONS[idx].label; };
+  return {get on(){ return on; }, el, stations: STATIONS, cycle};
 }
