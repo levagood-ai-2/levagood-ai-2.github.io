@@ -7,15 +7,17 @@ const AFTER = {
   em: ['Okay, that was a good one.', 'You\'re squishing me! Don\'t stop.', 'Best hug on the deck. I win.', 'Aww. Okay. Now race me.', 'Hug champion. That\'s me.'],
   mel: ['Warm! Like a towel out of the dryer.', 'That was a catfish hug. No bones.', 'Mmm. Five more minutes.', 'I was hoping you\'d do that.', 'Hugs are like floating, but on land.'],
   leva: ['Hug received. I\'m keeping that one.', 'My arms are set to gentle.', 'That was the best thing on my list today.', 'I don\'t have a heart rate. It went up anyway.'],
+  hunt: ['Group hug! Okay, there\'s only two of us. Still counts.', 'Squeeze harder! I can take it.', 'Best hug. Ten out of ten.', 'Okay, now race you.', 'Hugs are like tackles but nice.'],
   guard: ['Ha. Thanks. Eyes back on the water.'], nutty: ['Free hug with every cone!']};
-const WET = {gma: 'You\'re soaking wet! Oh, who cares.', yen: 'You\'re soaked! Okay, worth it.', em: 'You\'re dripping on me! Ha!', mel: 'You\'re wet! It\'s like hugging a fish. I love it.', leva: 'You are wet. I am mostly waterproof.'};
+const WET = {gma: 'You\'re soaking wet! Oh, who cares.', yen: 'You\'re soaked! Okay, worth it.', em: 'You\'re dripping on me! Ha!', mel: 'You\'re wet! It\'s like hugging a fish. I love it.', hunt: 'You\'re all wet! Awesome.', leva: 'You are wet. I am mostly waterproof.'};
 const PAIR = {   // what one of them says to the other
-  gma: {em: 'Look at you, getting so tall.', mel: 'There\'s my little fisherman.', yen: 'You\'re doing a good job with those girls, honey.', leva: 'You\'re a good boy, leva. Cold, but good.'},
-  yen: {em: 'Proud of you, Em.', mel: 'There\'s my girl.', gma: 'Hi, Grandma. Thanks for coming today.', leva: 'Thanks for watching them, leva.'},
-  em: {mel: 'You were pretty good off that board.', gma: 'Hi Grandma!', yen: 'Hi Mom. What\'s for lunch?', leva: 'Group hug! Okay, just us two.'},
-  mel: {em: 'You\'re all wet. I don\'t care.', gma: 'Grandma, you\'re so soft.', yen: 'Mom hug!', leva: 'You\'re like hugging a refrigerator. A nice one.'},
-  leva: {gma: 'Good afternoon, ma\'am. Hug.', em: 'Gently.', mel: 'Hello, Mel. Hug.', yen: 'The girls are safe. Hug.'}};
-export const FAMILY = ['gma', 'yen', 'em', 'mel', 'leva'];
+  gma: {em: 'Look at you, getting so tall.', mel: 'There\'s my little fisherman.', hunt: 'Oh! What a squeeze. You\'re getting strong.', yen: 'You\'re doing a good job with those girls, honey.', leva: 'You\'re a good boy, leva. Cold, but good.'},
+  yen: {em: 'Proud of you, Em.', mel: 'There\'s my girl.', hunt: 'There\'s my favorite nephew.', gma: 'Hi, Grandma. Thanks for coming today.', leva: 'Thanks for watching them, leva.'},
+  em: {hunt: 'Okay, okay. You were kind of fast.', mel: 'You were pretty good off that board.', gma: 'Hi Grandma!', yen: 'Hi Mom. What\'s for lunch?', leva: 'Group hug! Okay, just us two.'},
+  hunt: {em: 'You\'re still going down in the lap pool.', mel: 'When are we going fishing?', gma: 'Hi Grandma Sweetheart!', yen: 'Aunt Yenny hug!', leva: 'Robot hug! So cool.'},
+  mel: {hunt: 'You\'re so loud. I like it.', em: 'You\'re all wet. I don\'t care.', gma: 'Grandma, you\'re so soft.', yen: 'Mom hug!', leva: 'You\'re like hugging a refrigerator. A nice one.'},
+  leva: {gma: 'Good afternoon, ma\'am. Hug.', em: 'Gently.', mel: 'Hello, Mel. Hug.', hunt: 'Hello, Hunt. Go Eagles. Hug.', yen: 'The girls are safe. Hug.'}};
+export const FAMILY = ['gma', 'yen', 'em', 'mel', 'hunt', 'leva'];
 const SIDE = 0.12;      // half a step to one side, so they end up cheek to cheek, each looking past the other
 /** E: {me, player(), who(), npcs, byId, inPool(x, z), free(x, z), hearts(x, y, z, n), bubble(n, text, secs), done(id), sfx(name, v), camera(n)} */
 export function createHugs(E){

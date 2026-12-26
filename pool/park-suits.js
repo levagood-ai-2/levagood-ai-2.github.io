@@ -8,9 +8,9 @@ export const STYLES = {
   M: [['trunks', 'Trunks'], ['shirt', 'Swim shirt, trunks'], ['guard', 'Tank, trunks']]};
 export const PATTERNS = ['Solid', 'Stripes', 'Dots', 'Flowers', 'Leaves', 'Waves', 'Checks', 'Stars', 'Tie-dye', 'Color block', 'Gems'];
 /** what was saved about everybody's suits, with anything that doesn't belong left out */
-export function cleanSuits(v){ const o = {}, hex = c => /^#[0-9a-f]{6}$/i.test(c); for (const [id, kind] of [['em', 'K'], ['mel', 'K'], ['yen', 'F']]){ const s = v && typeof v === 'object' ? v[id] : null; if (!s || typeof s !== 'object' || !(STYLES[kind].some(t => t[0] === s.style) || (s.style === 'own' && kind === 'K'))) continue;
+export function cleanSuits(v){ const o = {}, hex = c => /^#[0-9a-f]{6}$/i.test(c); for (const [id, kind] of [['em', 'K'], ['mel', 'K'], ['hunt', 'K'], ['yen', 'F']]){ const s = v && typeof v === 'object' ? v[id] : null; if (!s || typeof s !== 'object' || !(STYLES[kind].some(t => t[0] === s.style) || (s.style === 'own' && kind === 'K'))) continue;
   o[id] = {style: s.style, pattern: PATTERNS[s.pattern] ? s.pattern | 0 : 0, a: hex(s.a) ? s.a : '#1c2750', b: hex(s.b) ? s.b : '#f4f3ee', shades: ['none', 'classic', 'round', 'hearts', 'up'].includes(s.shades) ? s.shades : 'none'}; } return o; }
-export const COLORS = [['Navy', '#1c2750'], ['Blue', '#2257c4'], ['Sky', '#5bb6ea'], ['Teal', '#12707a'], ['Mint', '#5cc7a6'], ['Red', '#c2273a'], ['Coral', '#f0705a'], ['Light pink', '#f9a3cd'], ['Pink', '#ee5f9c'], ['Lilac', '#b17fd8'], ['Purple', '#6a3fa0'], ['Yellow', '#f4c63d'], ['White', '#f4f3ee'], ['Black', '#1b1c22']];
+export const COLORS = [['Navy', '#1c2750'], ['Blue', '#2257c4'], ['Sky', '#5bb6ea'], ['Teal', '#12707a'], ['Mint', '#5cc7a6'], ['Red', '#c2273a'], ['Coral', '#f0705a'], ['Light pink', '#f9a3cd'], ['Pink', '#ee5f9c'], ['Lilac', '#b17fd8'], ['Purple', '#6a3fa0'], ['Yellow', '#f4c63d'], ['White', '#f4f3ee'], ['Black', '#1b1c22'], ['Midnight green', '#0b4a50'], ['Silver', '#aab2b6']];
 
 // ---------------- on the body ----------------
 const VERT = `

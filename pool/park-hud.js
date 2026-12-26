@@ -3,7 +3,8 @@ const TAU = Math.PI * 2, $ = id => document.getElementById(id), cl = (x, a, b) =
 export const CREW = {
   leva: {name: 'leva', bio: 'The robot that runs the park. Steady on the deck, strong in the water, and he wrote the rules.', run: 3, swim: 4, air: 2, color: '#2f6fe0'},
   em: {name: 'Em', bio: 'Goes big off everything and wants you to race. Fastest feet on the deck.', run: 5, swim: 3, air: 4, color: '#24346e'},
-  mel: {name: 'Mel', bio: 'Half fish. Quiet until she gets to the deep end, then good luck catching her.', run: 3, swim: 5, air: 3, color: '#12818a'}
+  mel: {name: 'Mel', bio: 'Half fish. Quiet until she gets to the deep end, then good luck catching her.', run: 3, swim: 5, air: 3, color: '#12818a'},
+  hunt: {name: 'Hunt', bio: 'The cousin. Soccer feet, a big cannonball, and more Eagles facts than anybody at the pool.', run: 5, swim: 4, air: 3, color: '#0b4a50'}
 };
 // how much each one's strengths are worth on the deck, in the water and in the air
 export const SKILL = id => { const c = CREW[id] || CREW.leva; return {run: 0.92 + c.run * 0.032, swim: 0.86 + c.swim * 0.045, air: 0.955 + c.air * 0.016}; };

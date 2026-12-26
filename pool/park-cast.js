@@ -2,7 +2,7 @@
 // Bodies, faces and motion capture come from Microsoft's Rocketbox library (MIT license, see pool/cast/LICENSE.txt), repainted for the park by tools/cast.
 // loadCast() fetches the pack once; person() makes one of them; Poser drives the skeleton from motion capture, from the park's own poses, or a mix.
 import * as THREE from 'three';
-import { suitPatch, suitUniforms, dress, skirt } from './park-suits.js?v=1';
+import { suitPatch, suitUniforms, dress, skirt } from './park-suits.js?v=2';
 
 const V3 = THREE.Vector3, Q4 = THREE.Quaternion, DOWN = new V3(0, -1, 0);
 const TYPES = {i16: Int16Array, i8: Int8Array, u16: Uint16Array, u8: Uint8Array, f32: Float32Array};

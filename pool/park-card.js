@@ -37,7 +37,7 @@ export function createCard(o){
     high: {g: 'a', text: 'Go off a high dive.', need: 1},
     star: {g: 'a', text: 'Find a star.', need: 1, ok: () => !o.starsLeft || o.starsLeft() > 0},
     hello: {g: 'b', text: 'Say hi to 3 of the crew.', need: 3},
-    five: {g: 'b', text: 'Get a high five from Em or Mel.', need: 1},
+    five: {g: 'b', text: 'Get a high five from Em, Mel or Hunt.', need: 1},
     talk: {g: 'b', text: 'Ask somebody a question.', need: 1},
     inside: {g: 'b', text: 'Look inside how somebody thinks.', need: 1},
     roofball: {g: 'c', text: 'Play a game of roof ball.', need: 1},

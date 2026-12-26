@@ -9,7 +9,7 @@ export const BANDS = [
   {id: 'blue', name: 'Blue band', col: '#2f7df0', ink: '#ffffff', laps: 18},
   {id: 'gold', name: 'Gold band', col: '#f2b632', ink: '#2b1d00', laps: 30}];
 export const ROPES = [188.5, 197.5, 206.5, 215.5, 224.5, 233.8];      // across the lap pool, wall to wall (see park-plan.js for the units)
-const TIRES = {em: 1, mel: 1}, BASE = 40, PER = 6, STEP = 15, WARN = 13, LOW = 6, TOP = BANDS.length - 1;
+const TIRES = {em: 1, mel: 1, hunt: 1}, BASE = 40, PER = 6, STEP = 15, WARN = 13, LOW = 6, TOP = BANDS.length - 1;
 export const bandAt = laps => { let i = 0; BANDS.forEach((b, k) => { if (laps >= b.laps) i = k; }); return i; };
 /** how long somebody with this many laps can stay in deep water */
 export const swimTime = laps => bandAt(laps) === TOP ? Infinity : BASE + PER * laps + STEP * bandAt(laps);

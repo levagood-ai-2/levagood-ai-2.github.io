@@ -2,11 +2,12 @@
 // Hit it or kick it up on the roof. It comes back down, gets one bounce on the deck, and then it's the other player's. Over the peak or off the side and you lose the point.
 // You have the whole court: you run, you aim, and how well you catch it is how well it comes off. The rules and the ball are in park-ballrules.js; the look and the keys are shared in park-court.js.
 import * as THREE from 'three';
-import {roofWorld, roofRules, FOES, mkP, windUp, GY, R, cl, hyp} from './park-ballrules.js?v=1';
-import {NAMES, face} from './park-court.js?v=2';
+import {roofWorld, roofRules, FOES, mkP, windUp, GY, R, cl, hyp} from './park-ballrules.js?v=2';
+import {NAMES, face} from './park-court.js?v=3';
 
 const LINES = {
   mel: {about: 'Lobs it up there and hopes.', mine: ['I got one!', 'Ha!', 'Did you see that?'], yours: ['Wait, really? Nice.', 'Good one!', 'No fair, that was good.'], fault: ['Oops. Too much roof.', 'I meant to do that.'], win: ['I won? I won!'], lose: ['Good game! Again?'], long: ['Keep it going!']},
+  hunt: {about: 'Soccer feet. He kicks nearly everything.', mine: ['GOAL! I mean, point!', 'Yes!', 'Off the laces!'], yours: ['No way, nice one!', 'Whoa!', 'Okay, that was awesome.'], fault: ['Oops. Too much foot.', 'That one went to the parking lot.'], win: ['I won! Fly, Eagles!'], lose: ['Good game! Rematch?'], long: ['This is the longest one EVER!']},
   em: {about: 'Goes for the corners and runs everything down.', mine: ['My point!', 'Too slow!', 'Got it!'], yours: ['Nice one!', 'Whoa, okay!', 'Good hit!'], fault: ['Too far! Oops.', 'I had that lined up.'], win: ['Good game! You almost had me.'], lose: ['Good game! You got me.'], long: ['Come on, come on!']},
   yen: {about: "Drops it right off the gutter. She's played this before.", mine: ['Still got it.', 'Mom point.'], yours: ['Well look at you.', 'Nice one, hon.'], fault: ['Oh, shoot.', 'Too high.'], win: ['Good game, hon. Drink some water.'], lose: ['You beat your mother at roof ball. Wow.'], long: ['My knees!']},
   guard: {about: 'Steady. He makes you beat him.', mine: ['Point.', 'Mine.'], yours: ['Nice.', 'Good one.'], fault: ['Too much roof.', 'My bad.'], win: ['Good game.'], lose: ['Good game. You earned it.'], long: ['Not bad.']},
@@ -30,7 +31,7 @@ export function createRoofBall(o){ const {X, Z, scene, kit, save, store} = o;
     g.globalCompositeOperation = 'source-atop'; g.fillStyle = '#1f3036'; for (let i = 0; i < 4200; i++){ g.globalAlpha = 0.25 + rnd() * 0.5; g.fillRect(rnd() * w, rnd() * h, 1 + rnd() * 3, 1 + rnd() * 2); } g.globalCompositeOperation = 'destination-out'; for (let y = 6; y < h; y += 19.6){ g.globalAlpha = 0.30; g.fillRect(0, y, w, 2.2); } for (let i = 0; i < 1500; i++){ g.globalAlpha = 0.3 + rnd() * 0.6; g.fillRect(rnd() * w, rnd() * h, 1 + rnd() * 4, 1 + rnd() * 3); } g.globalCompositeOperation = 'source-over'; g.globalAlpha = 1; wt.needsUpdate = true; }   // the mortar lines stay clean
   // ---- who you play next ----
   save.roof = Object.assign({beat: {}, king: null, best: 0}, save.roof || {});
-  const ladder = () => { const me = o.who(), a = ['mel', 'em', 'yen', 'guard', 'leva'].filter(i => i !== me); if (a.length > 4) a.splice(a.indexOf('yen'), 1); return a; }, crewFor = () => ladder().slice(-4);
+  const ladder = () => { const me = o.who(), a = ['mel', 'hunt', 'em', 'yen', 'guard', 'leva'].filter(i => i !== me); if (a.length > 4) a.splice(a.indexOf('yen'), 1); return a; }, crewFor = () => ladder().slice(-4);
   let S = null, A = [], you = null, view = 0, lenTo = 7, freeze = 0, cheer = null, saved = null, fin = 0, orbit = 0, calledAt = 0, hero = 0; const SPOT = [XE - 4.6, ZC + 1.1]; kit.rest(...SPOT);
   const tag = o.label ? o.label('Roof ball') : null; if (tag){ tag.position.set(SPOT[0], 1.0, SPOT[1]); tag.userData.dyn = true; tag.visible = false; scene.add(tag); }
   const dlg = kit.el('div', 'gate'); dlg.setAttribute('role', 'dialog'); dlg.setAttribute('aria-modal', 'true'); dlg.setAttribute('aria-label', 'Roof ball'); document.body.appendChild(dlg); let result = null;
