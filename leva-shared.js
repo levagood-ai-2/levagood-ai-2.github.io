@@ -6,10 +6,10 @@ window.LEVA = (() => {
   async function call(method, path, body) {
     let r;
     try { r = await fetch(API + path, { method, headers: { ...(body ? { "Content-Type": "application/json" } : {}), ...(session.get() ? { Authorization: "Bearer " + session.get() } : {}) }, body: body ? JSON.stringify(body) : undefined }); }
-    catch (_) { const local = location.protocol === "file:" || /^(127\.0\.0\.1|localhost)$/.test(location.hostname); return { status: 0, error: local ? "Sign-in only works on the live site. Open levagood.com for your link." : "Couldn't reach levagood. Check your connection and try again." }; }
+    catch (_) { const local = location.protocol === "file:" || /^(127\.0\.0\.1|localhost)$/.test(location.hostname); return { status: 0, error: local ? "Sign-in only works on the live site. Open levagood.com for your link." : "Sign-in isn't answering right now. That's on our end, not your connection." }; }
     let d = {}; try { d = await r.json(); } catch (_) {}
     if (r.status === 401) { session.set(""); }
-    return { status: r.status, ...d };
+    return { ...d, status: r.status };
   }
   const esc = (s) => String(s ?? "").replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
   const day = (ts) => (ts ? new Date(ts * 1000).toLocaleDateString("en-US", { month: "short", day: "numeric", year: "numeric" }) : "");

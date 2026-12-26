@@ -84,9 +84,9 @@
 </section>
 <div class="gate" id="gate" role="dialog" aria-modal="true" aria-labelledby="gate-h">
   <div class="gate-card">
-    <h2 id="gate-h">Sign in free to play</h2>
-    <p>Looking around is open to everybody. Playing takes a free account, and it takes a minute: just your email.</p>
-    <div class="gate-row"><a class="pill ink" id="gate-go" href="account.html">Sign in free</a><button class="pill" type="button" id="gate-x">Not now</button></div>
+    <h2 id="gate-h">Come on in</h2>
+    <p>Play as a guest. You don't need an account, and what you earn is saved on this device. If you'd like an account, it's free and all it takes is your email.</p>
+    <div class="gate-row"><button class="pill ink" type="button" id="gate-guest">Play as a guest</button><a class="pill" id="gate-go" href="account.html">Sign in free</a></div>
   </div>
 </div>
 
@@ -874,7 +874,11 @@ const touch = matchMedia('(pointer: coarse)').matches; if (touch) document.body.
 // a local copy of the page (opened from a file, or a dev server) can't reach the sign-in, so it plays without one
 const LOCAL = location.protocol === 'file:' || /^(127\.0\.0\.1|localhost)$/.test(location.hostname);
 window.LEVA_API = (() => { try { return localStorage.getItem('leva_api') || 'https://api.levagood.com'; } catch (e) { return 'https://api.levagood.com'; } })();
-function signedIn(){ if (LOCAL) return true; try { return !!localStorage.getItem('leva_session'); } catch (e) { return false; } }
+// Anybody can play. If the sign-in server answers, the gate offers an account too; if it doesn't, you go right in as a guest, because nobody should be stuck outside over a server
+let guestNow = false, signUps = null;
+function signedIn(){ if (LOCAL || guestNow) return true; try { return !!(localStorage.getItem('leva_session') || localStorage.getItem('leva_guest')); } catch (e) { return false; } }
+function playAsGuest(){ guestNow = true; try { localStorage.setItem('leva_guest', '1'); } catch (e) {} gate.classList.remove('on'); play(); }
+if (!signedIn()) fetch(window.LEVA_API + '/manifest.json', {cache: 'no-store'}).then(r => { signUps = r.ok; }, () => { signUps = false; });
 // the camera: behind you, follows where you run, and pulls in when a wall gets between you and it
 let camSide = 1, camYaw = 0, camPitch = 0.32, camDist = 6.0, camTouched = -10, camNow = 0;
 function hint(text, ms = 3200){ CARD.note({title: text, tone: 'hint', secs: ms / 1000}); }
@@ -891,10 +895,10 @@ function setMode(m){
 }
 let HUD = null; const FLY = {t: 9, T: 2.3, p: new THREE.Vector3(), q: new THREE.Quaternion(), f: 50};
 // Play: the camera leaves wherever it is and comes down behind you
-function play(){ if (!signedIn()){ gate.classList.add('on'); document.getElementById('gate-go').focus({preventScroll: true}); return; } FLY.p.copy(camera.position); FLY.q.copy(camera.quaternion); FLY.f = camera.fov; const far = FLY.p.distanceTo(new THREE.Vector3(...startSpot().slice(0, 1), 2, startSpot()[1])) > 90; HUD.show(false); setMode('walk'); FLY.t = far || CALM ? 9 : 0; canvas.focus && canvas.focus(); }
+function play(){ if (!signedIn()){ if (!signUps){ playAsGuest(); return; } gate.classList.add('on'); document.getElementById('gate-guest').focus({preventScroll: true}); return; } FLY.p.copy(camera.position); FLY.q.copy(camera.quaternion); FLY.f = camera.fov; const far = FLY.p.distanceTo(new THREE.Vector3(...startSpot().slice(0, 1), 2, startSpot()[1])) > 90; HUD.show(false); setMode('walk'); FLY.t = far || CALM ? 9 : 0; canvas.focus && canvas.focus(); }
 function lookAround(){ HUD.show(false); setMode('look'); thinOff(); if (pad.on) hint(`Right stick turns, left stick moves, L2 and R2 zoom. ${PAD.letter('A')} to play.`, 6000); camera.position.copy(LOOK_FROM); camera.fov = 50; camera.updateProjectionMatrix(); orbit.update(); }
 lookBtn.onclick = lookAround; walkBtn.onclick = play; document.getElementById('t-play').onclick = play; document.getElementById('t-look').onclick = lookAround; document.getElementById('t-help').onclick = () => helpShow(true);
-document.getElementById('gate-x').onclick = () => gate.classList.remove('on');
+document.getElementById('gate-guest').onclick = playAsGuest;
 document.getElementById('gate-go').onclick = () => { try { localStorage.setItem('leva_next', 'park3d.html'); } catch (e) {} };
 gate.addEventListener('click', e => { if (e.target === gate) gate.classList.remove('on'); });
 addEventListener('keydown', e => { if (e.key === 'Escape'){ const busy = gate.classList.contains('on') || insideOpen || chat.n || CARD.open || menuBox.classList.contains('on') || helpBox.classList.contains('on') || GAMES.some(g => g.active) || picking(); gate.classList.remove('on'); closeInside(); closeChat(); if (!busy && (mode === 'walk' || !(HUD && HUD.on))) setTimeout(() => menuShow(true), 0); } if (e.parkOff) return; const k = e.key.toLowerCase(); if (k === 'shift' && !e.repeat){ SPRINT.at = performance.now(); SPRINT.was = SPRINT.latch; SPRINT.latch = false; } keys[k] = true; if (e.isTrusted) keys.shift = e.shiftKey; if (mode === 'walk' && ['arrowup', 'arrowdown', 'arrowleft', 'arrowright', ' '].includes(e.key.toLowerCase())) e.preventDefault(); });

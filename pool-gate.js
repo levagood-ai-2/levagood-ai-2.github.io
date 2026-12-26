@@ -1,20 +1,23 @@
-// The pool's front gate. Anyone can watch the pool. Playing, talking with the crew,
-// and running the radio take a free leva sign-in (the same email link as account.html).
+// The pool's front gate. Anyone can watch the pool, and anyone can come in and play: with a free leva sign-in
+// (the same email link as account.html), or as a guest with no account at all.
 // Loaded before the other pool scripts so its listeners run first.
 (function(){
   'use strict';
   var API = (function(){ try { return localStorage.getItem('leva_api') || (/^(127\.0\.0\.1|localhost)$/.test(location.hostname) ? 'http://127.0.0.1:8797' : 'https://api.levagood.com'); } catch (e) { return 'https://api.levagood.com'; } })();
   function session(){ try { return localStorage.getItem('leva_session') || ''; } catch (e) { return ''; } }
-  function signedIn(){ return !!session(); }
+  function guest(){ try { return localStorage.getItem('leva_guest') === '1'; } catch (e) { return guestNow; } }
+  var guestNow = false;
+  function signedIn(){ return !!session() || guestNow || guest(); }
+  function comeIn(){ guestNow = true; try { localStorage.setItem('leva_guest', '1'); } catch (e) {} paint(); }
 
   // what's behind the gate, and what the gate says when you try it
   var WHY = {
-    talk:    ['TALK TO THE CREW', "leva would love to talk. He just likes to know who's on the deck first."],
-    ari:     ['SAY HI TO ARI', "Ari's happy to see you. Sign in and he'll come over for a treat."],
-    games:   ['THE GUARD SHACK', 'Invaders and roof ball are for members. Sign in and grab a paddle.'],
-    radio:   ['THE DECK RADIO', 'Only crew touches the radio. Sign in and pick the station.'],
-    deck:    ['GRAB A NET', 'Netting leaves and earning points is crew work. Sign in and get on the deck.'],
-    towel:   ['YOUR TOWEL', 'Sign in and the chair by the lap pool is yours.']
+    talk:    ['TALK TO THE CREW', "leva would love to talk. Come on in and say hi."],
+    ari:     ['SAY HI TO ARI', "Ari's happy to see you. Come in and he'll walk over for a treat."],
+    games:   ['THE GUARD SHACK', 'Invaders and roof ball are in here. Come in and grab a paddle.'],
+    radio:   ['THE DECK RADIO', 'Only crew touches the radio. Come in, you\'re crew, and pick the station.'],
+    deck:    ['GRAB A NET', 'Netting leaves and earning points is crew work. Come in and get on the deck.'],
+    towel:   ['YOUR TOWEL', 'Come in and the chair by the lap pool is yours.']
   };
   function reasonFor(t){
     if (t.closest('.cast-spot')){ var l = (t.closest('.cast-spot').getAttribute('aria-label') || '').toLowerCase(); return l.indexOf('ari') === 0 ? 'ari' : 'talk'; }
@@ -58,6 +61,7 @@
     '.gate-form button{font:800 14px/1 "Inter Tight",system-ui,sans-serif;padding:0 14px;min-height:44px;background:#0A0A0A;color:#fff;border:2px solid #0A0A0A;cursor:pointer}' +
     '.gate-form button:hover{background:var(--pink,#FF2E88);border-color:var(--pink,#FF2E88)}' +
     '.gate-form button:disabled{opacity:.45;cursor:default}' +
+    '.gate-guest{display:block;width:100%;font:800 16px/1 "Inter Tight",system-ui,sans-serif;min-height:50px;background:var(--pink,#FF2E88);color:#fff;border:2px solid #0A0A0A;box-shadow:3px 3px 0 #0A0A0A;cursor:pointer;margin:0 0 16px}.gate-guest:hover{background:#0A0A0A}.gate-guest:focus-visible{outline:3px solid var(--cyan,#00F0FF);outline-offset:2px}.gate-or{font-weight:700;margin:0 0 8px !important}' +
     '.gate-msg{min-height:1.4em;margin:10px 0 0 !important;font-size:14px !important;color:#5F5F66 !important}' +
     '.gate-msg.ok{color:#0A0A0A !important;font-weight:600}' +
     '.gate-msg.bad{color:#C2185B !important}' +
@@ -73,18 +77,20 @@
     ov.className = 'arcade gate'; ov.id = 'gate'; ov.hidden = true;
     ov.innerHTML =
       '<div class="arcade-cab" role="dialog" aria-modal="true" aria-labelledby="gate-title">' +
-        '<div class="arcade-top"><span class="arcade-title" id="gate-tag">MEMBERS ON THE DECK</span><button type="button" class="arcade-close" id="gate-close" aria-label="Close">×</button></div>' +
+        '<div class="arcade-top"><span class="arcade-title" id="gate-tag">COME ON IN</span><button type="button" class="arcade-close" id="gate-close" aria-label="Close">×</button></div>' +
         '<div class="gate-body">' +
           '<h2 id="gate-title">Come on in. It’s free.</h2>' +
           '<p id="gate-why"></p>' +
           '<ul><li>Talk with leva, Em, Mel and Ari</li><li>Play roof ball and Invaders</li><li>Earn points, swim levels, badges and your own towel</li><li>Run the deck radio</li></ul>' +
+          '<button type="button" class="gate-guest" id="gate-guest">Come in as a guest</button>' +
+          '<div id="gate-mail"><p class="gate-or">Or get your own free account</p>' +
           '<form class="gate-form" id="gate-form" novalidate>' +
             '<label class="sr" for="gate-email">Your email</label>' +
             '<input type="email" id="gate-email" autocomplete="email" inputmode="email" placeholder="you@email.com" required>' +
             '<button type="submit" id="gate-send">Email me a link</button>' +
           '</form>' +
           '<p class="gate-msg" id="gate-msg" aria-live="polite"></p>' +
-          '<p class="gate-fine">No password. We email you a link, you click it, and this page opens up on its own. Watching stays free for everyone. 13 and up. <a href="privacy.html">Privacy</a></p>' +
+          '<p class="gate-fine">No password. We email you a link, you click it, and this page opens up on its own. Watching stays free for everyone. 13 and up. <a href="privacy.html">Privacy</a></p></div>' +
         '</div>' +
       '</div>';
     document.body.appendChild(ov);
@@ -92,6 +98,9 @@
     ov.addEventListener('click', function(e){ if (e.target === ov) close(); });
     ov.addEventListener('keydown', function(e){ if (e.key === 'Escape') close(); });
     ov.querySelector('#gate-form').addEventListener('submit', send);
+    ov.querySelector('#gate-guest').addEventListener('click', comeIn);
+    // no point in asking for an email when nothing is there to send the link
+    fetch(API + '/manifest.json', {cache: 'no-store'}).then(function(r){ if (!r.ok) throw 0; }).catch(function(){ ov.querySelector('#gate-mail').hidden = true; });
   }
   function open(why){
     build();
@@ -100,9 +109,9 @@
     ov.querySelector('#gate-why').textContent = w[1] + ' You can watch the pool as long as you like.';
     lastFocus = document.activeElement;
     ov.hidden = false;
-    var inp = ov.querySelector('#gate-email');
+    var inp = ov.querySelector('#gate-email'), first = ov.querySelector('#gate-guest');
     try { var em = localStorage.getItem('leva_gate_email'); if (em && !inp.value) inp.value = em; } catch (e) {}
-    setTimeout(function(){ inp.focus(); }, 30);
+    setTimeout(function(){ first.focus(); }, 30);
   }
   function close(){ if (!ov || ov.hidden) return; ov.hidden = true; if (lastFocus && lastFocus.focus) try { lastFocus.focus(); } catch (e) {} }
 
@@ -120,14 +129,14 @@
         if (res.ok){ msg.textContent = 'Sent to ' + email + '. Open the link on this device. It works once and expires in 20 minutes.'; msg.className = 'gate-msg ok'; }
         else { msg.textContent = (res.d && res.d.error) || 'Couldn’t send the link. Try again in a minute.'; msg.className = 'gate-msg bad'; }
       })
-      .catch(function(){ btn.disabled = false; var local = location.protocol === 'file:' || /^(127\.0\.0\.1|localhost)$/.test(location.hostname); msg.textContent = local ? 'Sign-in only works on the live site. Open levagood.com to get your link; this local copy can watch the pool but can’t sign in.' : 'Couldn’t reach levagood. Check your connection and try again.'; msg.className = 'gate-msg bad'; });
+      .catch(function(){ btn.disabled = false; var local = location.protocol === 'file:' || /^(127\.0\.0\.1|localhost)$/.test(location.hostname); msg.textContent = local ? 'Sign-in only works on the live site. Open levagood.com to get your link; this local copy can watch the pool but can’t sign in.' : 'Sign-in isn’t answering right now. That’s on our end, not yours. Come in as a guest.'; msg.className = 'gate-msg bad'; });
   }
 
   // the band above the map, so people know before they tap
   function makeBand(){
     var park = document.querySelector('.park'); if (!park || band) return;
     band = document.createElement('div'); band.className = 'gate-band'; band.id = 'gate-band';
-    band.innerHTML = '<p><b>You’re watching</b>Sign in free to talk with leva and the crew, play roof ball and Invaders, and earn your swim levels.</p><button type="button" id="gate-band-btn">Sign in free</button>';
+    band.innerHTML = '<p><b>You’re watching</b>Come in free to talk with leva and the crew, play roof ball and Invaders, and earn your swim levels. No account needed.</p><button type="button" id="gate-band-btn">Come on in</button>';
     var row = park.querySelector('.scorebar-row'); park.insertBefore(band, row || park.firstChild);
     band.querySelector('#gate-band-btn').addEventListener('click', function(){ open('talk'); });
   }

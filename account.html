@@ -76,6 +76,15 @@ a:focus-visible,button:focus-visible,summary:focus-visible{outline:3px solid #00
     <h1>Your account</h1>
     <p class="meta">Sign in with a link sent to your email. No passwords to remember, none to phish.</p>
 
+    <!-- the sign-in server isn't answering -->
+    <section id="down" class="hide">
+      <div class="card tint">
+        <p style="margin:0 0 6px"><b>Sign-in is down right now.</b></p>
+        <p style="margin:0 0 14px">That's on our end, not your connection. You don't need an account to play: Levagood Park is open to guests.</p>
+        <div class="row"><a class="btn primary" id="guest" href="park3d.html">Play as a guest</a></div>
+      </div>
+    </section>
+
     <!-- signed out -->
     <section id="out" class="hide">
       <div class="card">
@@ -132,9 +141,11 @@ a:focus-visible,button:focus-visible,summary:focus-visible{outline:3px solid #00
   const show = (id) => { for (const s of ["out", "verifying", "in", "err"]) $(s).classList.toggle("hide", s !== id); };
   const fail = (m) => { $("errmsg").textContent = m; $("err").classList.remove("hide"); };
   const params = new URLSearchParams(location.search);
+  const noServer = (s) => s === 0 || s === 404 || s >= 500;   // nobody home, or somebody home who has never heard of us
 
   async function paint() {
     const me = await call("GET", "/me");
+    $("down").classList.toggle("hide", !noServer(me.status));
     if (me.status !== 200) { show("out"); return false; }
     const u = me.user;
     $("who").textContent = u.email; $("plan").textContent = planText(u);
@@ -174,10 +185,11 @@ a:focus-visible,button:focus-visible,summary:focus-visible{outline:3px solid #00
     const email = $("email").value.trim(); if (!email) return $("email").focus();
     $("send").disabled = true; $("sendmsg").textContent = "Sending…";
     const r = await call("POST", "/auth/start", { email });
-    $("send").disabled = false;
-    $("sendmsg").textContent = r.status === 200 ? `Sent to ${email}. Click the link in that email; it works once and expires in 20 minutes.` : (r.error || "Couldn't send the link.");
+    $("send").disabled = false; $("down").classList.toggle("hide", !noServer(r.status));
+    $("sendmsg").textContent = r.status === 200 ? `Sent to ${email}. Click the link in that email; it works once and expires in 20 minutes.` : (r.error || (noServer(r.status) ? "Sign-in isn't answering right now. That's on our end, not your connection." : "Couldn't send the link."));
     $("sendmsg").className = r.status === 200 ? "muted ok" : "muted bad";
   });
+  $("guest").addEventListener("click", () => { try { localStorage.setItem("leva_guest", "1"); } catch (_) {} });
   $("email").addEventListener("keydown", (e) => { if (e.key === "Enter") $("send").click(); });
   $("subscribe").addEventListener("click", async () => { $("subscribe").disabled = true; const r = await call("POST", "/billing/checkout"); if (r.url) location.href = r.url; else { fail(r.error || "Couldn't start checkout."); $("subscribe").disabled = false; } });
   $("portal").addEventListener("click", async () => { const r = await call("POST", "/billing/portal"); if (r.url) location.href = r.url; else fail(r.error || "Couldn't open billing."); });
