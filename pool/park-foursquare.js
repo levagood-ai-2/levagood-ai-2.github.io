@@ -1,7 +1,7 @@
 // Four square, painted on the deck at the end of the lap pool. Same ball as roof ball.
 // It has to bounce in somebody else's square. They get that one bounce, then they send it on. Miss or put it out and you go to the back; everybody behind you moves up. The king serves.
 import {squareWorld, squareRules, SQUARES, SIGN, mkP, windUp, GY, cl, hyp} from './park-ballrules.js?v=1';
-import {NAMES, face} from './park-court.js?v=1';
+import {NAMES, face} from './park-court.js?v=2';
 const LINES = {
   mel: {about: 'High and soft', good: ['Up you go!', 'Bye!'], out: ['Aw, man.', 'I was looking at the pool.'], king: ["I'm king? I'm king!"], lose: ['You hogged the king square the whole time.']},
   em: {about: 'Straight for the corner', good: ['Corner!', 'Too good.'], out: ['That was on the line!', 'One more. One more.'], king: ['Finally.', 'Nobody touch this square.'], lose: ['Rematch. Right now.']},

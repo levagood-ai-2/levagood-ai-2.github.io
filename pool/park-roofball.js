@@ -3,7 +3,7 @@
 // You have the whole court: you run, you aim, and how well you catch it is how well it comes off. The rules and the ball are in park-ballrules.js; the look and the keys are shared in park-court.js.
 import * as THREE from 'three';
 import {roofWorld, roofRules, FOES, mkP, windUp, GY, R, cl, hyp} from './park-ballrules.js?v=1';
-import {NAMES, face} from './park-court.js?v=1';
+import {NAMES, face} from './park-court.js?v=2';
 
 const LINES = {
   mel: {about: 'Lobs it up there and hopes.', mine: ['I got one!', 'Ha!', 'Did you see that?'], yours: ['Wait, really? Nice.', 'Good one!', 'No fair, that was good.'], fault: ['Oops. Too much roof.', 'I meant to do that.'], win: ['I won? I won!'], lose: ['Good game! Again?'], long: ['Keep it going!']},

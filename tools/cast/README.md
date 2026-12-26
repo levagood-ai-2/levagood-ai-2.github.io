@@ -12,6 +12,7 @@ What each script does:
 - `comb.py` combs hair: a part down the middle, every lock laid on the head and let fall over the shoulders, plus the strand textures.
 - `recipes.py` and `paint.py` repaint skin, eyes, brows and clothes.
 - `build.py` is the cast list. Who wears what, how long the hair is, what color the eyes are: it is all in there, one block per person.
+- `suits_build.py` dresses everybody for the pool: plain bodies in a neutral suit, plus the two rangers. The styles, patterns and colors are drawn in the game by `pool/park-suits.js`.
 - `leva_parts.py` adds leva's belt, tape and name patch.
 - `clips.py` turns the library's motion capture into the park's small set of clips.
 - `pack.py` and `lod.mjs` make the light far-away copies and write the files the site loads.
@@ -19,7 +20,7 @@ What each script does:
 To rebuild: `pip install numpy scipy pillow opencv-python`, `npm install meshoptimizer fbx2gltf` in this folder, clone Rocketbox, then
 
     export ROCKETBOX=/path/to/Microsoft-Rocketbox/Assets PARK_WORK=~/park-work
-    python3 build.py && python3 leva_parts.py && python3 clips.py && python3 pack.py
+    python3 build.py && python3 suits_build.py && python3 leva_parts.py && python3 clips.py && python3 pack.py
     cp $PARK_WORK/out/* ../../pool/cast/
 
 To change one person, name them: `python3 build.py mel`, then `pack.py` and the copy. (If you rebuild `leva`, run `leva_parts.py` after.)

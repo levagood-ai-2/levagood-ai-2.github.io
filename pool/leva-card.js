@@ -32,6 +32,25 @@
     "crown": ["..........","y...yy...y","yy..yy..yy","yyyyyyyyyy","yyyyyyyyyy","ypyycyypyy","yyyyyyyyyy","oooooooooo","yyyyyyyyyy",".........."],
     "court": ["yyyywRRRRR","yyyywRRRRR","ykyywRRRRR","yyyywRRRRR","wwwwwwwwww","ggggwbbbbb","ggggwbbbbb","ggggwbbbbb","ggggwbbbbb",".........."],
     "icecone": ["...nnnn...","..nnsnnn..",".nnnnnsnn.",".nsnnnnnn.",".nnnnsnnn.","..wwwwww..","..osssoo..","...osoo...","...ooso...","....oo...."],
+    "ball": ["...wwww...","..wwwwww..",".wRwwwwRw.",".wwRwwRww.","wwwRwwRwww","wwwRwwRwww",".wwRwwRww.",".wRwwwwRw.","..wwwwww..","...wwww..."],
+    "hoop": ["...oooo...","..oookoo..",".okookoko.","ookookokoo","kkkkkkkkkk","ookookokoo","ookookokoo",".okookoko.","..oookoo..","...oooo..."],
+    "vball": ["...wwww...","..wwwbbb..",".wwwbbwwb.","yywwbwwwww","yyywbwwwww","wyyybbwwyy","wwwybbbyyy",".wwwwwbyy.","..wwwwwy..","...wwww..."],
+    "slide": [".aa.......",".aaRR.....",".a.aRR....",".aa.aRR...",".a...aRR..",".aa...aRR.",".a.....aRR",".aa.....RR",".a......a.",".a......a."],
+    "shelter": ["....gg....","...gggg...","..gghggg..",".gghggggg.","gggggggggg",".n......n.",".n.nnnn.n.",".n..nn..n.",".n.nnnn.n.",".n......n."],
+    "door": [".bbbbbbbb.","bbwwbwwbbb",".bbbbbbbb.",".ssssssss.",".snnssnns.",".snnssnns.",".snnssnns.",".snyssyns.",".snnssnns.","aaaaaaaaaa"],
+    "flag": ["..k.......","..kpp.....","..kpppp...","..kpppppp.","..kpppp...","..kpp.....","..k.......","..k..gg...",".gkggggg..","gggggggggg"],
+    "bench": ["..........",".nnnnnnnn.",".nnnnnnnn.","..........",".nnnnnnnn.",".a......a.","nnnnnnnnnn","nnnnnnnnnn",".a......a.",".a......a."],
+    "car": ["..........","...RRRR...","..RddRdR..",".RRddRddR.","RRRRRRRRRR","RRRRRRRRRy","RkkRRRRkkR","kaakRRkaak",".kk....kk.",".........."],
+    "lane": ["cccccccccc","cdccccdccc","RwRwRwRwRw","cccccccccc","ccdccccdcc","RwRwRwRwRw","cccccccccc","cdccccdccc","RwRwRwRwRw","cccccccccc"],
+    "shroom": ["...yyyy...","..yRRyyy..",".yyRRyyRy.","yyyyyyyyyy","yRRyyyRRyy","....ww....","d...ww...d","cd..ww..dc","cccccccccc","cccccccccc"],
+    "note": ["...pppppp.","...pppppp.","...p....p.","...p....p.","...p....p.","...p....p.",".ppp..ppp.","pppp.pppp.","pppp.pppp.",".pp...pp.."],
+    "radio": ["......a...",".....a....","kkkkkkkkkk","klllkddddk","klalkddddk","klllkkkkkk","klalkwywyk","klllkkkkkk","kkkkkkkkkk",".........."],
+    "shield": ["yyy.yy.yyy","yyyyyyyyyy","yyyyggyyyy","yyyggggyyy","yyyyggyyyy","yyggggggyy",".yyyggyyy.",".yyynnyyy.","..yyyyyy..","....yy...."],
+    "heart": ["..........",".ppp..ppp.","pqqppppppp","pqpppppppp","pppppppppp",".pppppppp.","..pppppp..","...pppp...","....pp....",".........."],
+    "tube": ["...RRRR...",".wwRRRRww.",".wwwRRwww.","RRw....wRR","RR......RR","RR......RR","RRw....wRR",".wwwRRwww.",".wwRRRRww.","...RRRR..."],
+    "cart": ["mmmmmmmm..",".m.....m..",".m.....m..",".mss...m..",".msss.mm..","gggsssgggg","ggggggggyg",".mmggggmm.","mamm..mmam",".mm....mm."],
+    "wrench": [".aa...aa..",".a.....a..",".aa...aa..","..aaaaa...","...aaa....","...aaa....","...aaa....","...aaa....","...aRa....","....a....."],
+    "suit": ["..........",".pp....pp.",".pp....pp.",".pppppppp.","..pwppwp..","..pppppp..","..ppwppp..",".pppppppp.",".pppwpppp.",".ppp..ppp."],
     "stars": ["y.......y.","....yy....","....yy....",".yyyyyyyy.","..yyyyyy..","...yyyy...","..yyyyyy..","..yy..yy..","y........y",".........."]
   };
   // swim levels: your points move you up one swim skill at a time (the pool page keeps the same list)
@@ -47,6 +66,10 @@
     {id: 'roofking', name: 'King of the Roof', desc: 'Beat the whole crew at roof ball in the park.', pts: 60, icon: 'crown', park: true},
     {id: 'square', name: 'King of the Court', desc: 'Win a game of four square on the deck.', pts: 40, icon: 'court', park: true},
     {id: 'walk', name: 'Walked It Home', desc: "Get three ice creams home in Walk, Don't Run.", pts: 30, icon: 'icecone', park: true},
+    {id: 'ranger', name: 'Park Ranger', desc: 'Finish a day as the park ranger in the Ranger Mobile.', pts: 40, icon: 'shield', park: true},
+    {id: 'hugs', name: 'Hug Champion', desc: 'Hug Grandma, Yenny and everybody else in the family.', pts: 25, icon: 'heart', park: true},
+    {id: 'captain', name: 'Tube Captain', desc: 'Paddle a tube 40 meters in one ride.', pts: 20, icon: 'tube', park: true},
+    {id: 'boss', name: 'Crew Chief', desc: 'Give leva five jobs and let him finish them.', pts: 25, icon: 'wrench', park: true},
     {id: 'mind', name: 'Mind Reader', desc: 'Make all 8 discoveries about how the crew thinks.', pts: 60, icon: 'bulb', park: true}
   ];
   // two badges the park and the pool page share: you can win them in either place

@@ -6,7 +6,7 @@ export function createCard(o){
   const el = (tag, cls, text) => { const e = document.createElement(tag); if (cls) e.className = cls; if (text !== undefined && text !== null) e.textContent = text; return e; };
   const sfx = n => { if (o.sfx) o.sfx(n); };
   save.pts = Math.max(0, +save.pts || 0); save.badges = save.badges || {};
-  save.n = Object.assign({met: {}, fives: 0, jumps: {}, roof: 0, roofWins: 0, fetch: 0, pets: 0, lists: 0, talks: 0}, save.n || {});
+  save.n = Object.assign({met: {}, fives: 0, jumps: {}, roof: 0, roofWins: 0, fetch: 0, pets: 0, lists: 0, talks: 0, hugs: {}, orders: 0, days: 0}, save.n || {});
   (save.jumpsDone || []).forEach(s => { save.n.jumps[s] = 1; });   // jumps you'd already done before there was a card
   let DK = LC.deck(), ready = false, open = false;
   const BADGE = {}, SHOWN = LC.PARK_BADGES.concat(LC.SHARED_BADGES); SHOWN.forEach(b => { BADGE[b.id] = b; });
@@ -20,7 +20,7 @@ export function createCard(o){
   // (how it looks is in park-ui.css)
   const notes = el('div', 'notes'); notes.setAttribute('role', 'status'); notes.setAttribute('aria-live', 'polite'); document.body.appendChild(notes);
   // a note: {kind, title, pts, icon, tone, secs}. tone: plain, find, hint, gold, big.
-  const held = [], inGame = () => document.body.classList.contains('rb') || document.body.classList.contains('wdr'); setInterval(() => { if (held.length && !inGame()) note(held.shift()); }, 900);      // small talk waits until the game is over
+  const held = [], inGame = () => ['rb', 'wdr', 'job', 'racking'].some(c => document.body.classList.contains(c)); setInterval(() => { if (held.length && !inGame()) note(held.shift()); }, 900);      // small talk waits until the game is over
   function note(n){ if (inGame() && !n.pts && n.tone !== 'gold' && n.tone !== 'big'){ if (held.length < 4) held.push(n); return; } const secs = n.secs || 3.4, d = el('div', 'note' + (n.tone ? ' ' + n.tone : (n.icon || n.kind ? '' : ' plain'))); if (n.icon) d.appendChild(LC.icon(n.icon));
     const t = el('span', 'nt'); if (n.kind) t.appendChild(el('i', null, n.kind)); t.appendChild(el('b', null, n.title)); d.appendChild(t); if (n.pts) d.appendChild(el('em', null, '+' + n.pts));
     if (n.tone === 'hint'){ [...notes.querySelectorAll('.note.hint')].forEach(x => x.remove()); } notes.appendChild(d); while (notes.children.length > 4) notes.firstChild.remove();
@@ -45,7 +45,13 @@ export function createCard(o){
     walk: {g: 'c', text: 'Get an ice cream home without running.', need: 1},
     fetch: {g: 'c', text: 'Throw a toy for Ari or Luke.', need: 1},
     pet: {g: 'c', text: 'Pet a dog.', need: 1},
-    guard: {g: 'c', text: 'Wave at a lifeguard.', need: 1}
+    guard: {g: 'c', text: 'Wave at a lifeguard.', need: 1},
+    tube: {g: 'a', text: 'Climb on the tube in the pool.', need: 1},
+    hug: {g: 'b', text: 'Give somebody a hug.', need: 1},
+    order: {g: 'b', text: 'Ask somebody to do something for you.', need: 1},
+    ranger: {g: 'c', text: 'Be the park ranger for a day.', need: 1},
+    gride: {g: 'c', text: 'Take Grandma for a ride.', need: 1},
+    suit: {g: 'c', text: 'Pick out a suit at the suit rack.', need: 1}
   };
   function newList(){ const rnd = LC.seeded('park list ' + LC.today());
     const ids = ['a', 'b', 'c'].map(g => { const all = Object.keys(JOBS).filter(id => JOBS[id].g === g), pickFrom = all.filter(id => !JOBS[id].ok || JOBS[id].ok()), first = all[Math.floor(rnd() * all.length)]; return pickFrom.includes(first) ? first : pickFrom[0]; });
@@ -77,6 +83,12 @@ export function createCard(o){
         if (p){ note({kind: 'Roof ball', title: won ? `You won, ${v.you} to ${v.them}` : `Good game, ${v.you} to ${v.them}`, pts: p, icon: 'roof'}); award(p); } if (won) badge('roofball'); if (v.king) badge('roofking'); }
       else if (v.kind === 'world'){ job('roofball'); const p = capped('play', v.won ? W.roofQuickWon : W.roofQuickPlayed); if (p){ note({kind: 'Around the World', title: v.won ? 'Last one standing' : 'Good game', pts: p, icon: 'roof'}); award(p); } } }
     else if (kind === 'foursquare' && v){ if (v.kind === 'rally' || v.kind === 'start'){} else if (v.kind === 'game'){ job('foursquare'); const p = capped('play', v.won ? W.roofQuickWon : W.roofQuickPlayed); if (p){ note({kind: 'Four square', title: v.won ? 'King of the court' : 'Good game', pts: p, icon: 'court'}); award(p); } if (v.won) badge('square'); } }
+    else if (kind === 'hug'){ save.n.hugs[v] = 1; award(capped('social', W.five)); job('hug'); const all = o.hugIds ? o.hugIds() : []; if (all.length && all.every(id => save.n.hugs[id])) badge('hugs'); }
+    else if (kind === 'order'){ if (v !== 'asked'){ save.n.orders++; award(capped('social', W.talk)); if (save.n.orders >= 5) badge('boss'); } job('order'); }
+    else if (kind === 'tube'){ job('tube'); if (v && v.far) badge('captain'); }
+    else if (kind === 'suit') job('suit');
+    else if (kind === 'ride'){ if (v === 'gma') job('gride'); }
+    else if (kind === 'ranger' && v){ save.n.days++; job('ranger'); const p = capped('play', v.rides + v.trash + v.tickets ? Math.min(40, 10 + Math.floor(v.pts / 80)) : 0); if (p){ note({kind: 'Ranger for a Day', title: v.best ? `New best, ${v.pts}` : `${v.pts} points`, pts: p, icon: 'shield'}); award(p); } if (v.rides + v.trash + v.tickets >= 5) badge('ranger'); }
     else if (kind === 'walk' && v){ if (v.kind === 'three') badge('walk'); else if (v.kind === 'game' && v.home > 0){ job('walk'); const p = capped('play', Math.min(20, 5 * v.home)); if (p){ note({kind: "Walk, Don't Run", title: v.home + (v.home === 1 ? ' ice cream home' : ' ice creams home'), pts: p, icon: 'icecone'}); award(p); } } }
     store(); refresh(); }
 
@@ -99,7 +111,7 @@ export function createCard(o){
     const ul = el('ul', 'cc-jobs'); list.jobs.forEach(j => { const J = JOBS[j.id], fin = j.n >= J.need, li2 = el('li', fin ? 'done' : ''); li2.appendChild(el('u')); const s = el('span', null, J.text); if (J.need > 1 && !fin) s.appendChild(el('em', null, ` ${j.n} of ${J.need}`)); li2.appendChild(s); li2.appendChild(el('em', null, '+' + W.job)); ul.appendChild(li2); }); body.appendChild(ul);
     body.appendChild(el('p', 'small', list.done ? 'All three done. A new list comes tomorrow.' : `Finish all three for ${W.list} more.`));
     body.appendChild(el('h4', null, 'Around the park')); const sg = el('div', 'cc-stats');
-    [[`${st.stars || 0} / ${st.starTotal || 0}`, 'stars'], [`${st.found || 0} / ${st.foundTotal || 0}`, 'discoveries'], [String(save.n.roofWins || 0), save.n.roofWins === 1 ? 'roof ball win' : 'roof ball wins'], [String((save.roof && save.roof.best) || 0), 'longest rally'], [String((save.square && save.square.reign) || 0), 'rounds as king'], [String((save.walk && save.walk.best) || 0), 'ice creams home']].forEach(([b, s]) => { const d = el('div'); d.appendChild(el('b', null, b)); d.appendChild(el('span', null, s)); sg.appendChild(d); }); body.appendChild(sg);
+    [[`${st.stars || 0} / ${st.starTotal || 0}`, 'stars'], [`${st.found || 0} / ${st.foundTotal || 0}`, 'discoveries'], [String(save.n.roofWins || 0), save.n.roofWins === 1 ? 'roof ball win' : 'roof ball wins'], [String((save.roof && save.roof.best) || 0), 'longest rally'], [String((save.square && save.square.reign) || 0), 'rounds as king'], [String((save.walk && save.walk.best) || 0), 'ice creams home'], [String((save.ranger && save.ranger.best) || 0), 'best ranger day'], [String((save.ranger && save.ranger.rides) || 0), 'rides given'], [String(save.n.orders || 0), 'jobs for leva']].forEach(([b, s]) => { const d = el('div'); d.appendChild(el('b', null, b)); d.appendChild(el('span', null, s)); sg.appendChild(d); }); body.appendChild(sg);
     const h2 = el('h4', null, 'Park badges'); h2.appendChild(el('span', null, SHOWN.filter(b => has(b.id)).length + ' of ' + SHOWN.length)); body.appendChild(h2);
     const bg = el('div', 'cc-badges'), about = el('p', 'cc-about', 'Tap a badge to see how to earn it.');
     SHOWN.forEach(b => { const got = has(b.id), tile = el('button', 'cc-badge' + (got ? '' : ' locked') + (save.fresh === b.id ? ' new' : '') + (aboutId === b.id ? ' sel' : '')); tile.type = 'button'; tile.appendChild(LC.icon(b.icon)); tile.appendChild(el('span', null, b.name)); tile.setAttribute('aria-label', `${b.name}. ${got ? 'Earned.' : 'Not yet.'} ${b.desc}`);

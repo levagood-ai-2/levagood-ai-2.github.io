@@ -1,7 +1,7 @@
 // A game controller, start to finish: pick who you are, walk the park, choose a dive, play the deck games and get around every menu with nothing else plugged in.
 // Anything the browser reports as a standard gamepad works: a Nimbus+, Xbox, PlayStation or Switch Pro controller.
 // Some browsers never pass on a Nimbus's Menu button, its d-pad or its stick clicks, so none of those is ever the only way to do something:
-// the left stick gets around the menus, L2 picks a dive, and holding L1 is the same as Menu.
+// the left stick gets around the menus, L2 picks a dive, and the wheel (hold L1) has the menu, the map and the radio on it.
 const A = 0, B = 1, X = 2, Y = 3, L1 = 4, R1 = 5, L2 = 6, R2 = 7, BACK = 8, START = 9, L3 = 10, UP = 12, DOWN = 13, LEFT = 14, RIGHT = 15, N = 17;
 const LETTERS = {xbox: ['A', 'B', 'X', 'Y'], sony: ['✕', '○', '□', '△'], nintendo: ['B', 'A', 'Y', 'X']};
 const FOCUS = 'button:not([disabled]),a[href],input:not([disabled])';
@@ -34,7 +34,7 @@ export function createPad(o){
 
   // ---------------- menus ----------------
   // whatever is on top of the park right now
-  function scope(){ const G = document.querySelectorAll('.gate.on'); if (G.length) return G[G.length - 1]; const q = document.querySelector('#menu.on') || document.querySelector('.chat.on') || document.querySelector('.inside.on'); return q || (o.titled() ? document.getElementById('title') : null); }
+  function scope(){ const G = document.querySelectorAll('.gate.on'); if (G.length) return G[G.length - 1]; const q = document.querySelector('.bigmap.on') || document.querySelector('#menu.on') || document.querySelector('.dock.on') || document.querySelector('body:not(.inside-on) .chat.on') || document.querySelector('.inside.on'); return q || (o.titled() ? document.getElementById('title') : null); }
   const seen = e => { const r = e.getBoundingClientRect(); return r.width > 2 && r.height > 2 && e.offsetParent !== null && getComputedStyle(e).visibility !== 'hidden'; }, list = box => [...box.querySelectorAll(FOCUS)].filter(seen);
   const first = box => { for (const s of box.id === 'title' ? ['#t-play'] : box.id === 'chat' ? ['#chat-chips button'] : ['.next', '[data-go]', '#help-go', '#menu-go', '.pill.go', '.pill.ink', 'button:not([aria-label="Close"])']){ const e = [...box.querySelectorAll(s)].find(q => !q.disabled && seen(q)); if (e) return e; } return box.id === 'chat' ? null : list(box)[0] || null; };
   const land = e => { if (!e) return; e.focus({preventScroll: true}); if (e.closest('#title')) return; e.scrollIntoView({block: 'nearest', inline: 'nearest'}); };
@@ -57,7 +57,7 @@ export function createPad(o){
       else if (t){ const L = ['#t-play', '#t-look', '#t-help', '.title-top a[href="pool.html"]', '[data-menu]'].map(s => box.querySelector(s)).filter(e => e && seen(e)), i = L.indexOf(cur); land(L[Math.max(0, Math.min(L.length - 1, (i < 0 ? 0 : i + dy)))]); }
       else if (range && dx) slide(cur, dx);
       else { const e = cur && mine() ? toward(box, cur, dx, dy) : first(box); if (e){ auto = false; land(e); o.tick(); } else if (dy){ const s = scroller(box, cur || box); if (s) s.scrollBy({top: dy * 90, behavior: 'smooth'}); } } }
-    if (Math.abs(ry) > 0.1){ const s = scroller(box, cur || box); if (s) s.scrollTop += ry * Math.abs(ry) * dt * 1500; }
+    if (Math.abs(ry) > 0.1 && box.id !== 'bigmap'){ const s = scroller(box, cur || box); if (s) s.scrollTop += ry * Math.abs(ry) * dt * 1500; }
     if (now[A] && !was[A] && !mute[A]){ cur = document.activeElement; if (mine()){ auto = true; if (!(cur.tagName === 'INPUT' && /text|search|email/.test(cur.type || 'text'))) cur.click(); } }
     else if (now[B] && !was[B] && !mute[B] && box.id !== 'title') esc();
     else if (P.menu){ if (box.id === 'title'){ const m = box.querySelector('[data-menu]'); if (m) m.click(); } else esc(); } }
@@ -67,12 +67,19 @@ export function createPad(o){
     let any = false; for (let i = 0; i < N; i++){ const b = g.buttons[i], v = b ? Math.max(b.value || 0, b.pressed ? 1 : 0) : 0; val[i] = v; was[i] = now[i]; now[i] = v > (was[i] ? 0.22 : 0.34) ? 1 : 0; if (now[i] && !was[i]){ any = true; mute[i] = 0; } held[i] = now[i] ? held[i] + dt : was[i] ? held[i] : 0; }
     const [lx, ly] = stick(g, 0), [rx, ry] = stick(g, 2), fresh = !P.on; if (any || Math.hypot(lx, ly) > 0.3 || Math.hypot(rx, ry) > 0.3){ use(true); if ((lockT -= dt) <= 0){ lockT = 15; awake(); } } else lockT -= dt;
     if (!P.on) return;
-    P.menu = !!((now[START] && !was[START]) || (now[BACK] && !was[BACK]));
-    if (now[L1] && held[L1] > 0.6 && !mute[L1]){ mute[L1] = 1; P.menu = true; } if (!now[L1] && was[L1] && !mute[L1] && held[L1] < 0.45) P.wave = true;      // tap it to wave, hold it for the menu
+    P.menu = !!(now[START] && !was[START]); const mapHit = now[BACK] && !was[BACK];
+    // L1: tap it to wave, hold it for the wheel. Point with either stick and let go
+    if (o.wheel){ const W = o.wheel; if (W.on && wheelMine){ if (!now[L1]){ W.done(true); wheelMine = false; hush(); return; } if (now[B] && !was[B]){ W.done(false); wheelMine = false; hush(); return; } if (now[A] && !was[A]){ W.done(true); wheelMine = false; hush(); return; } const hx = now[RIGHT] - now[LEFT], hy = now[DOWN] - now[UP]; if (hx || hy) W.aim(hx, hy); else W.stick(lx, ly, rx, ry); for (let i = 0; i < N; i++) if (now[i] && i !== L1) mute[i] = 1; P.menu = false; return; } wheelMine = false; }
+    if (now[L1] && held[L1] > 0.20 && !mute[L1]){ mute[L1] = 1; if (o.wheel && !scope() && o.wheel.open('pad')){ wheelMine = true; return; } P.menu = true; } if (!now[L1] && was[L1] && !mute[L1] && held[L1] < 0.45) P.wave = true;
+    if (document.querySelector('#padcard.on')){ hush(); return; }      // the controller card reads the buttons itself
+    if (mapHit && o.map && o.map()){ for (let i = 0; i < N; i++) if (now[i]) mute[i] = 1; last = null; return; }
     const box = scope(); if (box && fresh && box.id === 'title'){ now.forEach((v, i) => { if (v) mute[i] = 1; }); last = box; dirWas = 'x'; land(first(box)); P.menu = false; return; }      // the first press on the title only says hello: nothing starts by accident
-    if (box){ menus(box, dt, lx, ly, ry); for (let i = 0; i < N; i++) if (now[i]) mute[i] = 1; P.wave = P.menu = false; return; }
+    if (box){ if (box.id === 'chat'){ const hit = (b, q) => { if (now[b] && !was[b] && !mute[b]){ const e = box.querySelector(q); if (e) e.click(); } }; hit(X, '[data-do=hug],[data-do=pet]'); hit(Y, '[data-do=inside]'); } menus(box, dt, lx, ly, ry); if (box.id === 'rack') P.cx = rx; if (box.id === 'bigmap' && o.mapStick) o.mapStick(dt, rx, ry, (val[R2] > 0.12 ? val[R2] : 0) - (val[L2] > 0.12 ? val[L2] : 0)); for (let i = 0; i < N; i++) if (now[i]) mute[i] = 1; P.wave = P.menu = false; return; }
     last = null; if (P.menu){ for (let i = 0; i < N; i++) if (now[i]) mute[i] = 1; esc(); return; }
     P.x = lx; P.y = ly; const c = Math.hypot(rx, ry), k = c ? Math.pow(c, 0.7) : 0; P.cx = rx * k; P.cy = ry * k; P.lt = val[L2] > 0.12 ? val[L2] : 0; P.rt = val[R2] > 0.12 ? val[R2] : 0;
-    if (o.walking()){ const d = (P.hit(RIGHT) || P.hit(L2) ? 1 : 0) - (P.hit(LEFT) ? 1 : 0); if (d) o.jump(d); if (P.hit(UP)) o.card(); if (P.hit(DOWN)) o.radio(); if (P.hit(11)) o.recenter(); } else if (o.looking()) o.look(dt, P); };
+    if (o.walking()){ const d = (P.hit(RIGHT) || P.hit(L2) ? 1 : 0) - (P.hit(LEFT) ? 1 : 0); if (d) o.jump(d); if (P.hit(UP)) o.card(); if (P.hit(DOWN)) o.radio(); if (P.hit(11)) o.recenter(); if (P.hit(L3)) o.keepRunning(); } else if (o.looking()) o.look(dt, P); };
+  const hush = () => { for (let i = 0; i < N; i++) if (now[i]) mute[i] = 1; P.wave = P.menu = false; }; let wheelMine = false; P.quiet = hush;
+  /** a shake in the hands, on controllers that have one. big and small: the two motors, 0 to 1 */
+  P.rumble = (big, small, ms) => { if (!P.on || !o.rumble || !o.rumble()) return; try { const g = navigator.getGamepads()[idx], v = g && g.vibrationActuator; if (v && v.playEffect) v.playEffect('dual-rumble', {startDelay: 0, duration: ms, strongMagnitude: Math.min(1, big), weakMagnitude: Math.min(1, small)}).catch(() => {}); } catch (e) {} };
   P.BTN = {A, B, X, Y, L1, R1, L2, R2, L3}; return P;
 }

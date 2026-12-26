@@ -1,5 +1,6 @@
 // The look of the park: a sky with real scattering and real clouds, sunlight with soft-edged shadows near and far, air you can see through, and the finishing passes that make it feel filmed.
 import * as THREE from 'three';
+import {PASS} from './park-gfx.js?v=5';
 
 const V2 = THREE.Vector2, V3 = THREE.Vector3, M4 = THREE.Matrix4, C3 = THREE.Color, cl = (x, a, b) => x < a ? a : x > b ? b : x, sm = (a, b, x) => { const t = cl((x - a) / (b - a), 0, 1); return t * t * (3 - 2 * t); };
 const FS = 'varying vec2 vUv; void main(){ vUv = uv; gl_Position = vec4(position.xy, 0.0, 1.0); }';
@@ -124,7 +125,9 @@ export function createSunRig(sun, scene, tier){
   const dir = new V3(0.3, 0.8, 0.4).normalize(), right = new V3(), up = new V3(), UP = new V3(0, 1, 0), f = new V3(), c = new V3(); let hN = -1, hF = -1, n = 0; const lastD = new V3(9, 9, 9), lastF = new V3(9e9, 0, 0);
   function put(L, x, z, h, len){ const cam = L.shadow.camera, N = L.shadow.mapSize.x; cam.left = -h; cam.right = h; cam.top = h; cam.bottom = -h; cam.near = 1; cam.far = len * 2; cam.updateProjectionMatrix(); const tx = 2 * h / N; L.shadow.normalBias = Math.max(0.006, tx * 1.1); L.shadow.bias = -Math.max(0.00006, tx * 1.2 / (len * 2)); L.shadow.radius = (len * 2) * 0.0105 / (2 * h);      // how wide the soft edge gets for each unit of depth between the thing and its shadow
     right.crossVectors(UP, dir).normalize(); up.crossVectors(dir, right).normalize(); f.set(x, 0, z); const fx = f.dot(right), fy = f.dot(up); c.copy(f).addScaledVector(right, Math.round(fx / tx) * tx - fx).addScaledVector(up, Math.round(fy / tx) * tx - fy); L.target.position.copy(c); L.position.copy(c).addScaledVector(dir, len); L.target.updateMatrixWorld(); L.updateMatrixWorld(); }
-  return {dir, far, focus(x, z, h, force){ const len = h > 60 ? 380 : 90; put(sun, x, z, h, len); n++; const hf = Math.max(105, h * 3.2), cx = h > 60 ? x : Math.round(x / 24) * 24, cz = h > 60 ? z : Math.round(z / 24) * 24; f.set(cx, hf, cz); if (force || lastF.distanceTo(f) > 1 || lastD.distanceTo(dir) > 0.006 || n % 12 === 0){ lastF.copy(f); lastD.copy(dir); put(far, cx, cz, hf, 380); far.shadow.needsUpdate = true; } }};
+  sun.shadow.autoUpdate = false; PASS.near = sun.shadow.camera; let tN = 0, tF = 0; const api = {dir, far, farDue: false,
+  /** the close map every other frame or so, the wide one only when the ground under it or the sun has moved: never both in one frame */
+  focus(x, z, h, force){ const len = h > 60 ? 380 : 90, now = performance.now(), jump = force || Math.abs(h - hN) > 0.5; n++; const near = jump || now - tN > 21; if (near){ put(sun, x, z, h, len); hN = h; tN = now; sun.shadow.needsUpdate = true; } api.farDue = false; if (near && !jump) return; const hf = Math.max(105, h * 3.2), cx = h > 60 ? x : Math.round(x / 24) * 24, cz = h > 60 ? z : Math.round(z / 24) * 24; f.set(cx, hf, cz); if (force || lastF.distanceTo(f) > 1 || lastD.distanceTo(dir) > 0.006 || now - tF > 2500){ tF = now; lastF.copy(f); lastD.copy(dir); put(far, cx, cz, hf, 380); far.shadow.needsUpdate = api.farDue = true; } }}; return api;
 }
 
 // ---------------- the finishing passes ----------------

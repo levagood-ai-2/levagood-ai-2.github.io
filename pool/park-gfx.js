@@ -12,10 +12,16 @@ export const noMirror = o => { o.traverse(q => { if (q.layers.mask === 1) q.laye
 // ---------------- how much the machine can take ----------------
 // Three levels. The page starts on a guess from the device, then watches its own frame time and steps down if it has to.
 export const TIERS = {
-  low:    {name: 'low',    pixelRatio: 1.0,  shadow: 1024, shadowHalf: 24, post: false, ao: false, bloom: false, reflect: false, grass: 0,     skyOct: 3, leaves: 0.45, msaa: 0, far: 0.6},
-  medium: {name: 'medium', pixelRatio: 1.5,  shadow: 2048, shadowHalf: 24, post: true,  ao: false, bloom: true,  reflect: false, grass: 42000, skyOct: 4, leaves: 0.7,  msaa: 2, far: 0.8},
-  high:   {name: 'high',   pixelRatio: 2.0,  shadow: 4096, shadowHalf: 27, post: true,  ao: true,  bloom: true,  reflect: true,  grass: 120000, skyOct: 5, leaves: 1.0,  msaa: 4, far: 1.0}
+  low:    {name: 'low',    pixelRatio: 1.0,  px: 1.7e6, shadow: 1024, shadowHalf: 24, post: false, ao: false, bloom: false, reflect: false, grass: 0,     skyOct: 3, leaves: 0.45, msaa: 0, far: 0.6},
+  medium: {name: 'medium', pixelRatio: 1.5,  px: 3.1e6, shadow: 2048, shadowHalf: 24, post: true,  ao: false, bloom: true,  reflect: false, grass: 42000, skyOct: 4, leaves: 0.7,  msaa: 2, far: 0.8},
+  high:   {name: 'high',   pixelRatio: 2.0,  px: 5.0e6, shadow: 4096, shadowHalf: 27, post: true,  ao: true,  bloom: true,  reflect: true,  grass: 120000, skyOct: 5, leaves: 1.0,  msaa: 4, far: 1.0}
 };
+/** how sharp to draw: as sharp as the screen, up to a budget of pixels, so a big high-density window doesn't cost four times what it should */
+export const sharpness = t => Math.max(0.75, Math.min(window.devicePixelRatio || 1, t.pixelRatio, Math.sqrt(t.px / Math.max(1, innerWidth * innerHeight))));
+/** which picture is being drawn: some of the park sits out the close-up shadow map, or the mirror in the water */
+export const PASS = {near: null};
+export function sitOut(im, {near, mirror}){ const u = im.userData; if (near){ im.onBeforeShadow = (r, o, c, sc) => { u.n0 = im.count; if (sc === PASS.near) im.count = Math.min(im.count, near(im)); }; im.onAfterShadow = () => { im.count = u.n0; }; }
+  if (mirror){ im.onBeforeRender = (r, s, c) => { u.n1 = im.count; if (c.userData.mirror) im.count = Math.min(im.count, mirror(im)); }; im.onAfterRender = () => { im.count = u.n1; }; } return im; }
 export function pickTier(){
   let want = null; try { want = new URLSearchParams(location.search).get('q') || localStorage.getItem('park_quality'); } catch (e) {}
   if (want && TIERS[want]) return {tier: TIERS[want], auto: false};
@@ -146,8 +152,8 @@ export function makeTextures(renderer){
   T.asphalt = makeMaps(512, (u, v) => 0.5 + (pnoise(P1, u * 128, v * 128, 128) - 0.5) * 0.7 + (pnoise(P2, u * 256, v * 256, 256) - 0.5) * 0.4,
     (u, v, h) => { const m = pfbm(P3, u, v, 3, 3), s = pnoise(P2, u * 256, v * 256, 256); const k = 0.82 + (m - 0.5) * 0.3 + (h - 0.5) * 0.35 + (s > 0.9 ? 0.5 : 0); return tint([74, 76, 82], k); }, 3.0);
   // the bike path and the park paths: packed fine gravel, warm gray
-  T.path = makeMaps(256, (u, v) => 0.5 + (pnoise(P1, u * 90, v * 90, 90) - 0.5) * 0.6 + (pfbm(P2, u, v, 4, 3) - 0.5) * 0.3,
-    (u, v, h) => tint([186, 172, 148], 0.9 + (h - 0.5) * 0.4 + (pfbm(P3, u, v, 2, 3) - 0.5) * 0.16), 2.6);
+  T.path = makeMaps(512, (u, v) => 0.5 + (pnoise(P1, u * 200, v * 200, 200) - 0.5) * 0.55 + (pnoise(P2, u * 96, v * 96, 96) - 0.5) * 0.20 + (pfbm(P3, u, v, 4, 3) - 0.5) * 0.14,
+    (u, v, h) => { const s = pnoise(P3, u * 200 + 0.5, v * 200, 200); return tint([184, 172, 151], 0.90 + (h - 0.5) * 0.30 + (s > 0.86 ? 0.13 : s < 0.12 ? -0.14 : 0) + (pfbm(P2, u, v, 3, 4) - 0.5) * 0.20); }, 1.25);
   // ball diamond dirt and the volleyball sand
   T.dirt = makeMaps(256, (u, v) => 0.5 + (pnoise(P2, u * 128, v * 128, 128) - 0.5) * 0.5 + (pfbm(P1, u, v, 4, 3) - 0.5) * 0.25,
     (u, v, h) => tint([176, 134, 98], 0.92 + (h - 0.5) * 0.20 + (pfbm(P3, u, v, 3, 3) - 0.5) * 0.16), 1.6);
@@ -353,7 +359,7 @@ export function createGrass(scene, tier, mask){
   const geo = new THREE.InstancedBufferGeometry(); geo.instanceCount = N; geo.setAttribute('position', new THREE.Float32BufferAttribute(hi ? [-1, 0, 0, 1, 0, 0, -0.66, 0.52, 0, 0.66, 0.52, 0, 0, 1, 0] : [-1, 0, 0, 1, 0, 0, 0, 1, 0], 3)); geo.setIndex(hi ? [0, 1, 2, 2, 1, 3, 2, 3, 4] : [0, 1, 2]);
   geo.setAttribute('aA', new THREE.InstancedBufferAttribute(A, 4)); geo.setAttribute('aB', new THREE.InstancedBufferAttribute(B, 4)); geo.boundingSphere = new THREE.Sphere(new THREE.Vector3(), 1e6);
   const U = {uCenter: {value: new THREE.Vector3()}, uFeet: {value: new THREE.Vector3(0, -100, 0)}, uMask: {value: mask.texture}, uMaskMin: {value: new THREE.Vector2(mask.x0, mask.z0)}, uMaskSize: {value: new THREE.Vector2(mask.w, mask.d)}};
-  const m = new THREE.MeshLambertMaterial({color: '#ffffff', side: THREE.DoubleSide});
+  const m = new THREE.MeshStandardMaterial({color: '#ffffff', side: THREE.DoubleSide, roughness: 1, metalness: 0});      // lit by the sky like the lawn under it, so blades in the shade aren't black
   m.onBeforeCompile = sh => { Object.assign(sh.uniforms, U, {uWindT: WIND.time, uWindK: WIND.strength});
     sh.vertexShader = sh.vertexShader.replace('#include <common>', `#include <common>
       attribute vec4 aA; attribute vec4 aB; uniform vec3 uCenter; uniform vec3 uFeet; uniform sampler2D uMask; uniform vec2 uMaskMin; uniform vec2 uMaskSize; uniform float uWindT; uniform float uWindK; varying float vTip; varying vec3 vTone;`)
@@ -370,8 +376,8 @@ export function createGrass(scene, tier, mask){
         vec3 transformed = wp;`);
     sh.fragmentShader = sh.fragmentShader.replace('#include <common>', '#include <common>\nvarying float vTip; varying vec3 vTone;')
       .replace('#include <normal_fragment_begin>', 'float faceDirection = 1.0; vec3 normal = normalize(vNormal); vec3 nonPerturbedNormal = normal;')      // both sides of a blade catch the light the same: half of them used to come out black
-      .replace('#include <color_fragment>', 'diffuseColor.rgb *= mix(vec3(0.040, 0.078, 0.014), mix(vec3(0.115, 0.205, 0.040), vec3(0.215, 0.230, 0.085), smoothstep(0.86, 1.0, vTone.x)), vTip) * (0.70 + vTone.y * 0.62);'); };
-  m.customProgramCacheKey = () => 'blades2';
+      .replace('#include <color_fragment>', 'diffuseColor.rgb *= mix(vec3(0.080, 0.140, 0.027), mix(vec3(0.182, 0.300, 0.062), vec3(0.268, 0.300, 0.110), smoothstep(0.86, 1.0, vTone.x)), vTip) * (0.76 + vTone.y * 0.50) * 0.76;'); };
+  m.customProgramCacheKey = () => 'blades3';
   const mesh = new THREE.Mesh(geo, m); mesh.frustumCulled = false; mesh.receiveShadow = true; mesh.castShadow = false; mesh.userData.dyn = true; mesh.name = 'blades'; scene.add(mesh);
   return {mesh, at(x, y, z, on){ U.uCenter.value.set(x, 0, z); U.uFeet.value.set(x, on ? y : -100, z); mesh.visible = on !== null; }};
 }

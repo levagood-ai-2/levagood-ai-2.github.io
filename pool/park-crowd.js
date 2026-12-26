@@ -3,32 +3,33 @@
 const R = Math.random, TAU = Math.PI * 2, pick = a => a[(R() * a.length) | 0], angTo = (a, b) => { let d = (b - a) % TAU; if (d > Math.PI) d -= TAU; if (d < -Math.PI) d += TAU; return d; };
 export function createCrowd(E){      // E: what the park lends us (see the call in park3d.html)
   const {THREE, CAST, TIER, X, Z, S} = E, G = [], N = {high: 27, medium: 11, low: 5}[TIER.name]; let ready = false, ball = null;
-  // the same swimmer in another color: how far each channel has to move from the color they were painted
-  const WORE = {p2: '#1f5fa8', p3: '#d07a26', p4: '#2a86a0', p5: '#b03a5c', k1: '#2f7fc4'}, ca = new THREE.Color(), cb = new THREE.Color(), dyed = (id, to) => { if (!to || !WORE[id]) return undefined; ca.set(WORE[id]); cb.set(to); return ['r', 'g', 'b'].map(k => Math.min(7, cb[k] / Math.max(0.015, ca[k]))); };
-  const add = (cid, o = {}) => { const m = /^(p[1238]|p9|k[12]|gm\d)$/.test(cid), a = E.actorFrom({cid, fem: !m, cloth: dyed(cid, o.cloth), tint: o.tint, hairTint: o.hair, gait: {}, smile: 0.35 + R() * 0.4}); const g = Object.assign({a, cid, x: 0, y: 0, z: 0, yaw: 0, t: R() * 9, phase: 0, kid: cid[0] === 'k', cheerT: 0, lookT: 0}, o); G.push(g); a.g.visible = true; return g; };
+  const WORE = {k1: '#2f7fc4'}, ca = new THREE.Color(), cb = new THREE.Color(), dyed = (id, to) => { if (!to || !WORE[id]) return undefined; ca.set(WORE[id]); cb.set(to); return ['r', 'g', 'b'].map(k => Math.min(7, cb[k] / Math.max(0.015, ca[k]))); };
+  const add = (cid, o = {}) => { const m = /^(p(1|2|3|8|9|11|18|19)|k[12]|gm\d)$/.test(cid), a = E.actorFrom({cid, fem: !m, swim: o.swim, cloth: dyed(cid, o.cloth), tint: o.tint, hairTint: o.hair, gait: {}, smile: 0.35 + R() * 0.4}); const g = Object.assign({a, cid, x: 0, y: 0, z: 0, yaw: 0, t: R() * 9, phase: 0, kid: cid[0] === 'k', cheerT: 0, lookT: 0}, o); G.push(g); a.g.visible = true; return g; };
+  // everybody on the deck is dressed to swim. Style, pattern (see park-suits.js), and two colors
+  const W = (style, pattern, a, b, c) => ({style, pattern, a, b, c});
   const put = (g, x, z, yaw, y = 0) => { g.x = x; g.z = z; g.y = y; g.yaw = yaw; g.a.g.position.set(x, y, z); g.a.g.rotation.y = yaw; };
   // ---- who is here today, most important first: a small machine stops partway down the list
   const L = E.loungers, CAST_LIST = [
-    () => { const g = add('p2', {kind: 'lap', lane: 193, speed: 1.15}); put(g, X(230), Z(193), Math.PI / 2, 0); g.dir = 1; },
-    () => { const g = add('p4', {kind: 'recline', arm: 1}); lie(g, L[13]); },
+    () => { const g = add('p2', {kind: 'lap', lane: 193, speed: 1.15, swim: W('trunks', 0, '#1b1c22', '#5bb6ea')}); put(g, X(230), Z(193), Math.PI / 2, 0); g.dir = 1; },
+    () => { const g = add('p4', {kind: 'recline', arm: 1, swim: W('one', 1, '#1c2750', '#f4f3ee')}); lie(g, L[13]); },
     () => { const g = add('k1', {kind: 'play'}); put(g, X(356), Z(212), 1); },
-    () => { const g = add('p8', {kind: 'walk', i: 0, dir: 1, off: 0.0}); put(g, X(LOOP[0][0]), Z(LOOP[0][1]), 0); g.mate = null; },
-    () => { const g = add('p3', {kind: 'recline', arm: 2}); lie(g, L[16]); },
-    () => { const g = add('p6', {kind: 'walk', i: 0, dir: 1, off: 0.75}); put(g, X(LOOP[0][0]) + 0.7, Z(LOOP[0][1]), 0); },
-    () => { const g = add('p2', {kind: 'ball', at: [X(262), Z(262)], tint: [0.62, 0.50, 0.42], cloth: '#2c8f6e'}); stand(g); },
-    () => { const g = add('p3', {kind: 'ball', at: [X(276), Z(270)], cloth: '#c0392b'}); stand(g); },
-    () => { const g = add('p5', {kind: 'ball', at: [X(266), Z(280)]}); stand(g); ball = makeBall(); },
+    () => { const g = add('p18', {kind: 'walk', i: 0, dir: 1, off: 0.0, swim: W('trunks', 4, '#12707a', '#f4c63d')}); put(g, X(LOOP[0][0]), Z(LOOP[0][1]), 0); g.mate = null; },
+    () => { const g = add('p3', {kind: 'recline', arm: 2, swim: W('trunks', 3, '#f0705a', '#f4c63d', '#f7efe0')}); lie(g, L[16]); },
+    () => { const g = add('p16', {kind: 'walk', i: 0, dir: 1, off: 0.75, swim: W('dress', 2, '#6a3fa0', '#f4f3ee')}); put(g, X(LOOP[0][0]) + 0.7, Z(LOOP[0][1]), 0); },
+    () => { const g = add('p2', {kind: 'ball', at: [X(262), Z(262)], tint: [0.62, 0.50, 0.42], swim: W('trunks', 1, '#5cc7a6', '#1c2750')}); stand(g); },
+    () => { const g = add('p3', {kind: 'ball', at: [X(276), Z(270)], swim: W('shirt', 9, '#f4f3ee', '#c2273a', '#c2273a')}); stand(g); },
+    () => { const g = add('p5', {kind: 'ball', at: [X(266), Z(280)], swim: W('tank', 5, '#2257c4', '#5bb6ea', '#f4f3ee')}); stand(g); ball = makeBall(); },
     () => { const g = add('k2', {kind: 'play'}); put(g, X(364), Z(196), 2); },
-    () => { const g = add('p1', {kind: 'chat', grp: 0, turn: 0}); put(g, X(306), Z(328), 0.9); },
-    () => { const g = add('p7', {kind: 'chat', grp: 0, turn: 1}); put(g, X(310.5), Z(330.5), -1.9); },
-    () => { const g = add('p2', {kind: 'diver', board: [164, 118, 150, 1], cloth: '#7a2fa0'}); put(g, X(104), Z(164), Math.PI / 2); g.step = 'queue'; g.wait = 4; },
-    () => { const g = add('p9', {kind: 'chat', grp: 1, turn: 0}); put(g, X(381), Z(66), Math.PI); g.counter = 1; },
-    () => { const g = add('p4', {kind: 'edge', cloth: '#2f62a0'}); edge(g, 213.5, 170, Math.PI / 2); },
-    () => { const g = add('p5', {kind: 'edge', cloth: '#a83c40', tint: [0.72, 0.66, 0.62]}); edge(g, 213.5, 174, Math.PI / 2); },
-    () => { const g = add('p5', {kind: 'recline', arm: 0, cloth: '#7c3f92'}); lie(g, L[9]); },
-    () => { const g = add('k3', {kind: 'chat', grp: 2, turn: 0}); put(g, X(395), Z(190), -1.4); },
-    () => { const g = add('p3', {kind: 'diver', board: [216, 112, 156, 3], cloth: '#1d6fb8', tint: [2.3, 2.5, 2.7]}); put(g, X(102), Z(212), Math.PI / 2); g.step = 'queue'; g.wait = 9; },
-    () => { const g = add('p2', {kind: 'recline', arm: 1, cloth: '#d9b13b', tint: [0.80, 0.72, 0.66]}); lie(g, L[1]); },
+    () => { const g = add('p11', {kind: 'chat', grp: 0, turn: 0, swim: W('trunks', 6, '#c2273a', '#f4f3ee')}); put(g, X(306), Z(328), 0.9); },
+    () => { const g = add('p4', {kind: 'chat', grp: 0, turn: 1, tint: [0.70, 0.60, 0.53], swim: W('shirt', 5, '#12707a', '#5cc7a6', '#f4f3ee')}); put(g, X(310.5), Z(330.5), -1.9); },
+    () => { const g = add('p2', {kind: 'diver', board: [164, 118, 150, 1], swim: W('trunks', 9, '#6a3fa0', '#f4c63d', '#f4c63d')}); put(g, X(104), Z(164), Math.PI / 2); g.step = 'queue'; g.wait = 4; },
+    () => { const g = add('p19', {kind: 'chat', grp: 1, turn: 0, swim: W('shirt', 1, '#1c2750', '#5bb6ea')}); put(g, X(381), Z(66), Math.PI); g.counter = 1; },
+    () => { const g = add('p4', {kind: 'edge', swim: W('tank', 2, '#c2273a', '#f4f3ee')}); edge(g, 213.5, 170, Math.PI / 2); },
+    () => { const g = add('p5', {kind: 'edge', tint: [0.72, 0.66, 0.62], swim: W('one', 8, '#ee6fa3', '#f4c63d', '#6a3fa0')}); edge(g, 213.5, 174, Math.PI / 2); },
+    () => { const g = add('p5', {kind: 'recline', arm: 0, swim: W('dress', 4, '#1b1c22', '#5cc7a6')}); lie(g, L[9]); },
+    () => { const g = add('k4', {kind: 'chat', grp: 2, turn: 0, swim: W('shorty', 7, '#2257c4', '#f4c63d', '#f4f3ee')}); put(g, X(395), Z(190), -1.4); },
+    () => { const g = add('p3', {kind: 'diver', board: [216, 112, 156, 3], tint: [2.3, 2.5, 2.7], swim: W('trunks', 5, '#1c2750', '#2257c4', '#f4f3ee')}); put(g, X(102), Z(212), Math.PI / 2); g.step = 'queue'; g.wait = 9; },
+    () => { const g = add('p2', {kind: 'recline', arm: 1, tint: [0.80, 0.72, 0.66], swim: W('trunks', 3, '#12707a', '#f4f3ee', '#f4c63d')}); lie(g, L[1]); },
     // out in the park, on the paths: people who aren't here for the pool at all
     ...['p1', 'p6', 'p9', 'p7', 'p8', 'k3', 'p6'].map((cid, n) => () => { const P = (E.paths || []).filter(l => l.length > 8); if (!P.length) return; const line = P[(n * 5 + 2) % P.length], i = Math.floor(line.length * ((n * 0.37 + 0.2) % 0.9)), g = add(cid, {kind: 'stroll', line, i, dir: n % 2 ? 1 : -1, pace: 1.12 + (n % 3) * 0.14, tint: n === 6 ? [0.62, 0.52, 0.45] : undefined, hair: n === 6 ? [0.3, 0.25, 0.2] : undefined}); put(g, line[i][0], line[i][1], 0); })];
   // once around both pools, clear of the chairs and the stands
