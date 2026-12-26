@@ -2,7 +2,7 @@
 // It bounces once in your square and you push it into somebody else's. Miss, or put it out, and you go to square 4; everybody behind you moves up. Square 1 is the king and serves to square 4.
 import {squareWorld, squareRules, SQUARES, SIGN, windUp, GY, BALL, cl, hyp} from './park-squarerules.js?v=1';
 import {mkP} from './park-ballrules.js?v=2';
-import {NAMES, face} from './park-court.js?v=3';
+import {NAMES, face} from './park-court.js?v=4';
 import {ease} from './park-limbs.js?v=1';
 const LINES = {
   mel: {about: 'Little soft ones, right over the line', good: ['Tap tap!', 'Bye!'], out: ['Aw, man.', 'I was looking at the pool.'], bad: ['Oops! That was my one bad.'], king: ["I'm king? I'm king!"], lose: ['You hogged the king square the whole time.']},

@@ -3,6 +3,7 @@
 // loadCast() fetches the pack once; person() makes one of them; Poser drives the skeleton from motion capture, from the park's own poses, or a mix.
 import * as THREE from 'three';
 import { suitPatch, suitUniforms, dress, skirt } from './park-suits.js?v=2';
+import { kitPatch, kitUniforms, dressKit } from './park-kit.js?v=2';
 
 const V3 = THREE.Vector3, Q4 = THREE.Quaternion, DOWN = new V3(0, -1, 0);
 const TYPES = {i16: Int16Array, i8: Int8Array, u16: Uint16Array, u8: Uint8Array, f32: Float32Array};
@@ -50,7 +51,7 @@ const THIN = 'if (uFade < 0.985 && fract(52.9829189 * fract(dot(floor(gl_FragCoo
 function fadeWith(root, U){ root.traverse(o => { if (!o.isMesh) return; const skinned = o.isSkinnedMesh, one = m => { if (!m || OWN.has(m) || m.isShaderMaterial || m.isSpriteMaterial) return m; const was = m.onBeforeCompile, key = m.customProgramCacheKey() + '|thin', q = skinned || o.userData.mine ? m : m.clone();
     q.onBeforeCompile = function(sh, r){ was.call(q, sh, r); sh.uniforms.uFade = U.uFade; sh.fragmentShader = sh.fragmentShader.replace('#include <common>', '#include <common>\nuniform float uFade;').replace('#include <opaque_fragment>', THIN); }; q.customProgramCacheKey = () => key; OWN.add(q); return q; };
   o.material = Array.isArray(o.material) ? o.material.map(one) : one(o.material); }); }
-function skinPatch(m, U, kind, suit){
+function skinPatch(m, U, kind, suit, UK){
   OWN.add(m);
   m.onBeforeCompile = sh => { Object.assign(sh.uniforms, U);
     sh.fragmentShader = sh.fragmentShader.replace('#include <common>', `#include <common>
@@ -64,6 +65,7 @@ function skinPatch(m, U, kind, suit){
         cm = texture2D(tMask, vMapUv).rgb; eyeK = smoothstep(0.86, 0.95, cm.r) * (1.0 - cm.g);
         diffuseColor.rgb *= mix(vec3(1.0), uSkin, cm.g) * mix(vec3(1.0), uCloth, cm.b * (1.0 - cm.g));
         /*SUIT*/
+        /*KIT*/
         diffuseColor.rgb *= mix(1.0, mix(0.52, 0.93, max(cm.g, eyeK)), uWet);
         #endif`)
       .replace('#include <roughnessmap_fragment>', `float roughnessFactor = roughness * mix(0.96 - cm.r * 0.42, 0.60 - cm.r * 0.24, cm.g); roughnessFactor = mix(roughnessFactor, mix(0.34, 0.20, cm.g), uWet * 0.85); roughnessFactor = mix(roughnessFactor, 0.06, eyeK);`)
@@ -78,12 +80,18 @@ function skinPatch(m, U, kind, suit){
           reflectedLight.directDiffuse += Cs * lit * back * mix(vec3(0.10), vec3(0.55, 0.20, 0.10), cm.g) * (0.35 + diffuseColor.rgb) * 0.55 * (1.0 - eyeK);
           reflectedLight.indirectDiffuse += diffuseColor.rgb * cm.g * vec3(0.045, 0.012, 0.006) * pow(1.0 - nv, 2.0); }
         #endif`)
-      .replace('#include <opaque_fragment>', THIN); if (suit) suitPatch(sh, suit, U, kind); };
-  m.customProgramCacheKey = () => 'castskin' + kind + (suit || ''); return m;
+      .replace('#include <opaque_fragment>', THIN); if (suit) suitPatch(sh, suit, U, kind); if (UK) kitPatch(sh, UK); };
+  m.customProgramCacheKey = () => 'castskin' + kind + (suit || '') + (UK ? 'k' : ''); return m;
 }
 function hairPatch(m, U){
   OWN.add(m);
   m.onBeforeCompile = sh => { Object.assign(sh.uniforms, U);
+    sh.vertexShader = sh.vertexShader.replace('#include <common>', '#include <common>\n#ifdef CAP\nuniform vec4 uCap, uCapS;\n#endif').replace('#include <begin_vertex>', `#include <begin_vertex>
+        #ifdef CAP
+        { // under a helmet, nothing pokes out through the shell
+          vec3 q = transformed - uCap.xyz; vec2 h = vec2(q.x / uCapS.x, (q.z - uCapS.w) / uCapS.z); float c = h.y / max(length(h), 1e-4), ln = c > 0.0 ? mix(0.072, 0.139, smoothstep(0.42, 0.86, c)) : mix(0.072, 0.046, smoothstep(0.1, 0.7, -c)), up = smoothstep(ln - 0.006, ln + 0.020, q.y), y = max(0.0, q.y - 0.072) / (uCapS.y - 0.072), l = length(vec3(h, y)), k = l > uCap.w ? uCap.w / l : 1.0;
+          transformed = uCap.xyz + mix(q, vec3(q.x * k, q.y > 0.072 ? 0.072 + (q.y - 0.072) * k : q.y, uCapS.w + (q.z - uCapS.w) * k), up); }
+        #endif`);
     sh.fragmentShader = sh.fragmentShader.replace('#include <common>', '#include <common>\nuniform float uWet; uniform float uSssBias; uniform float uFade; uniform vec3 uHair; uniform float uIn;')
       .replace('#include <shadowmap_pars_fragment>', '#include <shadowmap_pars_fragment>\nvec4 hairSC(vec4 c){ c.z -= uSssBias * 1.5 * c.w; return c; }\n' + SUN_AT)
       .replace('#include <lights_fragment_begin>', THREE.ShaderChunk.lights_fragment_begin.replace(/vDirectionalShadowCoord\[ i \]/g, 'hairSC( vDirectionalShadowCoord[ i ] )'))
@@ -130,11 +138,12 @@ function makePerson(C, id, o){
   for (let i = 0; i < n; i++){ const b = new THREE.Bone(); b.name = names[i]; bones.push(b); B[names[i]] = b; Wp.push(new V3().fromArray(jp, i * 3)); Wq.push(new Q4().fromArray(jq, i * 4)); }
   for (let i = 0; i < n; i++){ const p = par[i]; if (p < 0){ bones[i].position.copy(Wp[i]); bones[i].quaternion.copy(Wq[i]); root.add(bones[i]); } else { const iq = Wq[p].clone().invert(); bones[i].position.copy(Wp[i]).sub(Wp[p]).applyQuaternion(iq); bones[i].quaternion.copy(iq).multiply(Wq[i]); bones[p].add(bones[i]); } }
   root.updateMatrixWorld(true); const skel = new THREE.Skeleton(bones), meshes = {}, wait = [], v3 = c => new V3(c[0], c[1], c[2]);
-  const U0 = {uWet: {value: 0}, uFade: {value: 1}, uSssBias: LIGHT.sssBias, tDetail: {value: detailTex()}, uCloth: {value: v3(o.cloth || [1, 1, 1])}, uHair: {value: v3(o.hair || [1, 1, 1])}}, st = o.skin || [1, 1, 1];
+  const U0 = {uWet: {value: 0}, uFade: {value: 1}, uSssBias: LIGHT.sssBias, tDetail: {value: detailTex()}, uCloth: {value: v3(o.cloth || [1, 1, 1])}, uHair: {value: v3(o.hair || [1, 1, 1])}, uCap: {value: new THREE.Vector4(0, 0, 0, 0.88)}, uCapS: {value: new THREE.Vector4(1, 1, 1, 0)}}, st = o.skin || [1, 1, 1];
   const SK = info.suit || '', SZ = SK ? info.hip / HIP0[SK] : 1, US = SK ? suitUniforms(SK, SZ) : null; if (SK === 'K') C.tex('kid_zones.webp', false, 512).then(t => { US.tZone.value = t; });
+  const UK = B.armL && B.handL && B.calfL ? kitUniforms(n => { const i = names.indexOf(n); return i < 0 ? null : Wp[i]; }, info.hip) : null;      // a hockey jersey, for when they need one (see park-kit.js)
   const bodyTone = info.body ? info.tone.map((v, i) => Math.pow(v / info.body[i], 2.2)) : [1, 1, 1];        // a shared uniform's skin, matched to whose head is on it
   for (const k in E.parts){ const G = C.geometry(id, k), hair = k === 'hair' || k === 'shell', U = Object.assign({}, U0, {tMask: {value: WHITE1()}, uSkin: {value: v3(k === 'body' ? st.map((s, i) => s * bodyTone[i]) : st)}}, (k === 'body' || (k === 'head' && SK !== 'K')) && US);
-    const m = new THREE.MeshStandardMaterial({color: '#ffffff', roughness: hair ? 0.62 : 1, metalness: 0, envMapIntensity: 1}); if (k === 'hair'){ m.alphaTest = 0.34; m.side = THREE.DoubleSide; m.alphaToCoverage = true; } if (k === 'shell' && info.soft){ m.alphaTest = 0.4; m.alphaToCoverage = true; } if (info.comb && hair){ m.side = THREE.DoubleSide; U.uIn = {value: 0.46}; } else if (hair) U.uIn = {value: 1}; const plain = k === 'gear' || k === 'patch'; if (plain){ m.roughness = k === 'gear' ? 0.62 : 0.8; m.polygonOffset = true; m.polygonOffsetFactor = -1; if (k === 'patch'){ m.alphaTest = 0.5; m.emissive.set('#ffffff'); m.emissiveIntensity = 0; C.tex('leva_patch_e.webp', true).then(t => { m.emissiveMap = t; m.needsUpdate = true; }); } else { m.onBeforeCompile = sh => { sh.fragmentShader = sh.fragmentShader.replace('#include <emissivemap_fragment>', 'totalEmissiveRadiance += diffuseColor.rgb * smoothstep(0.45, 0.75, diffuseColor.b - diffuseColor.r) * 1.3;'); }; m.customProgramCacheKey = () => 'castgear'; } } else if (hair) hairPatch(m, U); else skinPatch(m, U, HEADISH[k] ? 'head' : 'body', k === 'body' || (k === 'head' && SK !== 'K') ? SK : '');
+    const m = new THREE.MeshStandardMaterial({color: '#ffffff', roughness: hair ? 0.62 : 1, metalness: 0, envMapIntensity: 1}); if (k === 'hair'){ m.alphaTest = 0.34; m.side = THREE.DoubleSide; m.alphaToCoverage = true; } if (k === 'shell' && info.soft){ m.alphaTest = 0.4; m.alphaToCoverage = true; } if (info.comb && hair){ m.side = THREE.DoubleSide; U.uIn = {value: 0.46}; } else if (hair) U.uIn = {value: 1}; const plain = k === 'gear' || k === 'patch'; if (plain){ m.roughness = k === 'gear' ? 0.62 : 0.8; m.polygonOffset = true; m.polygonOffsetFactor = -1; if (k === 'patch'){ m.alphaTest = 0.5; m.emissive.set('#ffffff'); m.emissiveIntensity = 0; C.tex('leva_patch_e.webp', true).then(t => { m.emissiveMap = t; m.needsUpdate = true; }); } else { m.onBeforeCompile = sh => { sh.fragmentShader = sh.fragmentShader.replace('#include <emissivemap_fragment>', 'totalEmissiveRadiance += diffuseColor.rgb * smoothstep(0.45, 0.75, diffuseColor.b - diffuseColor.r) * 1.3;'); }; m.customProgramCacheKey = () => 'castgear'; } } else if (hair) hairPatch(m, U); else skinPatch(m, U, HEADISH[k] ? 'head' : 'body', k === 'body' || (k === 'head' && SK !== 'K') ? SK : '', k === 'body' ? UK : null);
     const mesh = new THREE.SkinnedMesh(G.L[0], m); mesh.name = id + ':' + k; mesh.receiveShadow = true; mesh.castShadow = !(info.comb && k === 'hair'); mesh.frustumCulled = false; if (G.morphs.length){ mesh.morphTargetInfluences = new Array(G.morphs.length).fill(0); mesh.userData.morphs = G.morphs; } mesh.visible = false;
     root.add(mesh); mesh.bind(skel); meshes[k] = mesh; mesh.userData.L = G.L;
     wait.push(C.tex(G.tex + '.webp', true).then(t => { if (m.map === null){ m.map = t || flat('plain', k === 'body' || k === 'head' ? [196, 150, 126, 255] : [70, 56, 46, 255]); m.needsUpdate = true; } mesh.visible = !mesh.userData.off; mesh.userData.on = true; }));
@@ -146,7 +155,11 @@ function makePerson(C, id, o){
     shape(m, v){ const l = morphs[m]; if (l) for (const [q, i] of l) q.morphTargetInfluences[i] = v; },
     wet(w){ U0.uWet.value = w; }, fade(a){ U0.uFade.value = a; }, wears(o = root){ fadeWith(o, U0); },
     lod(l){ if (l === P.lodNow) return; P.lodNow = l; for (const k in meshes){ const m = meshes[k]; m.geometry = m.userData.L[l]; m.castShadow = !(k === 'hair' && (l === 2 || info.comb)); } },
-    joint(name){ return Wp[P.idx[name]].clone(); }, suitKind: SK, suit: null,
+    joint(name){ return Wp[P.idx[name]].clone(); }, suitKind: SK, suit: null, kitOn: false, tucked: false,
+    /** tuck the hair in under a helmet that's {w, d, top, z} big. Nothing: let it back out */
+    tuck(h){ if (h){ const j = P.joint('head'); U0.uCap.value.set(j.x, j.y, j.z, 0.88); U0.uCapS.value.set(h.w, h.top, h.d, h.z || 0); } if (!!h === P.tucked) return; P.tucked = !!h; for (const k of ['hair', 'shell']){ const m = meshes[k] && meshes[k].material; if (!m) continue; m.defines = m.defines || {}; if (h) m.defines.CAP = ''; else delete m.defines.CAP; m.needsUpdate = true; } },
+    /** put a hockey jersey and shorts on over whatever they're wearing: {a, b, c, name, num, crest}. Nothing: take it off */
+    kit(s){ const m = meshes.body && meshes.body.material; if (!m || !UK) return false; if (s) dressKit(UK, s); if (!!s !== P.kitOn){ P.kitOn = !!s; m.defines = m.defines || {}; if (s) m.defines.KIT = ''; else delete m.defines.KIT; m.needsUpdate = true; if (meshes.skirt) meshes.skirt.visible = !s && !!P.suit && P.suit.style === 'dress'; } return true; },
     /** what they have on to swim: {style, pattern, a, b, words}. See park-suits.js */
     dress(s){ if (!SK || !s) return; P.suit = s; const own = s.style === 'own' && SK === 'K', bm = meshes.body && meshes.body.material;
       const go = () => { dress(SK, US, s); const want = s.style === 'dress' && SK === 'F'; if (want && !meshes.skirt){ const mm = new THREE.MeshStandardMaterial({color: '#ffffff', roughness: 1, metalness: 0, side: THREE.DoubleSide}), UU = Object.assign({}, U0, US, {tMask: {value: WHITE1()}, uSkin: {value: new V3(1, 1, 1)}, uAll: {value: 1}, uDe: {value: new THREE.Vector4(0, 0, 0, 0.7233)}}); mm.map = flat('cloth', [143, 143, 143, 255]); skinPatch(mm, UU, 'body', SK); const sk = skirt({names, wide: info.wide || 1}, SZ, mm); sk.userData.L = [sk.geometry, sk.geometry, sk.geometry]; sk.userData.U = UU; sk.layers.mask = meshes.body.layers.mask; root.add(sk); sk.bind(skel, new THREE.Matrix4()); meshes.skirt = sk; if (P.onMesh) P.onMesh(sk); } if (meshes.skirt) meshes.skirt.visible = want; };

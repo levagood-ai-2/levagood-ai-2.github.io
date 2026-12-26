@@ -56,7 +56,11 @@ export function createCard(o){
     order: {g: 'b', text: 'Ask somebody to do something for you.', need: 1},
     ranger: {g: 'c', text: 'Be the park ranger for a day.', need: 1},
     gride: {g: 'c', text: 'Take Grandma Sweetheart for a ride.', need: 1},
-    suit: {g: 'c', text: 'Pick out a suit at the suit rack.', need: 1}
+    suit: {g: 'c', text: 'Pick out a suit at the suit rack.', need: 1},
+    hockey: {g: 'c', text: 'Play a game of roller hockey.', need: 1},
+    recess: {g: 'c', text: 'Play on 3 things at a playground.', need: 3},
+    bars: {g: 'c', text: 'Make it all the way across the monkey bars.', need: 1},
+    swing: {g: 'a', text: 'Jump off a swing.', need: 1}
   };
   function newList(){ const rnd = LC.seeded('park list ' + LC.today());
     const ids = ['a', 'b', 'c'].map(g => { const all = Object.keys(JOBS).filter(id => JOBS[id].g === g), pickFrom = all.filter(id => !JOBS[id].ok || JOBS[id].ok()), first = all[Math.floor(rnd() * all.length)]; return pickFrom.includes(first) ? first : pickFrom[0]; });
@@ -92,6 +96,9 @@ export function createCard(o){
     else if (kind === 'order'){ if (v !== 'asked'){ save.n.orders++; award(capped('social', W.talk)); if (save.n.orders >= 5) badge('boss'); } job('order'); }
     else if (kind === 'tube'){ job('tube'); if (v && v.far) badge('captain'); }
     else if (kind === 'suit') job('suit');
+    else if (kind === 'play'){ d.toys = d.toys || {}; if (!d.toys[v]){ d.toys[v] = 1; award(capped('play', W.play)); job('recess'); } if (v === 'bars') job('bars'); if (v === 'jumpoff') job('swing'); }
+    else if (kind === 'recess') badge('recess');
+    else if (kind === 'hockey' && v){ if (v.kind === 'game'){ job('hockey'); const p = capped('play', v.won ? W.roofWon : W.roofPlayed); if (p){ note({kind: 'Roller hockey', title: v.won ? `You won, ${v.you} to ${v.them}` : `Good game, ${v.you} to ${v.them}`, pts: p, icon: 'puck'}); award(p); } if (v.won){ badge('hockey'); if (v.group === 'really') badge('travel'); } if (v.goals >= 3) badge('hattrick'); } }
     else if (kind === 'lap' && v){ save.n.laps = (+save.n.laps || 0) + 1; award(capped('play', W.lap)); job('laps'); if (v.band >= 3) badge('laps'); if (v.band >= 5) badge('allday'); }
     else if (kind === 'ring'){ award(capped('play', W.ring)); job('rings'); if (v && v.left === 0) badge('rings'); }
     else if (kind === 'glenn' || kind === 'history'){ save.n.stories = (+save.n.stories || 0) + 1; award(capped('social', W.story)); if (kind === 'glenn') job('glenn'); if (save.n.stories >= 20) badge('historian'); }

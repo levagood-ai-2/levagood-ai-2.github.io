@@ -35,6 +35,7 @@
     "ball": ["...wwww...","..wwwwww..",".wRwwwwRw.",".wwRwwRww.","wwwRwwRwww","wwwRwwRwww",".wwRwwRww.",".wRwwwwRw.","..wwwwww..","...wwww..."],
     "hoop": ["...oooo...","..oookoo..",".okookoko.","ookookokoo","kkkkkkkkkk","ookookokoo","ookookokoo",".okookoko.","..oookoo..","...oooo..."],
     "vball": ["...wwww...","..wwwbbb..",".wwwbbwwb.","yywwbwwwww","yyywbwwwww","wyyybbwwyy","wwwybbbyyy",".wwwwwbyy.","..wwwwwy..","...wwww..."],
+    "puck": ["........nn",".......nn.","......nn..",".....nn...","....nn....","...nn.....","wwnnn.RRRR","wwwn..RRRR","......kkkk",".........."],
     "slide": [".aa.......",".aaRR.....",".a.aRR....",".aa.aRR...",".a...aRR..",".aa...aRR.",".a.....aRR",".aa.....RR",".a......a.",".a......a."],
     "shelter": ["....gg....","...gggg...","..gghggg..",".gghggggg.","gggggggggg",".n......n.",".n.nnnn.n.",".n..nn..n.",".n.nnnn.n.",".n......n."],
     "door": [".bbbbbbbb.","bbwwbwwbbb",".bbbbbbbb.",".ssssssss.",".snnssnns.",".snnssnns.",".snnssnns.",".snyssyns.",".snnssnns.","aaaaaaaaaa"],
@@ -59,7 +60,7 @@
   var LEVELS = [["Bubbles", 0], ["Floater", 50], ["Glider", 125], ["Kicker", 250], ["Freestyle", 400], ["Side Breather", 600], ["Backstroke", 850], ["Breaststroke", 1150], ["Deep Water", 1500], ["Butterfly", 2000]];
   // badges you earn in the park. They sit on the crew card next to the ones from the pool page.
   var PARK_BADGES = [
-    {id: 'highfive', name: 'High Five', desc: 'Get a high five from Em or Mel in the park.', pts: 10, icon: 'hand', park: true},
+    {id: 'highfive', name: 'High Five', desc: 'Get a high five from Em, Mel or Hunt in the park.', pts: 10, icon: 'hand', park: true},
     {id: 'crew', name: 'Met the Crew', desc: 'Say hi to everybody in the park.', pts: 25, icon: 'crew', park: true},
     {id: 'fetch', name: 'Good Throw', desc: 'Throw a toy for Ari or Luke in the park.', pts: 15, icon: 'tball', park: true},
     {id: 'jumps', name: 'Off the Board', desc: 'Do all four jumps into the pool: cannonball, pencil, front flip, back flip.', pts: 30, icon: 'board', park: true},
@@ -78,6 +79,10 @@
     {id: 'hugs', name: 'Hug Champion', desc: 'Hug Grandma Sweetheart, Yenny and everybody else in the family.', pts: 25, icon: 'heart', park: true},
     {id: 'captain', name: 'Tube Captain', desc: 'Paddle a tube 40 meters in one ride.', pts: 20, icon: 'tube', park: true},
     {id: 'boss', name: 'Crew Chief', desc: 'Give leva five jobs and let him finish them.', pts: 25, icon: 'wrench', park: true},
+    {id: 'hockey', name: 'Rink Rat', desc: 'Win a game of roller hockey.', pts: 40, icon: 'puck', park: true},
+    {id: 'hattrick', name: 'Hat Trick', desc: 'Score three goals in one hockey game.', pts: 30, icon: 'puck', park: true},
+    {id: 'travel', name: 'Beat the Travel Team', desc: 'Beat the Travel Team at roller hockey.', pts: 60, icon: 'crown', park: true},
+    {id: 'recess', name: 'Recess', desc: "Do everything on the playground: both slides, the swings, a jump off one, the monkey bars, the wall, the pole, the dome, the fish and the ship's wheel.", pts: 40, icon: 'slide', park: true},
     {id: 'mind', name: 'Mind Reader', desc: 'Make all 8 discoveries about how the crew thinks.', pts: 60, icon: 'bulb', park: true}
   ];
   // two badges the park and the pool page share: you can win them in either place
@@ -86,7 +91,7 @@
     {id: 'rally', name: 'Long Rally', desc: 'Keep a roof ball rally going for 10 hits.', pts: 25, icon: 'rally'}
   ];
   // what things are worth in the park, and the most a day can pay for each kind of thing
-  var PARK = {lap: 5, ring: 3, litter: 2, story: 1, tour: 15, star: 10, hello: 2, five: 3, talk: 2, pet: 1, fetch: 2, jump: 1, newJump: 5, roofPlayed: 10, roofWon: 30, roofQuickPlayed: 5, roofQuickWon: 15, job: 15, list: 30,
+  var PARK = {lap: 5, ring: 3, play: 3, litter: 2, story: 1, tour: 15, star: 10, hello: 2, five: 3, talk: 2, pet: 1, fetch: 2, jump: 1, newJump: 5, roofPlayed: 10, roofWon: 30, roofQuickPlayed: 5, roofQuickWon: 15, job: 15, list: 30,
     cap: {social: 20, play: 60, jump: 10}};
   var DECK_KEY = 'levagood-deck-v1', PARK_KEY = 'leva_park_game';
   function levelOf(p){ var i = 0; for (var k = 0; k < LEVELS.length; k++) if (p >= LEVELS[k][1]) i = k; return i; }

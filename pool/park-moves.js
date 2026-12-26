@@ -1,6 +1,8 @@
 // The things people do with their hands besides swim and play: hug, drive, ride along, skim, fix, write a ticket, pick something up.
 // Each one sets the body the way the park's other poses do (see toonTick), and says where the hands have to be. park-cast.js solves the arms from there.
 import {SPORT} from './park-sportmoves.js?v=1';
+import {RINKMOVES} from './park-rinkmoves.js?v=1';
+import {PLAYMOVES} from './park-playmoves.js?v=1';
 const S = Math.sin, C = Math.cos, ease = v => { v = Math.max(0, Math.min(1, v)); return v * v * (3 - 2 * v); };
 // where a hand goes: o is the thing it's on (or nothing, for a spot in the person's own frame), x y z in that thing's frame, pole is the elbow's side in the person's frame
 const on = (o, x, y, z, pole, w = 1, aim = null) => ({o, x, y, z, pole, w, aim});
@@ -91,4 +93,4 @@ export const MOVES = {
   stoop(r, P, now){ const t = r.stT, k = ease(t / 0.42) * (1 - ease((t - 0.62) / 0.42)); P.hipY = -0.36 * k; P.legL = [-1.35 * k, 0, 0.12]; P.legR = [-0.95 * k, 0, -0.12]; P.shinL = [1.50 * k, 0, 0]; P.shinR = [1.55 * k, 0, 0]; P.footR = [0.35 * k, 0, 0]; P.torso = [0.50 * k, 0, 0]; P.chest = [0.16 * k, -0.12 * k, 0]; P.head = [0.08 * k, 0, 0]; P.armR = [-1.05 * k, 0, -0.04]; P.foreR = [-0.30 + 0.12 * k, 0, 0]; P.armL = [-0.30 * k, 0, 0.12]; P.foreL = [-0.8 * k - 0.2, 0, 0.2]; P.gripR = 0.4 + 0.6 * ease((t - 0.4) / 0.2); }
 };
 function seated(r, P, T){ const kid = Math.max(0, 0.9 - r.hipM) / 0.25, thigh = -1.44 - kid * 0.04, shin = 1.06 - kid * 0.10, b = (T.bob || 0); P.hipY = (T.y || 0.46) - r.hipM + b; P.hips = [-0.10, 0, 0]; P.legL = [thigh, 0, 0.10]; P.legR = [thigh, 0, -0.10]; P.shinL = [shin, 0, 0]; P.shinR = [shin - (T.gas || 0) * 0.10, 0, 0]; P.footL = [0.10, 0, 0]; P.footR = [0.10 + (T.gas || 0) * 0.22, 0, 0]; }
-Object.assign(MOVES, SPORT);
+Object.assign(MOVES, SPORT, PLAYMOVES, RINKMOVES);
