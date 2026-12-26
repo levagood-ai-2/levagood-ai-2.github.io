@@ -270,6 +270,13 @@ main{padding:0 0 40px}
 .steps li{counter-increment:s;position:relative;padding-left:44px;margin-bottom:16px}
 .steps li::before{content:counter(s,decimal-leading-zero);position:absolute;left:0;top:2px;font-weight:900;font-size:13px;color:#FF2E88}
 nav .links{display:flex;align-items:center}
+/* the crew, with their pictures */
+.crew-cards{grid-template-columns:repeat(auto-fit,minmax(min(100%,400px),1fr))}
+.crew-cards .card:first-child{grid-column:1/-1}
+.crew-cards .card{display:grid;grid-template-columns:96px minmax(0,1fr);gap:0 18px;align-items:start;padding:18px}
+.crew-cards .card img{display:block;width:96px;height:120px;object-fit:cover;border-radius:10px;background:#26272E}
+.crew-cards .card .role{margin:2px 0 6px}
+.both{margin:34px 0 0}.both img{display:block;width:100%;height:auto;border-radius:16px}.both figcaption{margin-top:12px;color:#C9CDD6;font-size:15.5px;line-height:1.55;max-width:64ch}.both a{font-weight:700}
 @media(max-width:700px){nav .links a{margin-left:16px;font-size:14px}nav .links a.opt{display:none}.phero{padding:120px 0 48px}.band{padding:44px 0}.wide{padding:0 20px}}
 </style>
 </head>
@@ -298,21 +305,27 @@ nav .links{display:flex;align-items:center}
 <section class="band dark"><div class="wide">
   <h2>The crew</h2>
   <p>These are the regulars. Each one has a mind of their own, and you can talk to any of them.</p>
-  <div class="cards">
-    <div class="card"><div class="role">Maintenance</div><h3>leva</h3><p>He keeps the place running and he is here to be of service to you. He knows pumps, filters, pH and chlorine, and he knows lifeguarding and CPR. He will not lie to you, and he will tell you when he is guessing.</p></div>
-    <div class="card"><div class="role">The beagle</div><h3>Ari</h3><p>Short for Aristotle. Curious, loyal, and crazy about treats. Beagles are not allowed in the pool. Ari knows this. Ari gets in anyway, and leva has to talk him back out.</p></div>
-    <div class="card"><div class="role">A regular</div><h3>Em</h3><p>She plays volleyball and soccer, fishes off the pier, and will race anybody who asks. She is at the pool every day.</p></div>
-    <div class="card"><div class="role">A regular</div><h3>Mel</h3><p>She plays volleyball and soccer too. She loves to fish, and catfish are her favorite. She sings on the deck and she always has a treat for Ari.</p></div>
-    <div class="card"><div class="role">Mom</div><h3>Yenny</h3><p>Em and Mel's mom, and their coach. Long dark hair, sunglasses pushed up on her head, and one eye on the deep end at all times.</p></div>
-    <div class="card"><div class="role">The neighbors</div><h3>Everybody else</h3><p>Luke the family dog. Grandma Sweetheart with the snack bag. The lifeguards on the stands. And the Nutty Dip window, which you will smell before you see.</p></div>
+  <div class="cards crew-cards">
+    <div class="card"><img src="pool/faces/leva.webp" width="96" height="120" alt="leva, a robot in blue coveralls" loading="lazy" decoding="async"><div><div class="role">Maintenance</div><h3>leva</h3><p>He keeps the place running and he is here to be of service to you. He knows pumps, filters, pH and chlorine, and he knows lifeguarding and CPR. He will not lie to you, and he will tell you when he is guessing.</p></div></div>
+    <div class="card"><img src="pool/faces/glenn.webp" width="96" height="120" alt="Ranger Glenn in his aviators" loading="lazy" decoding="async"><div><div class="role">Park ranger</div><h3>Ranger Glenn</h3><p>A retired Dearborn cop with white hair and gold aviators he never takes off. He loves this town and he knows its whole history. Ask him anything, or ask him for a ride.</p></div></div>
+    <div class="card"><img src="pool/faces/doc.webp" width="96" height="120" alt="Ranger Doc, with his mustache" loading="lazy" decoding="async"><div><div class="role">Park ranger</div><h3>Ranger Doc</h3><p>A retired Dearborn cop too, a few years younger, with the best mustache in the park. He is proud of his kids and crazy about his grandkids, and he keeps the Ranger Mobile shining.</p></div></div>
+    <div class="card"><img src="pool/faces/em.webp" width="96" height="120" alt="Em" loading="lazy" decoding="async"><div><div class="role">A regular</div><h3>Em</h3><p>She plays volleyball and soccer, fishes off the pier, and will race anybody who asks. She is at the pool every day.</p></div></div>
+    <div class="card"><img src="pool/faces/mel.webp" width="96" height="120" alt="Mel" loading="lazy" decoding="async"><div><div class="role">A regular</div><h3>Mel</h3><p>She plays volleyball and soccer too. She loves to fish, and catfish are her favorite. She sings on the deck and she always has a treat for Ari.</p></div></div>
+    <div class="card"><img src="pool/faces/yen.webp" width="96" height="120" alt="Yenny" loading="lazy" decoding="async"><div><div class="role">Mom</div><h3>Yenny</h3><p>Em and Mel's mom, and their coach. Long dark hair, sunglasses pushed up on her head, and one eye on the deep end at all times.</p></div></div>
+    <div class="card"><img src="pool/faces/gma.webp" width="96" height="120" alt="Grandma Sweetheart" loading="lazy" decoding="async"><div><div class="role">Great grandma</div><h3>Grandma Sweetheart</h3><p>She comes every day in her gold Cutlass and sits on her bench in the shade. She has a story for you, and whatever is in the snack bag.</p></div></div>
+    <div class="card"><img src="pool/faces/guard.webp" width="96" height="120" alt="A lifeguard in red" loading="lazy" decoding="async"><div><div class="role">On the stands</div><h3>The lifeguards</h3><p>They see everything. Run on the deck and you will hear the whistle, and then you get to sit next to one for fifteen seconds.</p></div></div>
+    <div class="card"><img src="pool/faces/nutty.webp" width="96" height="120" alt="The man at the Nutty Dip window, waving" loading="lazy" decoding="async"><div><div class="role">The ice cream window</div><h3>The Nutty Dip guy</h3><p>Vanilla, chocolate or twist, dipped and rolled in nuts. You will smell it before you see it.</p></div></div>
+    <div class="card"><img src="pool/faces/ari.webp" width="96" height="120" alt="Ari the beagle" loading="lazy" decoding="async"><div><div class="role">The beagle</div><h3>Ari</h3><p>Short for Aristotle. Curious, loyal, and crazy about treats. Beagles are not allowed in the pool. Ari knows this. Ari gets in anyway, and leva has to talk him back out.</p></div></div>
+    <div class="card"><img src="pool/faces/luke.webp" width="96" height="120" alt="Luke the dog" loading="lazy" decoding="async"><div><div class="role">The family dog</div><h3>Luke</h3><p>He will bring you the rope. He would like you to throw it. Then he would like you to throw it again.</p></div></div>
   </div>
+  <figure class="both"><img src="pool/game/both.webp" srcset="pool/game/both-960.webp 960w, pool/game/both.webp 1600w" sizes="(max-width:1080px) 92vw, 1016px" width="1600" height="800" alt="Ranger Glenn and Ranger Doc side by side with their two green carts" loading="lazy" decoding="async"><figcaption>Ranger Glenn and Ranger Doc. Glenn's cart is the one with no top. <a href="game.html#rangers">Meet the rangers</a></figcaption></figure>
 </div></section>
 
 <section class="band"><div class="wide">
   <h2>What you can do there</h2>
   <div class="cards">
     <div class="card"><h3>Visit the pool</h3><p>The whole place from above. Watch the day go by, talk to the crew, and turn on the deck radio. It starts quiet, and leva will turn it down if you ask. <a href="pool.html">Go to the pool</a></p></div>
-    <div class="card"><h3>Walk the park in 3D</h3><p>Go in on foot as leva, Em or Mel. Swim, go off the high dive, drive the Ranger Mobile, and see the place the way we remember it. <a href="game.html">See what's in it</a> or <a href="park3d.html">go right in</a>.</p></div>
+    <div class="card"><h3>Walk the park in 3D</h3><p>Go in on foot as leva, Em or Mel. Swim your laps, go off the high dive, ride around with Ranger Glenn, and see the place the way we remember it. <a href="game.html">See what's in it</a> or <a href="park3d.html">go right in</a>.</p></div>
     <div class="card"><h3>Play roof ball</h3><p>One ball, one roof, two players. Hit it up onto the guard shack roof and get it back before the second bounce. This is roof ball the way we played it.</p></div>
   </div>
 </div></section>

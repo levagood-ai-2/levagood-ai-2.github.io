@@ -324,7 +324,7 @@
 
   // ================= speech bubbles and little effects =================
   var bubbleLayer = null, bubbles = [], fx = [], splashes = [];
-  var NAME = {leva: 'leva', ari: 'Ari', m: 'Em', mel: 'Mel', yenny: 'Yenny', gma: 'Grandma'};
+  var NAME = {leva: 'leva', ari: 'Ari', m: 'Em', mel: 'Mel', yenny: 'Yenny', gma: 'Grandma Sweetheart'};
   function say(who, text, dur){
     if (!bubbleLayer || reduce) return;
     bubbles = bubbles.filter(function(b){ if (b.who === who){ b.el.remove(); return false; } return true; });

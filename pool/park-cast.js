@@ -216,6 +216,7 @@ export class Poser {
     // ---- a gesture: captured ones play over the upper body, the rest come from the park's poses
     const g = r.gest; let gw = 0, gArms = false;
     if (g && cap){ let nm = G_CLIP[g.name]; nm = nm === 1 ? g.name : nm; const c = nm && S[nm] && C.clips[S[nm]]; if (c){ if (this.gRef !== g){ this.gRef = g; g.dur = Math.min(c.dur, g.name === 'laugh' ? 4 : 6.5); } gw = Math.min(1, g.t / 0.3, (g.dur - g.t) / 0.45); this.sample(c, Math.min(c.dur * 0.999, g.t), this.qg, this.pb, far); const e = Math.max(0, gw); for (let i = 0; i < nb; i++) if (this.upper[i]) mix4(q, i * 4, q, i * 4, this.qg, i * 4, e); gw = 0; } else { gw = Math.max(0, Math.min(1, g.t / 0.22, (g.dur - g.t) / 0.3)); gArms = true; } }
+    if (r.holding && cap){ gw = 1; gArms = true; }      // something in their hands: the arms do what the tool needs, whatever the rest of them is doing
     this.gw += (gw - this.gw) * Math.min(1, dt * 14); if (this.gw < 0.003) this.gw = 0;
     const pet = st === 'pet';
     // ---- the park's own pose, laid onto this skeleton
@@ -263,7 +264,11 @@ const Q1 = new Q4(), Q2 = new Q4(), Q3 = new Q4(), Q6 = new Q4(), Q8 = new Q4(),
 /** Put a hand where it has to be: around somebody, on a steering wheel, on a pole. The arm is a triangle, solved from where the hand goes.
  *  at: the spot, in the world. pole: which way the elbow points, in the world. w: how much of the way there, 0 to 1. */
 const RA = new Q4(), RB = new Q4(), RC = new Q4(), RD = new Q4(), P0 = new V3(), P1 = new V3(), P2 = new V3(), P3 = new V3(), P4 = new V3(), P5 = new V3(), P6 = new V3();
-export function reachTo(p, sd, at, pole, w = 1, aim = null){
+/** How far the palm has to turn, about the hand's own length, to face `to` (a world direction). */
+const N0 = new V3(), N1 = new V3(), N2 = new V3(), N3 = new V3();
+function rollTo(p, sd, to){ const a = p.B['f10' + sd], b = p.B['f40' + sd], c = p.B['f20' + sd], h = p.B['hand' + sd]; if (!a || !b || !c) return 0; h.updateWorldMatrix(true, false); a.updateWorldMatrix(true, false); b.updateWorldMatrix(true, false); c.updateWorldMatrix(true, false);
+  N0.setFromMatrixPosition(c.matrixWorld).sub(N3.setFromMatrixPosition(h.matrixWorld)).normalize(); N1.setFromMatrixPosition(a.matrixWorld).sub(N3.setFromMatrixPosition(b.matrixWorld)); N2.crossVectors(N0, N1).multiplyScalar(sd === 'L' ? 1 : -1); N2.addScaledVector(N0, -N2.dot(N0)); N3.copy(to).addScaledVector(N0, -N0.dot(to)); if (N2.lengthSq() < 1e-8 || N3.lengthSq() < 1e-4) return 0; N2.normalize(); N3.normalize(); return Math.atan2(N1.crossVectors(N2, N3).dot(N0), N2.dot(N3)); }
+export function reachTo(p, sd, at, pole, w = 1, aim = null, face = null){
   const arm = p.B['arm' + sd], fore = p.B['fore' + sd], hand = p.B['hand' + sd]; if (!arm || !fore || !hand || w < 0.004) return;
   arm.updateWorldMatrix(true, false); fore.updateWorldMatrix(false, false); hand.updateWorldMatrix(false, false);
   const S = P0.setFromMatrixPosition(arm.matrixWorld), E = P1.setFromMatrixPosition(fore.matrixWorld), H = P2.setFromMatrixPosition(hand.matrixWorld), a = S.distanceTo(E), b = E.distanceTo(H), T = P3.copy(H).lerp(at, w);
@@ -273,5 +278,7 @@ export function reachTo(p, sd, at, pole, w = 1, aim = null){
   H.sub(E).normalize(); E.sub(S).normalize(); RA.setFromUnitVectors(E, P5.copy(E2).sub(S).normalize()); H.applyQuaternion(RA); RB.setFromUnitVectors(H, T.sub(E2).normalize());
   arm.getWorldQuaternion(RC); arm.parent.getWorldQuaternion(RD); RC.premultiply(RA);                                       // where the upper arm ends up, in the world
   arm.quaternion.copy(RD.invert()).multiply(RC); RD.copy(RC).invert().multiply(RB).multiply(RC); fore.quaternion.premultiply(RD);
+  if (face){ arm.updateWorldMatrix(false, false); fore.updateWorldMatrix(false, false); const th = Math.max(-1.6, Math.min(1.6, rollTo(p, sd, face))) * 0.55 * w; P5.setFromMatrixPosition(hand.matrixWorld).sub(P6.setFromMatrixPosition(fore.matrixWorld)).normalize(); RB.setFromAxisAngle(P5, th); fore.parent.getWorldQuaternion(RC); RD.copy(RC).invert().multiply(RB).multiply(RC); fore.quaternion.premultiply(RD); }      // half of turning a palm over is the forearm
   if (aim){ const tip = p.B['f20' + sd]; if (!tip) return; arm.updateWorldMatrix(false, false); fore.updateWorldMatrix(false, false); hand.updateWorldMatrix(false, false); tip.updateWorldMatrix(true, false); P5.setFromMatrixPosition(tip.matrixWorld).sub(P6.setFromMatrixPosition(hand.matrixWorld)).normalize(); RA.setFromUnitVectors(P5, aim); const an = 2 * Math.acos(Math.min(1, Math.abs(RA.w))); RB.identity().slerp(RA, w * Math.min(1, 1.25 / Math.max(1.25, an)));      // the hand lies along what it's on, as far as a wrist goes
-    fore.getWorldQuaternion(RC); RD.copy(RC).invert().multiply(RB).multiply(RC); hand.quaternion.premultiply(RD); } }
+    fore.getWorldQuaternion(RC); RD.copy(RC).invert().multiply(RB).multiply(RC); hand.quaternion.premultiply(RD); }
+  if (face){ const th = Math.max(-1.1, Math.min(1.1, rollTo(p, sd, face))) * w; hand.updateWorldMatrix(false, false); RB.setFromAxisAngle(N0, th); fore.getWorldQuaternion(RC); RD.copy(RC).invert().multiply(RB).multiply(RC); hand.quaternion.premultiply(RD); } }

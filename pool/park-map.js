@@ -76,8 +76,8 @@ export function streetNames(g, at, k, px){ const put = (t, x, z, a) => { const [
   put('N Denwood St', 199.5, -40, Math.PI / 2 + 0.03); put('N Denwood St', 203.4, 142, Math.PI / 2 + 0.03); put('N Silvery Ln', -207, 20, -Math.PI / 2 - 0.045); put('Wilson Ave', 20, -206, 0.02); put('Sheridan St', 232, 62.6, -0.03); }
 
 const FACE = {}, faceOf = id => { if (!FACE[id]){ const i = FACE[id] = new Image(); i.decoding = 'async'; i.src = `pool/faces/${id}.webp`; } return FACE[id]; };
-setTimeout(() => ['guard', 'nutty'].forEach(faceOf), 5000);      // the two who aren't on the small map, so the big one has everybody's face when it opens
-const COL = {leva: '#2f6fe0', em: '#24346e', mel: '#12818a', yen: '#a8743c', gma: '#7f94c8', guard: '#c8202f', nutty: '#b8232f', ari: '#c4602a', luke: '#c79a54'};
+setTimeout(() => ['guard', 'nutty', 'glenn', 'doc'].forEach(faceOf), 5000);      // the two who aren't on the small map, so the big one has everybody's face when it opens
+const COL = {leva: '#2f6fe0', em: '#24346e', mel: '#12818a', yen: '#a8743c', gma: '#7f94c8', guard: '#c8202f', glenn: '#1f6b3c', doc: '#3d7f4c', nutty: '#b8232f', ari: '#c4602a', luke: '#c79a54'};
 /** E: {D, trees, loungers, umbrellas, stands(), me, npcs(), crowd(), stars(), target(), point(), marks(), cart(), who(), doing(n), yaw(), go(x, z, yaw), visit(n), driving(), walking(), sfx, hint, spots(), low, tag} */
 export function createMap(E){
   const el = (t, c, h) => { const e = document.createElement(t); if (c) e.className = c; if (h !== undefined) e.innerHTML = h; return e; }, layer = (x0, z0, w, h, K, fine) => { const c = document.createElement('canvas'); c.width = Math.round(w * K); c.height = Math.round(h * K); paint(c.getContext('2d'), {x0, z0, w, h, K}, E, fine); return {c, x0, z0, w, h, K}; };

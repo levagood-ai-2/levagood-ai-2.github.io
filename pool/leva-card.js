@@ -51,6 +51,8 @@
     "cart": ["mmmmmmmm..",".m.....m..",".m.....m..",".mss...m..",".msss.mm..","gggsssgggg","ggggggggyg",".mmggggmm.","mamm..mmam",".mm....mm."],
     "wrench": [".aa...aa..",".a.....a..",".aa...aa..","..aaaaa...","...aaa....","...aaa....","...aaa....","...aaa....","...aRa....","....a....."],
     "suit": ["..........",".pp....pp.",".pp....pp.",".pppppppp.","..pwppwp..","..pppppp..","..ppwppp..",".pppppppp.",".pppwpppp.",".ppp..ppp."],
+    "shades": ["..........","..........","yyyyyyyyyy","ymmmyymmmy","ymmmyymmmy","ymmmyymmmy",".ymmy.ymmy","..yy...yy.","..........",".........."],
+    "can": ["...mmmm...",".mmmmmmmm.",".gggggggg.",".gmgmmgmg.",".gmgmmgmg.",".gmgmmgmg.",".gmgmmgmg.",".gmgmmgmg.",".gggggggg.","..gggggg.."],
     "stars": ["y.......y.","....yy....","....yy....",".yyyyyyyy.","..yyyyyy..","...yyyy...","..yyyyyy..","..yy..yy..","y........y",".........."]
   };
   // swim levels: your points move you up one swim skill at a time (the pool page keeps the same list)
@@ -66,8 +68,14 @@
     {id: 'roofking', name: 'King of the Roof', desc: 'Beat the whole crew at roof ball in the park.', pts: 60, icon: 'crown', park: true},
     {id: 'square', name: 'King of the Court', desc: 'Win a game of four square on the deck.', pts: 40, icon: 'court', park: true},
     {id: 'walk', name: 'Walked It Home', desc: "Get three ice creams home in Walk, Don't Run.", pts: 30, icon: 'icecone', park: true},
+    {id: 'laps', name: 'Lap Swimmer', desc: 'Swim ten laps with one swimmer and earn the green wristband.', pts: 30, icon: 'lane', park: true},
+    {id: 'allday', name: 'Swim All Day', desc: 'Swim thirty laps with one swimmer and earn the gold wristband.', pts: 60, icon: 'lane', park: true},
+    {id: 'rings', name: 'Ring Diver', desc: 'Go under and get all six rings off the bottom.', pts: 25, icon: 'splash', park: true},
     {id: 'ranger', name: 'Park Ranger', desc: 'Finish a day as the park ranger in the Ranger Mobile.', pts: 40, icon: 'shield', park: true},
-    {id: 'hugs', name: 'Hug Champion', desc: 'Hug Grandma, Yenny and everybody else in the family.', pts: 25, icon: 'heart', park: true},
+    {id: 'historian', name: 'Local Historian', desc: 'Hear 20 true stories about Dearborn from Ranger Glenn or Ranger Doc.', pts: 40, icon: 'shades', park: true},
+    {id: 'townquiz', name: 'Knows This Town', desc: "Get five of the rangers' Dearborn questions right.", pts: 25, icon: 'bulb', park: true},
+    {id: 'keeper', name: 'Park Keeper', desc: 'Pick up ten pieces of trash.', pts: 25, icon: 'can', park: true},
+    {id: 'hugs', name: 'Hug Champion', desc: 'Hug Grandma Sweetheart, Yenny and everybody else in the family.', pts: 25, icon: 'heart', park: true},
     {id: 'captain', name: 'Tube Captain', desc: 'Paddle a tube 40 meters in one ride.', pts: 20, icon: 'tube', park: true},
     {id: 'boss', name: 'Crew Chief', desc: 'Give leva five jobs and let him finish them.', pts: 25, icon: 'wrench', park: true},
     {id: 'mind', name: 'Mind Reader', desc: 'Make all 8 discoveries about how the crew thinks.', pts: 60, icon: 'bulb', park: true}
@@ -78,7 +86,7 @@
     {id: 'rally', name: 'Long Rally', desc: 'Keep a roof ball rally going for 10 hits.', pts: 25, icon: 'rally'}
   ];
   // what things are worth in the park, and the most a day can pay for each kind of thing
-  var PARK = {star: 10, hello: 2, five: 3, talk: 2, pet: 1, fetch: 2, jump: 1, newJump: 5, roofPlayed: 10, roofWon: 30, roofQuickPlayed: 5, roofQuickWon: 15, job: 15, list: 30,
+  var PARK = {lap: 5, ring: 3, litter: 2, story: 1, tour: 15, star: 10, hello: 2, five: 3, talk: 2, pet: 1, fetch: 2, jump: 1, newJump: 5, roofPlayed: 10, roofWon: 30, roofQuickPlayed: 5, roofQuickWon: 15, job: 15, list: 30,
     cap: {social: 20, play: 60, jump: 10}};
   var DECK_KEY = 'levagood-deck-v1', PARK_KEY = 'leva_park_game';
   function levelOf(p){ var i = 0; for (var k = 0; k < LEVELS.length; k++) if (p >= LEVELS[k][1]) i = k; return i; }

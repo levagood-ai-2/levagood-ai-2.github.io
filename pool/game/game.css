@@ -1,4 +1,4 @@
-/* The game's page. Everything on it is written on something you'd find at the park: a rules sign wired to the fence, a ranger's ticket, paint on the concrete, tile at the edge of the pool, the map. */
+/* The game's page. Everything on it is written on something you'd find at the park: a rules sign wired to the fence, a ranger's ticket, the office wall, a clipboard, paint on the concrete, tile at the edge of the pool, a wristband, the map. */
 :root{
   --ink:#0b2030;--deep:#071a26;--tile:#f6f3ea;--tile-ink:#14306e;--pink:#ff2e88;--pink-d:#e0146c;--sun:#ffc53d;--red:#d42a3a;--blue:#1f55b8;--lane:#0f6fb4;--deck:#d3cbbd;--mute:#a9becb;
   --disp:"Barlow Condensed","Arial Narrow","Roboto Condensed",system-ui,sans-serif;--font:"Nunito","Inter Tight",system-ui,-apple-system,sans-serif;
@@ -81,8 +81,34 @@ h1{font-size:min(17.2vw,34vh);font-size:min(17.2vw,34svh);line-height:.76;white-
 .ticket li::after{content:"";position:absolute;left:5px;top:6px;width:13px;height:27px;border:solid var(--blue);border-width:0 5px 5px 0;border-radius:2px;rotate:38deg}
 .ticket p{margin-top:15px;font-size:16.5px;line-height:1.45}
 .cart-pics{display:grid;grid-template-columns:1fr 1fr;gap:clamp(16px,1.8vw,28px);padding-top:clamp(34px,4vw,64px)}
-figcaption{margin-top:11px;font-size:16.5px;line-height:1.4}
+figcaption{margin-top:11px;font-size:16.5px;line-height:1.4;text-wrap:pretty}
 .cart-pics img{border-radius:5px;box-shadow:0 10px 24px rgba(4,18,30,.24)}
+
+/* the rangers: the wall in the head lifeguard's office, cream over teal with a stripe, and their pictures on it */
+.rangers{position:relative;isolation:isolate;overflow:hidden;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);column-gap:clamp(34px,5.4vw,92px);padding:var(--v) var(--g);background:#e6e1cd;color:#25353c}
+.rg-head{grid-column:1/-1;display:grid;grid-template-columns:auto minmax(0,1fr);gap:20px clamp(28px,5vw,84px);align-items:end;margin-bottom:clamp(36px,4.2vw,66px)}.rg-head h2{color:#1d5964;white-space:nowrap}.rg-head p{font-size:clamp(18px,1.4vw,21px);max-width:30em}
+.rg{display:contents}
+.rg-top{grid-row:2;padding-bottom:clamp(40px,4.4vw,70px)}
+.frame{background:#fbf8ee;padding:clamp(7px,.8vw,13px);border:clamp(10px,1.05vw,17px) solid #8a5a2e;box-shadow:inset 0 0 0 1.5px rgba(60,34,10,.55),0 0 0 1.5px #5f3c1c,0 24px 34px rgba(60,48,20,.32)}.frame img{width:100%;aspect-ratio:16/10;object-fit:cover}
+.plate{position:relative;z-index:1;display:inline-block;margin:-.5em 0 0 clamp(16px,1.9vw,30px);padding:.13em .4em .19em;border-radius:5px;background:#16207a;color:#f6efd8;font-size:clamp(46px,4.6vw,74px);line-height:.95;box-shadow:0 2px 0 #0c1250,0 10px 18px rgba(20,24,60,.3)}
+.rg-top p{margin-top:20px;font-size:clamp(17.5px,1.3vw,20px);max-width:33em}
+.rg-low{grid-row:3;position:relative;padding-top:clamp(48px,4.6vw,76px)}
+.rg-low::before{content:"";position:absolute;z-index:-1;top:0;bottom:-3000px;left:-100vw;right:-100vw;background:#226a76;border-top:17px solid #174650}
+.board{position:relative;max-width:680px;padding:46px clamp(12px,1.3vw,20px) clamp(12px,1.3vw,20px);border-radius:15px;background:#a8743f linear-gradient(120deg,rgba(255,255,255,.1),rgba(60,30,8,.16));box-shadow:0 26px 40px rgba(3,30,36,.42),inset 0 0 0 1.5px rgba(60,32,10,.4)}
+.clip{position:absolute;z-index:2;left:50%;top:-16px;translate:-50% 0;width:172px;height:50px;border-radius:12px 12px 5px 5px;background:linear-gradient(#eef1f3,#aab3ba 58%,#7f8991);box-shadow:0 6px 9px rgba(30,16,4,.4)}.clip::before{content:"";position:absolute;left:50%;top:9px;translate:-50% 0;width:15px;height:15px;border-radius:50%;background:#226a76;box-shadow:inset 0 2px 3px rgba(0,0,0,.5)}
+.paper{padding:clamp(24px,2.2vw,34px) clamp(18px,2.2vw,34px) clamp(24px,2.2vw,32px);background:#fffdf5;color:#26374a;box-shadow:0 2px 6px rgba(50,26,6,.35)}.paper h4{margin:0 0 8px;font:800 clamp(34px,2.9vw,44px)/1 var(--disp);color:#16207a}
+.qs details{border-bottom:1.5px solid #bcd0e6}.qs summary{position:relative;display:block;padding:11px 0 11px 38px;font:700 clamp(22px,1.65vw,25px)/1.12 var(--disp);cursor:pointer;list-style:none}.qs summary::-webkit-details-marker{display:none}.qs summary:hover{color:#c81560}
+.qs summary::before{content:"";position:absolute;left:2px;top:13px;width:19px;height:19px;border:2.5px solid #26374a}.qs [open]>summary::after{content:"";position:absolute;left:7px;top:4px;width:10px;height:22px;border:solid var(--blue);border-width:0 4.5px 4.5px 0;border-radius:2px;rotate:38deg}
+.qs p{padding:0 0 0 38px;font-size:17.5px;line-height:1.48}.qs small{display:block;padding:7px 0 15px 38px;font-size:15px;color:#5a6b7c}.qs small a{color:#1f55b8}
+.paper .btn{margin-top:20px;border:0;cursor:pointer}
+/* the pedal, and what it does */
+.gas{display:grid;grid-template-columns:auto auto minmax(0,1fr);gap:clamp(16px,1.9vw,30px);align-items:center;margin-bottom:clamp(34px,3.2vw,50px);color:#f3f7f6}.gas[hidden]{display:none}.gas h4{margin:0 0 6px;font:800 clamp(34px,2.9vw,44px)/1 var(--disp)}.gas p{font-size:17.5px;line-height:1.45;min-height:4.35em;max-width:15em}
+.pedal{width:clamp(92px,8.2vw,124px);aspect-ratio:2/3;padding:0;border:0;border-radius:13px 13px 19px 19px;background:repeating-linear-gradient(#1b2328 0 11px,#3d4951 11px 13px,#2a343a 13px 16px);box-shadow:inset 0 0 0 5px #12181c,0 15px 0 -4px #0c1013,0 26px 26px rgba(3,30,36,.5);cursor:pointer;transform-origin:50% 100%;transition:transform .13s,box-shadow .13s;touch-action:none;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none;-webkit-tap-highlight-color:transparent}
+.pedal span{display:inline-block;padding:3px 9px 5px;border-radius:4px;background:#12181c;color:#fff;font:800 27px/1 var(--disp);letter-spacing:.03em}.pedal.down{transform:perspective(460px) rotateX(-27deg) translateY(7px);box-shadow:inset 0 0 0 5px #12181c,0 6px 0 -4px #0c1013,0 12px 14px rgba(3,30,36,.5)}
+.tach{width:clamp(118px,11.4vw,172px);height:auto;filter:drop-shadow(0 14px 18px rgba(3,30,36,.42))}.tach text{fill:#f4f1e6;font:800 25px var(--disp);text-anchor:middle}.tach .u{font-size:15px;font-weight:700;fill:#a9beb9}
+/* snapshots with a white edge, taped up */
+.snap,.snaps figure{padding:9px 9px 14px;background:#fffdf7;color:#25353c;box-shadow:0 16px 28px rgba(3,30,36,.36)}.snap figcaption,.snaps figcaption{padding:0 6px}.snap img,.snaps img{width:100%;aspect-ratio:16/9;object-fit:cover}
+.snaps{grid-row:4;grid-column:1/-1;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(18px,2.4vw,40px);padding-top:clamp(42px,4.4vw,70px)}
 
 /* three lanes, with ropes between them */
 .games{padding:0 var(--g) var(--v)}
@@ -95,7 +121,7 @@ figcaption{margin-top:11px;font-size:16.5px;line-height:1.4}
 
 /* in the water */
 .water{position:relative;color:#fff;background:linear-gradient(rgba(4,74,130,.60),rgba(3,56,106,.52) 60%,rgba(3,56,106,.7)),#0d6fb0 url(water.webp) 50% 0/cover;padding-top:var(--v)}
-.boards{display:grid;grid-template-columns:1.02fr 1fr;gap:clamp(32px,5vw,84px);align-items:center;padding-bottom:var(--v)}
+.boards{display:grid;grid-template-columns:minmax(0,1.02fr) minmax(0,1fr);gap:clamp(32px,5vw,84px);align-items:center;padding-bottom:var(--v)}
 .boards p{margin:22px 0 28px;font-size:clamp(18px,1.4vw,21px);max-width:31em}
 .water h2,.water p,.water figcaption{text-shadow:0 2px 14px rgba(3,32,60,.5)}
 .tiles{counter-reset:t;display:grid;grid-template-columns:repeat(3,1fr);gap:9px 18px;max-width:640px}
@@ -104,6 +130,15 @@ figcaption{margin-top:11px;font-size:16.5px;line-height:1.4}
 .boards figure img{border-radius:6px;box-shadow:0 26px 54px rgba(3,26,48,.46)}
 .wide{position:relative}.wide img{width:100%;aspect-ratio:1920/900;object-fit:cover}
 .wide figcaption{position:absolute;left:var(--g);bottom:clamp(20px,3vw,46px);margin:0;font:800 clamp(28px,3.3vw,52px)/1 var(--disp);max-width:11em}
+
+/* the laps */
+.laps h2{margin-bottom:.1em}
+.laps .wide::after{content:"";position:absolute;inset:0;background:linear-gradient(20deg,rgba(2,44,86,.78),rgba(2,44,86,.28) 34%,rgba(2,44,86,0) 56%)}.laps .wide figcaption{z-index:1}
+.laps{background:linear-gradient(rgba(3,52,100,.62),rgba(2,38,78,.80)),#0a5a96 url(water.webp) 50% 100%/cover}
+.water h3{font-size:clamp(44px,4.7vw,76px);line-height:.92;text-shadow:0 2px 14px rgba(3,32,60,.5)}.guard p{margin:18px 0 0}.guard p+p{margin-top:14px}
+.bands{display:grid;grid-template-columns:repeat(6,1fr);gap:26px clamp(12px,2vw,34px);padding-bottom:var(--v)}
+.bands li{text-align:center;text-shadow:0 2px 10px rgba(3,32,60,.6)}.bands svg{display:block;width:100%;max-width:190px;height:auto;margin:0 auto 12px;overflow:visible;filter:drop-shadow(0 14px 14px rgba(2,24,50,.5))}.bands text{fill:var(--i);font:800 21px var(--disp);letter-spacing:.04em;text-anchor:middle;text-shadow:none}
+.bands b{display:block;font:800 clamp(25px,2.1vw,32px)/1.05 var(--disp)}.bands span{font:700 clamp(19px,1.5vw,23px)/1.2 var(--disp);color:#d3e8f7}
 
 /* the crew */
 .crew{position:relative}
@@ -161,7 +196,11 @@ figcaption{margin-top:11px;font-size:16.5px;line-height:1.4}
 /* tablets and phones */
 @media (max-width:1080px){
   .cart-more{grid-template-columns:1fr}.ticket{max-width:560px}
-  .boards,.map-in,.crew-top{grid-template-columns:1fr}
+  .boards,.map-in,.crew-top,.rg-head{grid-template-columns:minmax(0,1fr)}.rg-head h2{white-space:normal}
+  /* one ranger, then the other: each gets his own piece of the wall */
+  .rangers{display:block;padding-bottom:0}.rg{display:block}.rg-low{padding-bottom:clamp(48px,8vw,76px)}.rg-low::before{bottom:0}.rg+.rg{padding-top:clamp(56px,9vw,90px)}.board,.snap{max-width:none}
+  .snaps{position:relative;margin-top:-1px;padding:0 0 clamp(52px,8vw,80px)}.snaps::before{content:"";position:absolute;z-index:-1;inset:0 -100vw;background:#226a76}
+  .bands{grid-template-columns:repeat(3,1fr);max-width:760px}.guard figure{order:2}
   .shot .over p{max-width:min(25em,41vw)}
   /* the dogs: the picture, then the words, then what's going on in there */
   .dogs{display:grid;grid-template-columns:minmax(0,1fr) auto;min-height:0;background:var(--deep)}.dogs .full{position:relative;inset:auto;grid-column:1/-1;display:block;height:56vw;object-position:70% 60%}
@@ -185,7 +224,9 @@ figcaption{margin-top:11px;font-size:16.5px;line-height:1.4}
   .shot{min-height:max(640px,92vh);min-height:max(640px,92svh)}.shot .full{object-position:66% 50%}.shot .over{display:flex;flex-direction:column;justify-content:space-between;padding-bottom:104px}
   .shot::before{background:linear-gradient(rgba(7,26,38,.5),rgba(7,26,38,.08) 27%,rgba(7,26,38,0) 40%,rgba(7,26,38,0) 56%,rgba(7,26,38,.74) 76%)}
   .dogs{grid-template-columns:1fr}.dogs .full{height:118vw;object-position:74% 50%}.dogs::before{top:calc(118vw - 118px)}.dogs .over{padding-top:8px;padding-bottom:36px}.mind{justify-self:center;margin:0;width:min(290px,76vw);aspect-ratio:560/860}
-  .cart-pics,.lanes,.three{grid-template-columns:1fr}
+  .cart-pics,.lanes,.three,.snaps{grid-template-columns:1fr}
+  .gas{grid-template-columns:auto minmax(0,1fr);justify-items:start}.gas>div{grid-column:1/-1}.gas p{min-height:3em;max-width:none}.pedal{width:112px}.tach{width:min(190px,46vw)}
+  .bands{gap:26px 14px}
   .lanes{gap:74px}.lanes article+article::before{left:0;right:0;top:-46px;bottom:auto;width:auto;height:14px;background:repeating-linear-gradient(90deg,#d42a3a 0 13px,#a81d2b 13px 15px,transparent 15px 17px,#fbfaf4 17px 30px,#cfc9ba 30px 32px,transparent 32px 34px)}.lanes article:last-child::before{background:repeating-linear-gradient(90deg,#1f55b8 0 13px,#163f8c 13px 15px,transparent 15px 17px,#fbfaf4 17px 30px,#cfc9ba 30px 32px,transparent 32px 34px)}
   .tiles{grid-template-columns:1fr 1fr;gap:9px 12px}.tiles li::before{width:44px;height:44px;font-size:31px}
   .wide img{aspect-ratio:4/5}

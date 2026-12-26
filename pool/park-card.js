@@ -47,10 +47,15 @@ export function createCard(o){
     pet: {g: 'c', text: 'Pet a dog.', need: 1},
     guard: {g: 'c', text: 'Wave at a lifeguard.', need: 1},
     tube: {g: 'a', text: 'Climb on the tube in the pool.', need: 1},
+    laps: {g: 'a', text: 'Swim 2 laps, wall to wall and back.', need: 2},
+    rings: {g: 'a', text: 'Go under and get a ring off the bottom.', need: 1},
+    glenn: {g: 'b', text: 'Ask Ranger Glenn about Dearborn.', need: 1},
+    tour: {g: 'c', text: 'Ride around the park with Ranger Glenn.', need: 1},
+    litter: {g: 'c', text: 'Pick up 3 pieces of trash.', need: 3},
     hug: {g: 'b', text: 'Give somebody a hug.', need: 1},
     order: {g: 'b', text: 'Ask somebody to do something for you.', need: 1},
     ranger: {g: 'c', text: 'Be the park ranger for a day.', need: 1},
-    gride: {g: 'c', text: 'Take Grandma for a ride.', need: 1},
+    gride: {g: 'c', text: 'Take Grandma Sweetheart for a ride.', need: 1},
     suit: {g: 'c', text: 'Pick out a suit at the suit rack.', need: 1}
   };
   function newList(){ const rnd = LC.seeded('park list ' + LC.today());
@@ -87,6 +92,12 @@ export function createCard(o){
     else if (kind === 'order'){ if (v !== 'asked'){ save.n.orders++; award(capped('social', W.talk)); if (save.n.orders >= 5) badge('boss'); } job('order'); }
     else if (kind === 'tube'){ job('tube'); if (v && v.far) badge('captain'); }
     else if (kind === 'suit') job('suit');
+    else if (kind === 'lap' && v){ save.n.laps = (+save.n.laps || 0) + 1; award(capped('play', W.lap)); job('laps'); if (v.band >= 3) badge('laps'); if (v.band >= 5) badge('allday'); }
+    else if (kind === 'ring'){ award(capped('play', W.ring)); job('rings'); if (v && v.left === 0) badge('rings'); }
+    else if (kind === 'glenn' || kind === 'history'){ save.n.stories = (+save.n.stories || 0) + 1; award(capped('social', W.story)); if (kind === 'glenn') job('glenn'); if (save.n.stories >= 20) badge('historian'); }
+    else if (kind === 'quiz'){ save.n.quiz = (+save.n.quiz || 0) + 1; award(capped('social', W.talk)); if (save.n.quiz >= 5) badge('townquiz'); }
+    else if (kind === 'tour'){ job('tour'); if (v === 'done'){ const p = capped('play', W.tour); if (p){ note({kind: 'Ranger Glenn', title: 'You rode all the way around', pts: p, icon: 'shades'}); award(p); } } }
+    else if (kind === 'litter'){ save.n.litter = (+save.n.litter || 0) + 1; award(capped('play', W.litter)); job('litter'); if (save.n.litter >= 10) badge('keeper'); }
     else if (kind === 'ride'){ if (v === 'gma') job('gride'); }
     else if (kind === 'ranger' && v){ save.n.days++; job('ranger'); const p = capped('play', v.rides + v.trash + v.tickets ? Math.min(40, 10 + Math.floor(v.pts / 80)) : 0); if (p){ note({kind: 'Ranger for a Day', title: v.best ? `New best, ${v.pts}` : `${v.pts} points`, pts: p, icon: 'shield'}); award(p); } if (v.rides + v.trash + v.tickets >= 5) badge('ranger'); }
     else if (kind === 'walk' && v){ if (v.kind === 'three') badge('walk'); else if (v.kind === 'game' && v.home > 0){ job('walk'); const p = capped('play', Math.min(20, 5 * v.home)); if (p){ note({kind: "Walk, Don't Run", title: v.home + (v.home === 1 ? ' ice cream home' : ' ice creams home'), pts: p, icon: 'icecone'}); award(p); } } }
@@ -111,7 +122,7 @@ export function createCard(o){
     const ul = el('ul', 'cc-jobs'); list.jobs.forEach(j => { const J = JOBS[j.id], fin = j.n >= J.need, li2 = el('li', fin ? 'done' : ''); li2.appendChild(el('u')); const s = el('span', null, J.text); if (J.need > 1 && !fin) s.appendChild(el('em', null, ` ${j.n} of ${J.need}`)); li2.appendChild(s); li2.appendChild(el('em', null, '+' + W.job)); ul.appendChild(li2); }); body.appendChild(ul);
     body.appendChild(el('p', 'small', list.done ? 'All three done. A new list comes tomorrow.' : `Finish all three for ${W.list} more.`));
     body.appendChild(el('h4', null, 'Around the park')); const sg = el('div', 'cc-stats');
-    [[`${st.stars || 0} / ${st.starTotal || 0}`, 'stars'], [`${st.found || 0} / ${st.foundTotal || 0}`, 'discoveries'], [String(save.n.roofWins || 0), save.n.roofWins === 1 ? 'roof ball win' : 'roof ball wins'], [String((save.roof && save.roof.best) || 0), 'longest rally'], [String((save.square && save.square.reign) || 0), 'rounds as king'], [String((save.walk && save.walk.best) || 0), 'ice creams home'], [String((save.ranger && save.ranger.best) || 0), 'best ranger day'], [String((save.ranger && save.ranger.rides) || 0), 'rides given'], [String(save.n.orders || 0), 'jobs for leva']].forEach(([b, s]) => { const d = el('div'); d.appendChild(el('b', null, b)); d.appendChild(el('span', null, s)); sg.appendChild(d); }); body.appendChild(sg);
+    [[`${st.stars || 0} / ${st.starTotal || 0}`, 'stars'], [`${st.found || 0} / ${st.foundTotal || 0}`, 'discoveries'], [String(save.n.roofWins || 0), save.n.roofWins === 1 ? 'roof ball win' : 'roof ball wins'], [String((save.roof && save.roof.best) || 0), 'longest rally'], [String((save.square && save.square.reign) || 0), 'rounds as king'], [String((save.walk && save.walk.best) || 0), 'ice creams home'], [String((save.ranger && save.ranger.best) || 0), 'best ranger day'], [String((save.ranger && save.ranger.rides) || 0), 'rides given'], [String(save.n.orders || 0), 'jobs for leva'], [String(save.n.laps || 0), save.n.laps === 1 ? 'lap swum' : 'laps swum']].forEach(([b, s]) => { const d = el('div'); d.appendChild(el('b', null, b)); d.appendChild(el('span', null, s)); sg.appendChild(d); }); body.appendChild(sg);
     const h2 = el('h4', null, 'Park badges'); h2.appendChild(el('span', null, SHOWN.filter(b => has(b.id)).length + ' of ' + SHOWN.length)); body.appendChild(h2);
     const bg = el('div', 'cc-badges'), about = el('p', 'cc-about', 'Tap a badge to see how to earn it.');
     SHOWN.forEach(b => { const got = has(b.id), tile = el('button', 'cc-badge' + (got ? '' : ' locked') + (save.fresh === b.id ? ' new' : '') + (aboutId === b.id ? ' sel' : '')); tile.type = 'button'; tile.appendChild(LC.icon(b.icon)); tile.appendChild(el('span', null, b.name)); tile.setAttribute('aria-label', `${b.name}. ${got ? 'Earned.' : 'Not yet.'} ${b.desc}`);

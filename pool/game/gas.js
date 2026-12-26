@@ -1,0 +1,19 @@
+// Doc's gas pedal. Hold it down and you hear the same engine that's in the Ranger Mobile in the game. Let go and it idles a while, then shuts itself off.
+const $ = q => document.querySelector(q), box = $('#gas'), pedal = $('#pedal'), dial = $('#tach'), say = $('#gas-say'), AC = window.AudioContext || window.webkitAudioContext;
+if (box && pedal && dial && AC){
+  box.hidden = false; const first = say.textContent, REST = 4.2;
+  // the dial: 0 to 4 thousand turns a minute, three quarters of the way around
+  const at = r => -135 + Math.max(0, Math.min(4, r)) / 4 * 270, pt = (r, d) => { const a = (at(r) - 90) * Math.PI / 180; return [(100 + Math.cos(a) * d).toFixed(1), (100 + Math.sin(a) * d).toFixed(1)]; };
+  let art = '<circle cx="100" cy="100" r="97" fill="#b9c2c8"/><circle cx="100" cy="100" r="89" fill="#101a20"/>'; for (let i = 0; i <= 16; i++){ const r = i / 4, big = i % 4 === 0, a = pt(r, big ? 64 : 71), b = pt(r, 80); art += `<path d="M${a[0]} ${a[1]}L${b[0]} ${b[1]}" stroke="${r >= 3.5 ? '#ff5a5f' : '#f4f1e6'}" stroke-width="${big ? 4.5 : 2.2}" stroke-linecap="round"/>`; if (big){ const t = pt(r, 48); art += `<text x="${t[0]}" y="${+t[1] + 8}">${r}</text>`; } }
+  dial.innerHTML = art + '<text x="100" y="166" class="u">rpm x 1000</text><g id="needle"><path d="M97 116L99 30h2l2 86z" fill="#ff2e88"/></g><circle cx="100" cy="100" r="10" fill="#b9c2c8"/><circle cx="100" cy="100" r="4.500" fill="#101a20"/>'; const needle = $('#needle');
+  let S = null, eng = null, down = false, rest = 0, v = 0, raf = 0, last = 0, busy = null, told = ''; const tell = t => { if (t !== told){ told = t; say.textContent = t; } }, turn = r => needle.setAttribute('transform', `rotate(${at(r / 1000).toFixed(1)} 100 100)`); turn(0);
+  async function wake(){ if (!S){ const ctx = new AC(), master = ctx.createGain(), n = ctx.createBuffer(1, ctx.sampleRate * 2, ctx.sampleRate), d = n.getChannelData(0); for (let i = 0; i < d.length; i++) d[i] = Math.random() * 2 - 1; master.gain.value = 1.15; master.connect(ctx.destination); S = {ctx, on: true, master, noise: n}; }
+    if (S.ctx.state !== 'running') S.ctx.resume(); if (!eng){ busy = busy || import('../park-engine.js?v=1'); eng = (await busy).createEngine(S); } if (!raf){ last = performance.now(); raf = requestAnimationFrame(run); } }
+  function run(now){ const dt = Math.min(0.05, (now - last) / 1000); last = now; if (down) rest = REST; else rest -= dt; const on = rest > 0; v += ((down ? 11 : 0) - v) * Math.min(1, dt * (down ? 0.55 : 1.5)); eng.step(dt, {on, gas: down ? 1 : 0, v: on ? v : 0, boost: false, air: false, vol: 1, pan: 0, far: 0}); turn(eng.rpm);
+    tell(eng.st === 'crank' ? 'There she goes.' : eng.st === 'run' ? down ? 'Listen to that. One cylinder, and it means it.' : 'That\'s how it sits by the gate. It\'ll shut itself off.' : first);
+    if (!on && eng.st === 'off'){ raf = 0; turn(0); tell(first); setTimeout(() => { if (!raf && S.ctx.state === 'running') S.ctx.suspend(); }, 400); return; } raf = requestAnimationFrame(run); }
+  const press = on => { if (on === down) return; down = on; pedal.classList.toggle('down', on); if (on) wake().catch(() => { box.hidden = true; }); };
+  pedal.addEventListener('pointerdown', e => { if (e.button) return; try { pedal.setPointerCapture(e.pointerId); } catch (_) {} press(true); }); ['pointerup', 'pointercancel', 'lostpointercapture'].forEach(k => pedal.addEventListener(k, () => press(false))); pedal.addEventListener('contextmenu', e => e.preventDefault());
+  pedal.addEventListener('keydown', e => { if (e.key === ' ' || e.key === 'Enter'){ e.preventDefault(); press(true); } }); pedal.addEventListener('keyup', e => { if (e.key === ' ' || e.key === 'Enter') press(false); }); pedal.addEventListener('blur', () => press(false));
+  document.addEventListener('visibilitychange', () => { if (document.hidden && S){ press(false); rest = 0; S.ctx.suspend(); } else if (S && raf) S.ctx.resume(); });
+}

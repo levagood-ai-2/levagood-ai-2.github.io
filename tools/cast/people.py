@@ -2,8 +2,7 @@
 import os, sys, json, numpy as np
 sys.path.insert(0, os.path.dirname(__file__))
 from glb import GLB, ortho, mat2quat, quat2mat
-from where import WORK, RB, F2G
-CONV = WORK + 'conv/'
+CONV = '/home/claude/work/conv/'; RB = '/home/claude/microsoft/microsoft-rocketbox/Assets/'; F2G = '/home/claude/work/node_modules/fbx2gltf/bin/Linux/FBX2glTF'
 SIDE = lambda s: ['clav' + s, 'arm' + s, 'fore' + s, 'hand' + s] + ['f%d%d%s' % (f, k, s) for f in range(5) for k in range(3)] + ['thigh' + s, 'calf' + s, 'foot' + s, 'toe' + s]
 BONES = ['pelvis', 'spine', 'spine1', 'spine2', 'neck', 'head', 'eyeL', 'eyeR', 'lidL', 'lidR', 'lowL', 'lowR', 'jaw'] + SIDE('L') + SIDE('R')
 def src(n):
@@ -17,15 +16,13 @@ PARENT = {}
 MORPHS = {'blinkL': [('AK_09', 1)], 'blinkR': [('AK_10', 1)], 'squint': [('AK_19', 1), ('AK_20', 1)], 'wide': [('AK_21', 1), ('AK_22', 1)], 'browUp': [('AK_03', .6), ('AK_04', 1), ('AK_05', 1)], 'browDown': [('AK_01', 1), ('AK_02', 1)], 'browIn': [('AK_03', 1)],
           'smile': [('AK_44', 1), ('AK_45', 1), ('AK_07', .35), ('AK_08', .35)], 'grin': [('AK_44', .50), ('AK_45', .50), ('AK_28', .35), ('AK_29', .35), ('AK_48', .50), ('AK_49', .50), ('AK_34', .30), ('AK_35', .30), ('AK_46', .25), ('AK_47', .25), ('AK_07', .55), ('AK_08', .55)], 'lift': [('AK_48', 1), ('AK_49', 1)], 'open': [('AK_25', 1)], 'purse': [('AK_38', 1)], 'wideM': [('AK_46', 1), ('AK_47', 1)], 'vO': [('AA_VI_13', 1)], 'vE': [('AA_VI_11', 1)], 'vF': [('AA_VI_02', 1)], 'vM': [('AA_VI_01', 1)]}
 _cache = {}
-def convert(file, name):
-    """the library ships FBX; these scripts read GLB"""
-    import glob, subprocess
-    if not os.path.exists(CONV + file + '.glb'): subprocess.run([F2G, '--binary', '--input', (glob.glob(RB + 'Avatars/*/' + name + '/Export/' + file + '.fbx') or glob.glob(RB + 'Animals/' + name + '/**/' + file + '.fbx', recursive=True))[0], '--output', CONV + file], capture_output=True)
 def avatar(name, facial=False):
     key = (name, facial)
     if key in _cache: return _cache[key]
     p = CONV + name + ('_facial' if facial else '') + '.glb'
-    convert(name + ('_facial' if facial else ''), name)
+    if not os.path.exists(p):
+        import glob, subprocess
+        f = glob.glob(RB + 'Avatars/*/' + name + '/Export/' + name + ('_facial' if facial else '') + '.fbx')[0]; subprocess.run([F2G, '--binary', '--input', f, '--output', p[:-4]], capture_output=True)
     g = GLB(p); g.name = [n.replace('Bip02', 'Bip01') for n in g.name]; W = {}; skin = g.j['skins'][0]; jn = [g.name[i] for i in skin['joints']]; ibm = g.acc(skin['inverseBindMatrices']).reshape(-1, 4, 4).transpose(0, 2, 1)
     for i, n in enumerate(g.name):
         if n in SRC: W[SRC[n]] = g.w(i)
@@ -93,7 +90,7 @@ def compose(cfg):
         if k in A['parts']: parts[k] = rebind(A['parts'][k], WA, WB, S if Hn != cfg['body'] or hs != 1 else {}) if Hn != cfg['body'] else dict(A['parts'][k])
     if cfg.get('drop') is not None:      # leave out pieces of the head (a ponytail that a new hairstyle replaces)
         parts['head'] = cut(parts['head'], ~island_at(parts['head'], cfg['drop']))
-    if Hn != cfg['body']: join_neck(parts, B, WB, cfg)
+    if Hn != cfg['body'] and not cfg.get('collar'): join_neck(parts, B, WB, cfg)      # collar: the shirt covers the place where they meet
     if cfg.get('wig'):
         w = cfg['wig']; Q = avatar(w['av'], cfg.get('facial', False)); QW = Q['W']; hd = WB['head'][:3, 3]; qh = QW['head'][:3, 3]; sc = w.get('hs', 1.0); off = np.array(w.get('off', [0, 0, 0]))
         def fit(p):
