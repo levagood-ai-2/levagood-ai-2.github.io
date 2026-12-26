@@ -1,5 +1,5 @@
 // The lifeguards. They watch the water and they watch the deck, and they have heard every excuse there is.
-// Run, dive where it's shallow, hang on a lane rope, and if one of them sees you it's a whistle and fifteen seconds sitting on the deck next to the chair.
+// Run and it's three strikes: a whistle, a second whistle, and on the third one you sit. Dive where it's shallow or hang on a lane rope and you go right to fifteen seconds on the deck next to the chair.
 // Get too tired or stay under too long and one of them comes in after you. Every so often it's somebody else's turn.
 const TAU = Math.PI * 2, cl = (x, a, b) => x < a ? a : x > b ? b : x, hyp = Math.hypot, R = Math.random, turn = (a, b) => { let d = (b - a) % TAU; if (d > Math.PI) d -= TAU; if (d < -Math.PI) d += TAU; return d; }, ease = v => { v = cl(v, 0, 1); return v * v * (3 - 2 * v); }, mix = (a, b, u) => a + (b - a) * u;
 const bag = L => { let q = []; return () => { if (!q.length) q = L.slice().sort(() => R() - 0.5); return q.pop(); }; };
@@ -7,13 +7,14 @@ export const SIT = 15, SEE = 26, CONE = 0.62, SIDE = 1.25;
 const HEAD = {front: 1, back: 1, dive: 1, backdive: 1, gainer: 1, double: 1, belly: 1};      // everything that isn't feet first
 /** what a guard calls you on: a jump called style, into this pool */
 export const illegal = (style, pool) => pool === 'zero' ? 'zero' : pool === 'lap' && HEAD[style] ? 'dive' : '';
-const WHY = {run: 'Running on the deck', dive: 'Diving in the middle pool', zero: 'Jumping in the kids\' pool', rope: 'Hanging on the lane ropes', tired: 'You ran out of steam', air: 'Too long under water'};
+const STRIKES = 3, WHY = {run: 'Three strikes for running', dive: 'Diving in the middle pool', zero: 'Jumping in the kids\' pool', rope: 'Hanging on the lane ropes', tired: 'You ran out of steam', air: 'Too long under water'};
 const CALL = {
-  run: bag(['Hey! Walk, please! Come have a seat.', 'Whoa, whoa. We walk on the deck. Over here.', 'I saw that. Fifteen seconds, right here by me.', 'No running! Come sit with me a minute.']),
+  run: bag(['That\'s three! Come have a seat.', 'Strike three. Fifteen seconds, right here by me.', 'That\'s three whistles. Over here, please.', 'Okay, that\'s three. Come sit with me a minute.']),
   dive: bag(['No diving in this pool! It\'s only four feet deep. Come sit.', 'That was a dive. This pool is feet first only. Over here.', 'Hey! Diving is for the diving well. Come take a seat.']),
   zero: bag(['No jumping in the kids\' pool! It\'s shallow. Come sit by me.', 'That\'s the little kids\' pool. You walk into that one. Have a seat.', 'Hey! That water\'s up to your knees. Over here, please.']),
   rope: bag(['I asked you to stay off the ropes. Come take a seat.', 'Okay, that\'s twice. Fifteen seconds, right here.']),
   tired: bag(['Hold on, I\'m coming!', 'Stay right there! I\'ve got you!']), air: bag(['Up you come! I\'ve got you!', 'I\'m coming in!'])};
+const CAUGHT = [null, bag(['Hey! Walk, please! That\'s one.', 'Whoa, slow down. That\'s strike one.', 'Walking feet! That\'s one.', 'No running! That\'s your first one.']), bag(['That\'s two! One more and you\'re sitting with me.', 'Walk, please! That\'s strike two.', 'I said walk! That\'s two. One left.', 'Two! Next one, you sit out.'])];
 const WARN = {rope: bag(['Off the ropes, please! Stay in your lane.', 'Hey! Those ropes aren\'t for climbing. Stay in your lane.', 'Swim in your own lane, please!']), under: bag(['I see you down there! Stay in your lane.', 'Not under the ropes, please. Stay in your lane.'])};
 // what they tell you while you sit. All of it is what a real guard would say
 const TIPS = bag(['You know why we walk? Wet concrete is slicker than it looks.', 'If you ever get tired out there, roll on your back and float. It buys you time.', 'If somebody\'s in trouble, reach or throw. Never jump in after them. Get a guard.', 'We get ten seconds to spot somebody and twenty to get there. That\'s why I don\'t sit still.', 'First time in any water, go in feet first. Every time.', 'Drink some water. You sweat in a pool, you just can\'t tell.', 'Swim with a buddy. Even the good swimmers.', 'Wait till the last person is clear before you go off a board.', 'This red tube holds up two people, easy. That\'s the whole trick.', 'We trade chairs every half hour, so our eyes stay fresh.', 'Laps are the cure for getting tired. Nobody starts out good at it.', 'Kick from your hips, not your knees. You\'ll go twice as far.', 'Blow your air out slow under water. It feels a lot longer that way.', 'If you can\'t touch and you can\'t float, that\'s what the shallow end is for.', 'Thunder means everybody out for thirty minutes. No arguing with thunder.']);
@@ -26,7 +27,7 @@ const OUTLOUD = bag(['Walk, please!', 'Feet first, please!', 'One at a time on t
 export function createWatch(E){
   const {THREE, me, stands: STANDS, guards: GUARDS, chains: CHAINS, kit, sfx, gesture} = E, V = () => new THREE.Vector3(), el = (c, h) => { const e = document.createElement('div'); e.className = c; e.innerHTML = h; document.body.appendChild(e); return e; };
   E.save.outs = Math.max(0, Math.floor(+E.save.outs || 0));
-  const spotEl = el('spot', '<svg viewBox="0 0 32 24" width="30" height="22" aria-hidden="true"><path d="M2 6.500h17.500a8.200 8.200 0 1 1-8 10.200L9.600 11H2z" fill="currentColor"/><circle cx="19.500" cy="14.500" r="2.900" fill="var(--panel-2)"/><path d="M12.500 3.500V1M8.500 3.600 7.300 1.400M16.500 3.600l1.200-2.200" stroke="currentColor" stroke-width="1.700" stroke-linecap="round" fill="none"/></svg><span></span><i></i>'), spotT = spotEl.querySelector('span'), spotI = spotEl.querySelector('i');
+  const spotEl = el('spot', '<svg viewBox="0 0 32 24" width="30" height="22" aria-hidden="true"><path d="M2 6.500h17.500a8.200 8.200 0 1 1-8 10.200L9.600 11H2z" fill="currentColor"/><circle cx="19.500" cy="14.500" r="2.900" fill="var(--panel-2)"/><path d="M12.500 3.500V1M8.500 3.600 7.300 1.400M16.500 3.600l1.200-2.200" stroke="currentColor" stroke-width="1.700" stroke-linecap="round" fill="none"/></svg><span></span><b class="ks" aria-hidden="true"><s></s><s></s><s></s></b><i></i>'), spotT = spotEl.querySelector('span'), spotI = spotEl.querySelector('i'), spotK = [...spotEl.querySelectorAll('.ks s')]; spotEl.setAttribute('role', 'status');
   const outEl = el('tout glass', '<b class="n"></b><div><strong>Time-out</strong><span></span><i><u></u></i></div>'), outN = outEl.querySelector('.n'), outW = outEl.querySelector('span'), outB = outEl.querySelector('u'); outEl.setAttribute('role', 'status');
 
   // ---------------- eyes: they sweep the water, stop on something, and sweep back ----------------
@@ -38,15 +39,22 @@ export function createWatch(E){
   const posted = gd => !!gd.stand && (gd.task === 'sit' || gd.task === 'wait');      // still on that chair, and not climbing down for the change
   const best = (x, z, range) => { let b = null, bk = 0, bd = 1e9; for (const gd of GUARDS){ const k = sees(gd, x, z, range); if (!k) continue; const d = hyp(gd.stand.x - x, gd.stand.z - z); if (k > bk || (k === bk && d < bd)){ b = gd; bk = k; bd = d; } } return b ? {gd: b, k: bk} : null; };
   const nearest = (x, z, f = () => true) => { let b = null, bd = 1e9; for (const gd of GUARDS){ if (gd.task !== 'sit' || !gd.stand || !f(gd)) continue; const d = hyp(gd.stand.x - x, gd.stand.z - z); if (d < bd){ bd = d; b = gd; } } return b; };
-  const loud = (x, z) => cl(1.15 - hyp(x - me.x, z - me.z) / 46, 0.18, 1), tweet = (gd, long) => sfx('tweet', loud(gd.a.g.position.x, gd.a.g.position.z), long ? 0.42 : 0.16);
+  const loud = (x, z) => cl(1.15 - hyp(x - me.x, z - me.z) / 46, 0.18, 1), tweet = (gd, long) => sfx('tweet', loud(gd.a.g.position.x, gd.a.g.position.z), long === true ? 0.42 : long || 0.16);
 
   // ---------------- on the deck: they have to see it, and you get a second to think better of it ----------------
   const N = {v: 0, gd: null, told: 0, cool: 0}; let warned = 0, pend = null, saidRope = 0;
-  function chip(v, text){ const on = v > 0.04; if (on !== spotEl.classList.contains('on')) spotEl.classList.toggle('on', on); if (!on) return; if (spotT.textContent !== text) spotT.textContent = text; spotI.style.transform = `scaleX(${cl(v, 0, 1).toFixed(3)})`; spotEl.classList.toggle('hot', v > 0.55); }
-  function look(dt, c){ if (N.cool > 0) N.cool -= dt; if (warned > 0) warned -= dt; if (saidRope > 0) saidRope -= dt; if (A) return;
-    const bad = c.running && N.cool <= 0; if (bad && !N.told && ++N.told) E.hint('No running on the deck. If a guard sees you, it\'s a time-out.', 4200);
+  // strikes: everybody has their own, and they wipe clean when you've sat out or it's a new day at the park
+  const K = {}; let kDay = E.save.day, blewT = 0; const strikes = () => { if (kDay !== E.save.day){ kDay = E.save.day; for (const k in K) delete K[k]; } return K[E.who()] || 0; };
+  const marks = (n, pop) => { spotK.forEach((s, i) => { s.classList.toggle('on', i < n); s.classList.toggle('pop', !!pop && i === n - 1); }); spotEl.classList.toggle('some', n > 0); };
+  function calm(){ blewT = 0; spotEl.classList.remove('on', 'hot', 'blew'); }
+  function blew(n, text, t){ blewT = t; marks(n, true); spotT.textContent = text; spotI.style.transform = 'scaleX(0)'; spotEl.classList.remove('hot'); spotEl.classList.add('on', 'blew'); }
+  function strike(gd){ const n = strikes() + 1; if (n >= STRIKES){ caught('run', gd); if (!A) return; K[E.who()] = 0; blew(n, `Strike ${n}. Time-out!`, 9); return; }
+    K[E.who()] = n; N.cool = 2.4; tweet(gd, 0.26); gesture(gd.a, 'blow', true); lock(gd, me.x, me.z, 2.6); kit.say(gd.a, CAUGHT[n](), 3.0); blew(n, `Strike ${n}. Walk!`, 2.6); E.easy(); }
+  function chip(v, text){ if (blewT > 0) return; const on = v > 0.04; if (on !== spotEl.classList.contains('on')) spotEl.classList.toggle('on', on); if (!on) return; if (spotEl.classList.contains('blew')) spotEl.classList.remove('blew'); marks(strikes()); if (spotT.textContent !== text) spotT.textContent = text; spotI.style.transform = `scaleX(${cl(v, 0, 1).toFixed(3)})`; spotEl.classList.toggle('hot', v > 0.55); }
+  function look(dt, c){ if (N.cool > 0) N.cool -= dt; if (warned > 0) warned -= dt; if (saidRope > 0) saidRope -= dt; if (A) return; if (blewT > 0 && (blewT -= dt) <= 0) calm();
+    const bad = c.running && N.cool <= 0; if (bad && !N.told && ++N.told) E.hint('No running on the deck. Three whistles and it\'s a time-out.', 4200);
     const b = bad ? best(me.x, me.z) : null; if (b){ N.gd = b.gd; N.v += dt / (b.k === 2 ? 0.85 : 1.7); lock(b.gd, me.x, me.z); } else N.v = Math.max(0, N.v - dt / (bad ? 2.4 : 0.8)); chip(N.v, bad ? 'The guard sees you. Walk!' : 'That\'s better.');
-    if (N.v >= 1){ N.v = 0; chip(0); caught('run', N.gd); return; }
+    if (N.v >= 1){ N.v = 0; chip(0); strike(N.gd); return; }
     if (pend && (pend.t -= dt) <= 0){ const p = pend; pend = null; const on = p.seen && posted(p.seen.gd), s = on ? p.seen : best(me.x, me.z, 34) || (p.seen && {gd: nearest(me.x, me.z)}); if (s && s.gd) caught(p.why, s.gd); else { kit.pop('Nobody saw that', me.x, 1.6, me.z, 'small'); } } }
   /** you just left the edge */
   function dived(style, pool){ const why = illegal(style, pool); if (!why || A) return; const s = best(me.x, me.z, 34); if (s) lock(s.gd, me.x, me.z, 2.5); pend = {why, t: 2.0, seen: s}; }
@@ -56,9 +64,9 @@ export function createWatch(E){
 
   // ---------------- fifteen seconds ----------------
   let A = null; const seatBy = st => { const f = [Math.sin(st.yaw), Math.cos(st.yaw)], s = [Math.cos(st.yaw), -Math.sin(st.yaw)]; return [st.x + f[0] * 0.45 - s[0] * 1.25, st.z + f[1] * 0.45 - s[1] * 1.25]; };
-  function begin(k, o){ A = Object.assign({k, t: 0, ph: 0}, o); api.active = true; E.take(); chip(0); pend = null; N.v = 0; document.body.classList.add('held'); }
+  function begin(k, o){ A = Object.assign({k, t: 0, ph: 0}, o); api.active = true; E.take(); calm(); pend = null; N.v = 0; document.body.classList.add('held'); }
   function caught(why, gd){ if (A || !gd || !gd.stand) return; begin('out', {why, gd, st: gd.stand, x0: me.x, z0: me.z}); tweet(gd, true); gesture(gd.a, 'blow', true); lock(gd, me.x, me.z, 3); kit.say(gd.a, CALL[why](), 3.0); const p = E.player(); p.g.rotation.x = 0; A.y0 = me.y; A.wet = !!E.inPool(me.x, me.z); }
-  function sitDown(){ const p = E.player(), s = seatBy(A.st); E.fade(); E.put(s[0], s[1], A.st.yaw); p.set('lawn'); A.ph = 1; A.t = 0; A.left = SIT; A.tip = 0; outW.textContent = WHY[A.why]; outEl.classList.add('on'); outN.textContent = SIT; E.camTo(A.st.yaw + 0.62, 0.20); E.save.outs++; E.store(); E.credit('timeout', A.why); }
+  function sitDown(){ const p = E.player(), s = seatBy(A.st); calm(); E.fade(); E.put(s[0], s[1], A.st.yaw); p.set('lawn'); A.ph = 1; A.t = 0; A.left = SIT; A.tip = 0; outW.textContent = WHY[A.why]; outEl.classList.add('on'); outN.textContent = SIT; E.camTo(A.st.yaw + 0.62, 0.20); E.save.outs++; E.store(); E.credit('timeout', A.why); }
   function outStep(dt){ const p = E.player(), gd = A.gd, st = A.st; A.t += dt;
     if (A.ph === 0){ // the whistle. You stop, you look up, and you know
       const g = p.g.position; if (A.wet){ p.set('tread'); g.y += ((p.treadY || -1.3) - g.y) * Math.min(1, dt * 5); if (E.inPool(g.x, g.z) === 'zero'){ p.set('idle'); g.y = -E.zeroDepth(g.x, g.z); } } else { g.y = Math.max(0, g.y - dt * 6); p.set('idle'); } p.g.rotation.y += turn(p.g.rotation.y, Math.atan2(st.x - g.x, st.z - g.z)) * Math.min(1, dt * 7); if (p.face) p.face.target = headOf(gd); p.tick(dt); E.cam(dt, g.x, Math.max(0, g.y) + 1.25, g.z, 4.2, Math.atan2(g.x - st.x, g.z - st.z)); if (A.t > 1.75) sitDown(); return; }
@@ -119,9 +127,9 @@ export function createWatch(E){
     if (!on || A) return; nextCall -= dt; if (nextCall <= 0){ nextCall = 16 + R() * 22; const L = GUARDS.filter(g => g.task === 'sit' && hyp(g.stand.x - me.x, g.stand.z - me.z) < 24); if (L.length && !E.quiet()){ const gd = L[(R() * L.length) | 0]; if (R() < 0.35) tweet(gd); kit.say(gd.a, OUTLOUD(), 2.8); if (R() < 0.6) gesture(gd.a, 'point'); } }
     nextRun -= dt; if (nextRun <= 0){ nextRun = 70 + R() * 70; runner(); } if (!busy){ nextSave -= dt; if (nextSave <= 0){ nextSave = saveSomebody() ? 210 + R() * 150 : 6; } } }
 
-  const api = {active: false, slow: 1, picking: false, asking: false, idle: () => -1, look, dived, rope, out, caught, eyes, saver, life, sees, lock, illegal, saveSomebody, runner, get now(){ return A; }, busyWith: gd => !!A && A.gd === gd, get jobs(){ return JOBS; }, get level(){ return N.v; }, mind, seatBy, get y(){ return A && A.k === 'save' ? you.y : 0; },
+  const api = {active: false, slow: 1, picking: false, asking: false, idle: () => -1, look, dived, rope, out, caught, eyes, saver, life, sees, lock, illegal, saveSomebody, runner, get now(){ return A; }, busyWith: gd => !!A && A.gd === gd, get jobs(){ return JOBS; }, get level(){ return N.v; }, get strikes(){ return strikes(); }, mind, seatBy, get y(){ return A && A.k === 'save' ? you.y : 0; },
     /** this has the player and the camera until it's over */
     step(dt){ if (!A) return; if (A.k === 'save') saveStep(dt); else outStep(dt); },
-    close(){ if (!A) return; const a = A; outEl.classList.remove('on'); document.body.classList.remove('held'); A = null; api.active = false; const J = a.gd.job; if (J && J.who === you){ J.free = true; dropFloat(J); if (!['by', 'back'].includes(J.ph)){ J.ph = 'by'; J.t = 0; a.gd.a.g.position.set(J.st.base[0], 0, J.st.base[1]); } } const p = E.player(); if (p){ p.set('idle'); p.g.position.y = 0; } }};
+    close(){ if (!A) return; const a = A; calm(); outEl.classList.remove('on'); document.body.classList.remove('held'); A = null; api.active = false; const J = a.gd.job; if (J && J.who === you){ J.free = true; dropFloat(J); if (!['by', 'back'].includes(J.ph)){ J.ph = 'by'; J.t = 0; a.gd.a.g.position.set(J.st.base[0], 0, J.st.base[1]); } } const p = E.player(); if (p){ p.set('idle'); p.g.position.y = 0; } }};
   return api;
 }

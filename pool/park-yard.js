@@ -1,7 +1,7 @@
 // The rest of the park: playgrounds, picnic tables, benches, the ball diamonds, the courts, the lights along the paths, and the Nutty Dip window.
 import * as THREE from 'three';
 import {mergeGeometries} from 'three/addons/utils/BufferGeometryUtils.js';
-import {tube, lathe, stamp as stamp_, mats, rnd} from './park-props.js?v=2';
+import {tube, lathe, stamp as stamp_, mats, rnd} from './park-props.js?v=3';
 import {noMirror, fuse} from './park-gfx.js?v=5';
 // the water doesn't bother mirroring any of this, and each kind is only drawn as far off as you could make it out
 const REG = [], FAR = {ptable: 100, pbench: 100, prider: 85, pdome: 170, pswing: 190, ptower: 270, dugout: 300, bleach: 170, hoop: 190, goal: 120, plight: 260}, last = {x: 1e9, z: 0}, dm = new THREE.Object3D(), dc = new THREE.Color();

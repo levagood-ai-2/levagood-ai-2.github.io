@@ -62,9 +62,10 @@ export function createPad(o){
     else if (now[B] && !was[B] && !mute[B] && box.id !== 'title') esc();
     else if (P.menu){ if (box.id === 'title'){ const m = box.querySelector('[data-menu]'); if (m) m.click(); } else esc(); } }
 
+  const squeeze = v => v > 0.12 ? Math.min(1, 0.06 + (v - 0.12) / 0.80) : 0;      // how far a trigger's pulled: a little slack at the top, and all the way before it bottoms out
   // ---------------- once a frame, before anything moves ----------------
   P.poll = dt => { P.x = P.y = P.cx = P.cy = P.lt = P.rt = 0; P.wave = P.menu = false; const g = find(); if (!g){ now.fill(0); was.fill(0); return; } idx = g.index;
-    let any = false; for (let i = 0; i < N; i++){ const b = g.buttons[i], v = b ? Math.max(b.value || 0, b.pressed ? 1 : 0) : 0; val[i] = v; was[i] = now[i]; now[i] = v > (was[i] ? 0.22 : 0.34) ? 1 : 0; if (now[i] && !was[i]){ any = true; mute[i] = 0; } held[i] = now[i] ? held[i] + dt : was[i] ? held[i] : 0; }
+    let any = false; for (let i = 0; i < N; i++){ const b = g.buttons[i], v = b ? Math.max(b.value || 0, b.pressed ? 1 : 0) : 0; val[i] = b && (i === L2 || i === R2) && b.value ? b.value : v; /* a browser calls a trigger pressed when it's barely moved, so go by how far */ was[i] = now[i]; now[i] = v > (was[i] ? 0.22 : 0.34) ? 1 : 0; if (now[i] && !was[i]){ any = true; mute[i] = 0; } held[i] = now[i] ? held[i] + dt : was[i] ? held[i] : 0; }
     const [lx, ly] = stick(g, 0), [rx, ry] = stick(g, 2), fresh = !P.on; if (any || Math.hypot(lx, ly) > 0.3 || Math.hypot(rx, ry) > 0.3){ use(true); if ((lockT -= dt) <= 0){ lockT = 15; awake(); } } else lockT -= dt;
     if (!P.on) return;
     P.menu = !!(now[START] && !was[START]); const mapHit = now[BACK] && !was[BACK];
@@ -76,7 +77,7 @@ export function createPad(o){
     const box = scope(); if (box && fresh && box.id === 'title'){ now.forEach((v, i) => { if (v) mute[i] = 1; }); last = box; dirWas = 'x'; land(first(box)); P.menu = false; return; }      // the first press on the title only says hello: nothing starts by accident
     if (box){ if (box.id === 'chat'){ const hit = (b, q) => { if (now[b] && !was[b] && !mute[b]){ const e = box.querySelector(q); if (e) e.click(); } }; hit(X, '[data-do=hug],[data-do=pet]'); hit(Y, '[data-do=inside]'); } menus(box, dt, lx, ly, ry); if (box.id === 'rack') P.cx = rx; if (box.id === 'bigmap' && o.mapStick) o.mapStick(dt, rx, ry, (val[R2] > 0.12 ? val[R2] : 0) - (val[L2] > 0.12 ? val[L2] : 0)); for (let i = 0; i < N; i++) if (now[i]) mute[i] = 1; P.wave = P.menu = false; return; }
     last = null; if (P.menu){ for (let i = 0; i < N; i++) if (now[i]) mute[i] = 1; esc(); return; }
-    P.x = lx; P.y = ly; const c = Math.hypot(rx, ry), k = c ? Math.pow(c, 0.7) : 0; P.cx = rx * k; P.cy = ry * k; P.lt = val[L2] > 0.12 ? val[L2] : 0; P.rt = val[R2] > 0.12 ? val[R2] : 0;
+    P.x = lx; P.y = ly; const c = Math.hypot(rx, ry), k = c ? Math.pow(c, 0.7) : 0; P.cx = rx * k; P.cy = ry * k; P.lt = squeeze(val[L2]); P.rt = squeeze(val[R2]);
     if (o.walking()){ const d = (P.hit(RIGHT) || P.hit(L2) ? 1 : 0) - (P.hit(LEFT) ? 1 : 0); if (d) o.jump(d); if (P.hit(UP)) o.card(); if (P.hit(DOWN)) o.radio(); if (P.hit(11)) o.recenter(); if (P.hit(L3)) o.keepRunning(); } else if (o.looking()) o.look(dt, P); };
   const hush = () => { for (let i = 0; i < N; i++) if (now[i]) mute[i] = 1; P.wave = P.menu = false; }; let wheelMine = false; P.quiet = hush;
   /** a shake in the hands, on controllers that have one. big and small: the two motors, 0 to 1 */

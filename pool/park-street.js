@@ -1,7 +1,7 @@
 // The neighborhood past the fence: cars that look like cars, brick bungalows with porches and chimneys, sidewalks, driveways, light poles with wires between them.
 import * as THREE from 'three';
 import {mergeGeometries} from 'three/addons/utils/BufferGeometryUtils.js';
-import {stamp, rbox, tube, lathe} from './park-props.js?v=2';
+import {stamp, rbox, tube, lathe} from './park-props.js?v=3';
 import {noMirror} from './park-gfx.js?v=5';
 const TAU = Math.PI * 2; let sd = 4711; const rnd = () => (sd = (sd * 16807) % 2147483647) / 2147483647, pick = a => a[(rnd() * a.length) | 0];
 const at = (g, x = 0, y = 0, z = 0, rx = 0, ry = 0, rz = 0) => { if (rx) g.rotateX(rx); if (rz) g.rotateZ(rz); if (ry) g.rotateY(ry); g.translate(x, y, z); return g; };

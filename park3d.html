@@ -6,7 +6,7 @@
 <title>Levagood Park</title>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700;800&family=Nunito:wght@600;700;800;900&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="pool/park-ui.css?v=3">
+<link rel="stylesheet" href="pool/park-ui.css?v=4">
 <link rel="preload" as="image" href="pool/title.webp">
 <meta name="description" content="Levagood Park as a game: run the deck, swim, go off the high dive, play roof ball, find the stars, and look inside how Ari the beagle thinks. A park for learning how AI agents work.">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
@@ -128,13 +128,13 @@
     <ul>
       <li>Go off the boards. For the high dive, walk into the ladder and keep pushing. Three judges score every jump.</li>
       <li>Swim laps, wall to wall and back. Em and Mel get tired, and every lap lets them stay in longer.</li>
-      <li>Mind the lifeguards. Walk on the deck, go feet first in the middle pool, walk into the kids' pool and stay in your lane. Get caught and you sit out for 15 seconds.</li>
+      <li>Mind the lifeguards. Run on the deck and you get a whistle. On the third one you sit out for 15 seconds. Dive in the middle pool or jump in the kids' pool and you sit out right away. Stay in your lane, too.</li>
       <li>Go under for the six rings, and come up before you run out of air.</li>
       <li>Talk to Ranger Glenn, in the sunglasses. He knows the whole history of Dearborn, and he'll drive you around and tell you about it.</li>
       <li>See Ranger Doc by the north gate for the Ranger Mobile. Drive it for fun, or be ranger for a day.</li>
       <li>Play roof ball by the guard shack wall, four square on the painted court, or Walk, Don't Run from your towel.</li>
       <li>Hug Grandma Sweetheart. Send leva to check the pH. Throw a toy for the dogs.</li>
-      <li>Climb on the flamingo or a tube and paddle it.</li>
+      <li>Climb on the flamingo or a tube and paddle it. Or walk up to an open lounge chair and lie back.</li>
       <li>Pick suits for Em, Mel and Yenny at the rack by the bathhouse door.</li>
       <li>Find the stars. Some are out in the park.</li>
       <li>Your name, top left, opens your crew card. It has a new list every day.</li>
@@ -170,18 +170,18 @@ import * as SkeletonUtils from 'three/addons/utils/SkeletonUtils.js';
 import {mergeGeometries} from 'three/addons/utils/BufferGeometryUtils.js';
 import * as GFX from './pool/park-gfx.js?v=5';
 import * as LOOK from './pool/park-look.js?v=2';
-import * as PROPS from './pool/park-props.js?v=2';
+import * as PROPS from './pool/park-props.js?v=3';
 import {createWater} from './pool/park-water.js?v=3';
 import {createSplash} from './pool/park-splash.js?v=2';
-import {createCrowd} from './pool/park-crowd.js?v=3';
-import * as STREET from './pool/park-street.js?v=2';
-import * as YARD from './pool/park-yard.js?v=2';
+import {createCrowd} from './pool/park-crowd.js?v=4';
+import * as STREET from './pool/park-street.js?v=3';
+import * as YARD from './pool/park-yard.js?v=3';
 import * as PLAN from './pool/park-plan.js?v=1';
 import {createHud, SKILL} from './pool/park-hud.js?v=3';
-import {createPad} from './pool/park-pad.js?v=2';
+import {createPad} from './pool/park-pad.js?v=3';
 import {createTube} from './pool/park-tube.js?v=2';
 import {createSwim} from './pool/park-swim.js?v=1';
-import {createWatch, illegal} from './pool/park-watch.js?v=1';
+import {createWatch, illegal} from './pool/park-watch.js?v=2';
 
 // the title fills its lane rope while the park is being built; each step lets the page draw before the next one starts
 const boot = (p, t) => { document.getElementById('boot-r').style.setProperty('--v', p + '%'); if (t) document.getElementById('boot-t').textContent = t; return new Promise(r => setTimeout(r, 0)); };
@@ -193,17 +193,18 @@ import {createWalk} from './pool/park-walk.js?v=2';
 import {createParkRadio} from './pool/park-radio.js?v=3';
 import {createCard} from './pool/park-card.js?v=4';
 import * as PP from './pool/park-people.js?v=1';
-import {loadCast, Poser, reachTo} from './pool/park-cast.js?v=3';
-import {MOVES} from './pool/park-moves.js?v=2';
-import {createHugs, FAMILY} from './pool/park-hugs.js?v=1';
+import {loadCast, Poser, reachTo} from './pool/park-cast.js?v=4';
+import {MOVES, CHAIR, loungeFit} from './pool/park-moves.js?v=3';
+import {createLounge} from './pool/park-lounge.js?v=1';
+import {createHugs, FAMILY} from './pool/park-hugs.js?v=2';
 import {createRack} from './pool/park-rack.js?v=1';
 import {cleanSuits} from './pool/park-suits.js?v=1';
-import {createOrders} from './pool/park-orders.js?v=1';
+import {createOrders} from './pool/park-orders.js?v=2';
 import {gmaSays, gmaChat, facts} from './pool/park-minds.js?v=1';
 import {crewSays, lost} from './pool/park-talk.js?v=1';
-import {createRanger} from './pool/park-ranger.js?v=2';
-import {createRangers} from './pool/park-rangers.js?v=1';
-import {rangerSays, rangerChips, rangerGreet, known, CARDS_R} from './pool/park-dearborn.js?v=1';
+import {createRanger} from './pool/park-ranger.js?v=3';
+import {createRangers} from './pool/park-rangers.js?v=2';
+import {rangerSays, rangerChips, rangerGreet, known, CARDS_R} from './pool/park-dearborn.js?v=2';
 import {createMap} from './pool/park-map.js?v=2';
 import {createWheel, createPadCard} from './pool/park-wheel.js?v=2';
 import {levaHead, levaTick} from './pool/park-leva.js?v=2';
@@ -466,13 +467,13 @@ const FLOATS = PROPS.floaters(scene, water, [{kind: 'ring', x: X(351.5), z: Z(25
 
 // ---------------- deck furniture ----------------
 // real loungers with straps, feet toward the water, towels on the ones that are taken
-const LOUNGERS = []; { const spots = [], mid = [232, 205];
+const LOUNGERS = [], TOWELED = [0, 1, 3, 4, 6, 7, 9, 10, 12, 14, 15, 17, 19, 20, 22, 23, 25, 26, 28, 29, 31]; { const spots = [], mid = [232, 205];
   [[183, 49, 190, 68], [167.8, 54.3, 174.8, 73.3], [154.8, 62.3, 161.8, 81.3], [143.4, 70.9, 150.4, 89.9], [85, 197, 104, 204], [88, 223, 107, 230], [91, 249, 110, 256], [102.9, 297.3, 121.9, 304.3], [114.5, 314.2, 133.5, 321.2], [128.1, 329.8, 147.1, 336.8],   // every lounger sits inside the fence with room to walk around it
    [161, 341, 168, 360], [177, 341, 184, 360], [193, 341, 200, 360], [209, 341, 216, 360], [225, 341, 232, 360], [241, 341, 248, 360], [257, 341, 264, 360], [289, 341, 296, 360], [305, 341, 312, 360], [321, 341, 328, 360],
    [290, 46, 297, 65], [299, 46, 306, 65], [308, 46, 315, 65], [352, 108, 359, 127], [361, 108, 368, 127], [378, 108, 385, 127], [387, 108, 394, 127], [352, 290, 359, 309], [361, 290, 368, 309], [380, 290, 387, 309], [389, 290, 396, 309], [84, 170, 103, 177], [84, 160, 103, 167], [120, 88, 127, 107]].forEach(([x0, y0, x1, y1], i) => {
     const w = (x1 - x0 + 1) * S, d = (y1 - y0 + 1) * S, u = (x0 + x1 + 1) / 2, v = (y0 + y1 + 1) / 2, vert = d > w, yaw = vert ? (v < mid[1] ? 0 : Math.PI) : (u < mid[0] ? Math.PI / 2 : -Math.PI / 2), L = Math.max(w, d), W = Math.min(w, d);
-    solidBox(X(u), Z(v), vert ? W : L, vert ? L : W, 0.6); const s = [X(u), 0.045, Z(v), yaw + (rnd() - 0.5) * 0.10]; spots.push(s); LOUNGERS.push({x: s[0], z: s[2], yaw: s[3], i}); });
-  PROPS.stamp(scene, 'lounger', PROPS.lounger, spots); PROPS.towels(scene, spots.filter((_, i) => [0, 1, 3, 4, 6, 7, 9, 10, 12, 14, 15, 17, 19, 20, 22, 23, 25, 26, 28, 29, 31].includes(i)).map((s, i) => [...s, i])); }
+    solidBox(X(u), Z(v), vert ? 0.68 : 1.98, vert ? 1.98 : 0.68, 0.6); const s = [X(u), 0.045, Z(v), yaw + (rnd() - 0.5) * 0.10]; spots.push(s); LOUNGERS.push({x: s[0], z: s[2], yaw: s[3], i, towel: TOWELED.includes(i)}); });      // what stops you is the chair itself, so you can walk right up to it
+  PROPS.stamp(scene, 'lounger', PROPS.lounger, spots); PROPS.towels(scene, spots.filter((_, i) => TOWELED.includes(i)).map((s, i) => [...s, i])); }
 const UMBRELLAS = []; [[205.5, 71.5, '#d9433f', '#f3ede0'], [117.5, 279.5, '#2f62b8', '#f3ede0'], [189.5, 371.5, '#2f62b8', '#f3ede0'], [131, 63, '#e0a63a', '#f3ede0'], [97, 214, '#2b8f86', '#f3ede0'], [273, 371.5, '#d9433f', '#f3ede0'], [313, 370, '#2b8f86', '#f3ede0'], [152, 352, '#e0a63a', '#f3ede0'], [303, 36, '#e0a63a', '#f3ede0'], [373, 100, '#2f62b8', '#f3ede0'], [374, 318, '#d9433f', '#f3ede0'], [80, 186, '#d9433f', '#f3ede0']].forEach(([x, y, a, b]) => { UMBRELLAS.push([X(x), Z(y), a, b]); PROPS.umbrella(scene, X(x), Z(y), a, b); trunks.push([X(x), Z(y), 0.28]); });
 PROPS.deckClutter(scene, {X, Z, S, trunks, solidBox, loungers: LOUNGERS});   // coolers, bags, sandals, sunscreen, side tables, trash cans, planters, life rings, the clock
 // light poles
@@ -908,11 +909,11 @@ const LOOK_FROM = camera.position.clone(); orbit.autoRotate = true; orbit.autoRo
 ['pointerdown', 'wheel'].forEach(ev => canvas.addEventListener(ev, () => { orbit.autoRotate = false; }, {once: true, passive: true}));
 orbit.enableDamping = true; orbit.minDistance = 15; orbit.maxDistance = 600; orbit.maxPolarAngle = 1.32; orbit.screenSpacePanning = false; orbit.update();
 
-let mode = 'look', TUBE = null, gamesUp = false;
+let mode = 'look', TUBE = null, LOUNGE = null, gamesUp = false;
 const me = {x: X(250), z: Z(80), y: 0, vy: 0, vx: 0, vz: 0, ground: true, jumps: 0, face: 0, air: 0, buf: 0, land: 0, squash: 1};
 const keys = {}, SPRINT = {latch: false, at: 0, was: false, still: 0};   // hold Shift to sprint; tap it and you keep sprinting until you stop
 function letGo(){ for (const k in keys) keys[k] = false; SPRINT.latch = false; runHeld = underHeld = false; dragId = null; sv = {x: 0, y: 0}; stickId = null; knob.style.transform = ''; }
-addEventListener('blur', letGo); document.addEventListener('visibilitychange', () => { if (document.hidden) letGo(); });
+addEventListener('blur', letGo); document.addEventListener('visibilitychange', () => { if (document.hidden) letGo(); if (SND.master) SND.master.gain.setTargetAtTime(document.hidden ? 0 : 0.55, SND.ctx.currentTime, 0.04); });      // off in another tab, the park goes quiet (the radio keeps playing)
 const lookBtn = document.getElementById('look'), walkBtn = document.getElementById('walk'), help = document.getElementById('help'), gate = document.getElementById('gate'), where = document.getElementById('where');
 const touch = matchMedia('(pointer: coarse)').matches; if (touch) document.body.classList.add('touch');
 // a local copy of the page (opened from a file, or a dev server) can't reach the sign-in, so it plays without one
@@ -929,7 +930,7 @@ function hint(text, ms = 3200){ CARD.note({title: text, tone: 'hint', secs: ms /
 // where you start: leva by the pump room door, facing the pools; Em and Mel at their towels, facing the pool
 function startSpot(){ return [X(262), Z(319), Math.PI]; }   // on the deck at the end of the lap pool, facing the water
 const OPT = (() => { try { return Object.assign({look: 1, invert: false, cine: true, rumble: true}, JSON.parse(localStorage.getItem('park_opts') || '{}')); } catch (e) { return {look: 1, invert: false, cine: true}; } })(), saveOpt = () => { try { localStorage.setItem('park_opts', JSON.stringify(OPT)); } catch (e) {} }, CALM = matchMedia('(prefers-reduced-motion: reduce)').matches;
-function fresh(){ if (gamesUp){ HUGS.stop(); RACK.close(true); } if (me.tube && TUBE) TUBE.off(false); me.dive = me.sub = me.exit = me.act = me.cine = null; me.boost = 0; me.shake = 0; me.squash = 1; inWater = false; wantJump = wantWave = toyWant = false; letGo(); document.body.classList.remove('cine'); if (player) player.g.rotation.x = 0; if (HUD) HUD.entryRing(false); if (gamesUp) GAMES.forEach(g => { if (g.active && g.close) g.close(); }); }
+function fresh(){ if (me.lg) LOUNGE.drop(); if (gamesUp){ HUGS.stop(); RACK.close(true); } if (me.tube && TUBE) TUBE.off(false); me.dive = me.sub = me.exit = me.act = me.cine = null; me.boost = 0; me.shake = 0; me.squash = 1; inWater = false; wantJump = wantWave = toyWant = false; letGo(); document.body.classList.remove('cine'); if (player) player.g.rotation.x = 0; if (HUD) HUD.entryRing(false); if (gamesUp) GAMES.forEach(g => { if (g.active && g.close) g.close(); }); }
 function setMode(m){
   if (HUD) fresh(); mode = m; lookBtn.setAttribute('aria-pressed', m === 'look'); walkBtn.setAttribute('aria-pressed', m === 'walk');
   document.body.classList.toggle('walking', m === 'walk'); orbit.enabled = m === 'look' && !(HUD && HUD.on); if (m === 'look') document.body.classList.remove('cine');
@@ -1070,6 +1071,7 @@ function sfx(name, v = 1, k = 1){ if (!name || mode !== 'walk' || v <= 0.02 || d
     case 'bark': tone(420, 250, 0.09, 0.16 * v, 'sawtooth'); hiss(0.07, 0.07 * v, 900, 1.2); break;
     case 'ui': tone(700, 900, 0.05, 0.05 * v); break;
     case 'clean': tone(1046 * k, 1046 * k, 0.22, 0.10 * v, 'sine'); tone(1568 * k, 1568 * k, 0.30, 0.06 * v, 'sine', 0.012); break;   // caught just right
+    case 'lever': tone(210, 120, 0.05, 0.13 * v, 'triangle'); hiss(0.022, 0.11 * v, 2100, 1.3); tone(150, 88, 0.07, 0.15 * v, 'triangle', 0.055); hiss(0.030, 0.09 * v, 900, 0.9, 0.055); break;          // the forward and reverse lever under the seat
     case 'clank': tone(1310, 1290, 0.30, 0.10 * v, 'triangle'); tone(2070, 2040, 0.22, 0.06 * v, 'sine', 0.003); hiss(0.04, 0.12 * v, 3400, 1.1); break;
     case 'tink': tone(1900 + Math.random() * 260, 1700, 0.09, 0.07 * v, 'triangle'); tone(3100, 2900, 0.05, 0.03 * v, 'sine', 0.002); break;          // a wrench on a bolt
     case 'whoosh': hiss(0.22, 0.10 * v, 700, 0.8); break;
@@ -1400,14 +1402,14 @@ function castFaceApply(r, dt){
   const F = r.face, p = F.cast, c = F.cur, w = F.want, k = dt > 0 ? Math.min(1, dt * 9) : 1; for (const key in c) c[key] += (w[key] - c[key]) * k;
   if (F.blinkT > 0 && !(F.blinkD > 0)) F.blinkD = F.blinkT; if (F.blinkT <= 0) F.blinkD = 0; const bl = F.blinkT > 0 ? Math.sin(Math.PI * Math.max(0, Math.min(1, 1 - F.blinkT / F.blinkD))) : 0, gy = c.gy + F.sy * 0.35, gx = c.gx + F.sx * 0.35, t = r.t || 0;
   p.look(Math.max(-0.55, Math.min(0.55, gx * 0.45)), -Math.max(-0.4, Math.min(0.4, gy * 0.28)));
-  if (p.hero){ const lid = Math.min(1, Math.max(0, 0.03 + c.lid * 0.45 + Math.max(0, -gy) * 0.22 - c.wide * 0.2) + bl), sm = c.smile, talk = r.state === 'talk' ? 1 : 0;
+  if (p.hero){ const lid = Math.min(1, Math.max(0, 0.03 + c.lid * 0.45 + Math.max(0, -gy) * 0.22 - c.wide * 0.2) + bl), sm = c.smile, talk = r.state === 'talk' || r.yap ? 1 : 0;
     p.shape('blinkL', lid); p.shape('blinkR', lid); p.shape('squint', Math.min(1, c.squint * 0.6 + Math.max(0, sm - 0.35) * 0.32) * (1 - bl)); p.shape('wide', c.wide * 0.9);
     p.shape('browUp', Math.max(0, c.brow) * 0.7 + c.wide * 0.5 + talk * Math.max(0, Math.sin(t * 1.7)) * 0.25); p.shape('browDown', Math.max(0, -c.brow) * 0.7 + Math.max(0, -c.tilt) * 0.4); p.shape('browIn', Math.max(0, c.tilt) * 0.8);
     const grin = Math.max(0, Math.min(1, (sm - 0.74) / 0.24)) * (1 - talk);      // a real smile parts the lips
     p.shape('smile', 0.10 + sm * 0.62 * (F.sk || 1) * (1 - talk * 0.35)); p.shape('lift', Math.max(0, sm - 0.55) * 0.55 * (1 - grin)); p.shape('grin', grin * (r.grinK || 0.7)); 
     if (talk){ const V = F.vis || (F.vis = {k: 0, t: 0, a: [0, 0, 0, 0, 0, 0]}); V.t -= dt; if (V.t <= 0){ V.t = 0.07 + Math.random() * 0.11; V.k = Math.random() < 0.13 ? 5 : (Math.random() * 5) | 0; } const A = V.a, e = Math.min(1, dt * 17); for (let i = 0; i < 6; i++) A[i] += ((i === V.k ? 1 : 0) - A[i]) * e; p.shape('open', 0.05 + A[0] * 0.34 + A[1] * 0.18 + A[2] * 0.12); p.shape('vO', A[1] * 0.75); p.shape('vE', A[2] * 0.7); p.shape('vF', A[3] * 0.7); p.shape('vM', A[4] * 0.8); p.shape('wideM', A[2] * 0.2); p.shape('purse', A[1] * 0.25); }
     else { const op = r.state === 'sing' ? c.open : c.open * 0.28; for (const m of ['vO', 'vF', 'vM']) p.shape(m, 0); p.shape('vE', 0); p.shape('wideM', 0); p.shape('open', op * 0.7 + grin * (r.grinO === undefined ? 0.01 : r.grinO)); p.shape('purse', r.state === 'sing' ? Math.max(0, Math.sin(t * 2.3)) * 0.4 : 0); } }
-  else { p.lids(Math.min(1, 0.05 + c.lid * 0.4 + Math.max(0, -gy) * 0.2 + bl)); p.jaw(r.state === 'talk' ? Math.max(0, Math.sin(t * 11) * 0.6 + Math.sin(t * 17) * 0.4) : 0); }
+  else { p.lids(Math.min(1, 0.05 + c.lid * 0.4 + Math.max(0, -gy) * 0.2 + bl)); p.jaw(r.state === 'talk' || r.yap ? Math.max(0, Math.sin(t * 11) * 0.6 + Math.sin(t * 17) * 0.4) : 0); }
 }
 function faceApply(r, dt){
   if (r.face.cast) return castFaceApply(r, dt);
@@ -1926,9 +1928,9 @@ function toonTick(r, dt){
   // a gesture rides on top of whatever the body is doing
   if (r.aim && r.cast && (r.whis || (r.gest && r.gest.name === 'blow'))){ const g = r.gest && r.gest.name === 'blow' ? r.gest : null, u = g ? g.t / g.dur : 1, k = g ? smooth(cl01(Math.min(u * 8, (1 - u) * 7))) : 0; if (!r.whis){ const w = r.whis = new THREE.Group(), a = new THREE.Mesh(new THREE.CapsuleGeometry(0.0075, 0.012, 4, 12), whistleM), b = new THREE.Mesh(new THREE.BoxGeometry(0.009, 0.006, 0.020), whistleM); a.rotation.z = Math.PI / 2; a.position.z = 0.020; b.position.z = 0.006; w.add(a, b); w.position.set(0, -0.070 * sz, 0.024 * sz); w.traverse(q => { q.userData.mine = true; q.castShadow = false; }); GFX.noMirror(w); r.aim.add(w); } r.whis.visible = k > 0.6; if (k > 0.01) r.hands = Object.assign(r.hands || {}, {L: {o: r.aim, x: 0.022, y: -0.082, z: 0.058, pole: [0.75, -0.65, 0.1], w: k, aim: null}}); }      // the whistle goes to the mouth, not somewhere near it
   if (r.holding) r.holding(r, P, now, dt);
-  if (r.gest){ const g = r.gest; g.t += dt; const ok = stand > 0 || moving || st === 'sit' || st === 'lawn';
+  if (r.gest){ const g = r.gest; g.t += dt; const ok = stand > 0 || moving || st === 'sit' || st === 'lawn' || st === 'lounge';
     if (g.t >= g.dur || !ok) r.gest = null;
-    else { const w = Math.min(1, g.t / 0.22, (g.dur - g.t) / 0.3), pose = GEST[g.name][1](g.t / g.dur, g.t); for (const key in pose){ if (key === 'hipY'){ P.hipY += pose.hipY * w; continue; } const a = P[key], b = pose[key]; a[0] += (b[0] - a[0]) * w; a[1] += (b[1] - a[1]) * w; a[2] += (b[2] - a[2]) * w; } } }
+    else { const w = Math.min(1, g.t / 0.22, (g.dur - g.t) / 0.3), pose = GEST[g.name][1](g.t / g.dur, g.t); for (const key in pose){ if (st === 'lounge' && key !== 'head' && key !== 'chest') continue; if (key === 'hipY'){ P.hipY += pose.hipY * w; continue; } const a = P[key], b = pose[key]; a[0] += (b[0] - a[0]) * w; a[1] += (b[1] - a[1]) * w; a[2] += (b[2] - a[2]) * w; } } }
   if (r.face && r.face.headYaw){ P.head[1] += (r.cast ? -1 : 1) * r.face.headYaw; P.head[0] += r.face.headPitch || 0; }      // the cast mirrors these poses, so people are right-handed; a look has to go the real way
   r.kLegs = r.mh && moving ? Math.min(1, dt * 30) : 0;
   if (r.cast) castPose(r, P, k, dt); else if (r.mh) mhPose(r, P, k, dt);
@@ -1976,7 +1978,7 @@ function actorFor(id){ const r = actorFrom(LOOKS[id]); r.id = id; return r; }
 function actorFrom(look){
   const r = CAST && look.cid && CAST.has(look.cid) ? castHuman(look) : look.robot ? toonRobot() : (PEOPLE && look.pid && PEOPLE.info.chars[look.pid]) ? mhHuman(look) : toonHuman(look);  if (r.sitting) r.state = 'sit';
   r.style = Object.assign({}, GAIT0, look.gait || {}); r.fidgets = look.fidgets || (look.fem === false ? ['cross', 'hips', 'look', 'scratch', 'stretch'] : ['hair', 'hips', 'look', 'stretch', 'shrug']); r.floatY = -(0.09 + 0.12 * Math.cos(SWIM_PITCH)) * (r.size || 1); r.treadY = -1.22 * (r.size || 1);   // treading: shoulders at the surface, chin up   // where the root sits when swimming: hips just under the surface, back and shoulders out
-  r.set = function(n, s = 1){ if (n === 'idle' && this.sitting) n = 'sit'; if (this.state !== n) this.stT = 0; this.state = n; this.speed = s; };
+  r.set = function(n, s = 1){ if (this.lg && LOUNGE && LOUNGE.TALKY[n]){ if (n === 'talk') this.lg.talkT = 3.4; n = 'lounge'; } if (n === 'idle' && this.sitting) n = 'sit'; if (this.state !== n) this.stT = 0; this.state = n; this.speed = s; };
   r.tick = function(dt, moving, run){ if (this.listenT > 0) this.listenT -= dt; if (moving !== undefined && this.state !== 'talk') this.set(moving ? (run ? 'jog' : 'walk') : this.listenT > 0 ? 'listen' : 'idle'); toonTick(this, dt); };
   return r;
 }
@@ -2305,7 +2307,7 @@ document.getElementById('chat-x').onclick = closeChat;
 // the buttons under the name: the things you do instead of say
 function acts(n){ const held = Object.values(TOYS).some(t => t.state === 'hand' && t.by === 'me'), L = n.a.dog ? [['pet', 'Pet'], ['treat', 'Treat'], ['praise', 'Good boy!'], held ? ['throw', 'Throw'] : null, ['inside', 'Inside']] : [FAMILY.includes(n.id) ? ['hug', 'Hug'] : null, n.id === 'glenn' ? ['ride', 'Ride along'] : n.id === 'doc' ? ['cart', 'Take the Ranger Mobile'] : null, n.order ? ['stop', 'Stop'] : null, ['inside', 'Inside']]; setHTML(chat.acts, L.filter(Boolean).map(([k, l]) => `<button type="button" data-do="${k}">${l}</button>`).join('')); }
 chat.acts.addEventListener('click', e => { const b = e.target.closest('button'), n = chat.n; if (!b || !n) return; const k = b.dataset.do; if (k === 'inside') return openInside(n); if (k === 'hug') return hugNow(n); if (k === 'ride'){ closeChat(); if (WATCH.active) return hint('Finish your time-out first.'); fresh(); RANGERS.ride.go(); return; } if (k === 'cart'){ closeChat(); if (WATCH.active) return hint('Finish your time-out first.'); RANGER.open(); return; } if (k === 'stop'){ mine('Stop'); ORDERS.stop(n); tell(n, n.id === 'leva' ? 'Stopping. I\'ll be right here.' : 'Okay.'); acts(n); return; } mine(b.textContent); if (k === 'throw') toyWant = true; else playerDog(n, k); });
-function hugNow(n){ const w = HUGS.begin(n); if (w === 'busy') return; if (w === 'far') return hint(`Get a little closer to ${n.name}.`); if (w) hint(w); else if (chat.n === n && !n.a.dog) chat.input.blur(); }
+function hugNow(n){ if (me.lg){ LOUNGE.up(() => hugNow(n)); if (!n.lg){ plan(n, [S_act('idle', 0.9), {k: 'back', max: 5, stop: 1.5}, S_act('idle', 1.5)], n.doing); n.plan.order = true; } return; } if (n.lg){ plan(n, [{k: 'rise'}, {k: 'back', max: 6, stop: 1.5}, S_fn(() => { n.plan = null; hugNow(n); }), S_act('idle', 0.1)], n.doing); n.plan.order = true; return; }      /* up out of the chair first, then the hug */ const w = HUGS.begin(n); if (w === 'busy') return; if (w === 'far') return hint(`Get a little closer to ${n.name}.`); if (w) hint(w); else if (chat.n === n && !n.a.dog) chat.input.blur(); }
 function greet(n, m){ const nm = m.about.name ? ', ' + m.about.name : ''; const last = m.notes.length ? m.notes[m.notes.length - 1] : null; if (isRanger(n)) return rangerGreet(n, nm, last, save.day);
   if (n.id === 'leva'){ const lt = last ? last.t.replace(/\.$/, '') : ''; return last && last.d < save.day ? `Hey${nm}. Last time ${lt}. Water's good today. Need anything done?` : last ? `Hey again${nm}. I'm ${n.doing}. Need anything?` : `Hey${nm}. I'm leva. I run the park: water, deck, Ari. If you need something checked, skimmed or fixed, just tell me.`; }
   if (n.id === 'gma'){ const G_ = n.gm || (n.gm = {used: {}, turn: 0}); if (last){ G_.ask = ['', ['Oh good. Tell me.'], ['No? Well, sit anyway.'], ['Is that right! Well, I\'m glad you came and told me.']]; const lt = last.t.replace(/\.$/, ''); return last.d < save.day ? `Well hello, sweetheart${nm}. I remember you. Last time ${lt}. What's new today?` : `There you are again${nm}. What have you been up to?`; } G_.ask = ['', ['Here, reach in. Crackers on top, cookies underneath.'], ['All right. The offer stands. It always stands.'], ['Well, sit down and tell me all about it.']]; return 'Well hello, sweetheart. I\'m Grandma Sweetheart. Sit with me a minute. Do you want a snack?'; }
@@ -2395,7 +2397,8 @@ function pocket(n, text){
   if (/\b(volleyball|serve|spike|team)\b/.test(t) && (n.id === 'em' || n.id === 'yen')) return knew(n.id === 'em' ? 'My serve is getting good. Mom says "coming along," which means good.' : 'Em\'s serve is coming along. Her patience is the project.');
   if (/\b(cutlass|car|drive)\b/.test(t) && n.id === 'gma') return knew('My gold Cutlass. She\'s older than your mother and she starts on the first try. I drive her here every day.');
   if (/\b(family|grandkids|kids|where.*(live|from))\b/.test(t) && n.id === 'gma') return knew('Oh, I\'ve got grandkids and great grandkids in Fort Wayne, Raleigh, South Carolina, Florida, and right here in Michigan. These two are my Michigan ones. Every one of them is my favorite.');
-  if (/\b(rule|allowed|can i|high dive|run)\b/.test(t) && n.id === 'guard') return knew('Walk on the deck. Feet first in the shallow end. The high dive\'s open if you can swim the deep end, and you can. I watched.');
+  if (/\b(strikes?|whistles?|time ?-?outs?)\b/.test(t) && n.id === 'guard'){ const k = WATCH.strikes; return knew(k === 0 ? 'You\'re clean. Run on the deck and I blow the whistle. Third one, you sit out fifteen seconds.' : k === 1 ? 'You\'ve got one strike. Two more and you\'re sitting by me for fifteen seconds.' : 'You\'ve got two. One more and it\'s fifteen seconds, right here by me.'); }
+  if (/\b(rule|allowed|can i|high dive|run)\b/.test(t) && n.id === 'guard') return knew('Walk on the deck. Three whistles for running and you sit out. Feet first in the shallow end. The high dive\'s open if you can swim the deep end, and you can. I watched.');
   if (/\b(nutty dip|what is|how much|cost|price)\b/.test(t) && n.id === 'nutty') return knew('Soft serve, dipped in chocolate, rolled in nuts. Since 1965. Costs you a smile today, my register is pretend.');
   if (/\b(ari|dog|beagle)\b/.test(t)) return knew(pick([`Ari? He's ${MIND.plan ? MIND.plan.steps[Math.min(MIND.plan.i, MIND.plan.steps.length - 1)].label.toLowerCase() : 'thinking about something'}. ${n.id === 'yen' ? 'Go look inside him, hon. It\'s all right there.' : 'He\'s got a whole plan going.'}`, n.id === 'mel' ? 'He keeps every secret. Every single one.' : 'He will do anything for a treat. Anything.']));
   if (/\b(pool|deep end|high dive|board|swim)\b/.test(t)) return knew(({em: 'The deep end\'s 12 feet. The low board is the best thing here. The high dive is... also here.', mel: 'The zero depth is where you float. The deep end is where Em shows off.', yen: 'Both girls can swim the deep end. I still watch every lap.', gma: 'I watch from the bench. The water looks cold from here but they say it\'s fine.', guard: 'Twelve feet in the well, four in the lap pool. Feet first unless you\'re on a board.', nutty: 'The pool? Great for business.'})[n.id]);
@@ -2549,7 +2552,7 @@ const dist2 = (a, b) => Math.hypot(a[0] - b[0], a[1] - b[1]);
 function boardTrip(b, pose, doing){ const B = BOARDS[b], L = LADDER.diveE; return [S_go(MU(B.base - 4, B.y)), S_fn(n => { n.doing = doing; }), S_up(B.h, X(B.base) + 0.3), S_along([X(B.tip) - 0.6, Z(B.y)], B.h), S_dive(pose, pose === 'fall' ? 0.9 : 1.7, pose === 'fall' ? 1.2 : 3.2), S_tread(1.2), S_swim(L.water), S_climb(L)]; }
 function lapTrip(lane, laps, speed, doing){ const v = LANE_V[lane], L = {deck: MU(208.4, v), water: MU(215.2, v), face: -Math.PI / 2, wall: 1}, steps = [S_go(L.deck), S_fn(n => { n.doing = doing; }), S_hop(MU(218.5, v))]; for (let i = 0; i < laps * 2; i++){ steps.push(S_swim(MU(i % 2 ? 215.2 : 295.3, v), speed)); if (i % 2 && i < laps * 2 - 1) steps.push(S_tread(1.2 + Math.random())); } steps.push(Object.assign(S_climb(L), {wall: 1})); return steps; }
 function slotOf(id, h){ const sch = SCHED[id]; if (!sch) return 0; let k = 0; sch.forEach((s, i) => { if (h >= s[0]) k = i; }); return k; }
-function plan(n, steps, doing, after, soft = false){ n.plan = {steps, i: 0, t: 0, after, soft, slot: slotOf(n.id, hourNow())}; if (doing) n.doing = doing; return true; }   // soft plans (towel time) give way when the schedule moves on
+function plan(n, steps, doing, after, soft = false){ if (n.lg && steps[0] && steps[0].k !== 'rise') steps = [{k: 'rise'}, ...steps];      /* up out of the chair first */ n.plan = {steps, i: 0, t: 0, after, soft, slot: slotOf(n.id, hourNow())}; if (doing) n.doing = doing; return true; }   // soft plans (towel time) give way when the schedule moves on
 const cool = (n, k, secs) => { n.cool = n.cool || {}; const ok = !n.cool[k] || camNow - n.cool[k] > secs; if (ok) n.cool[k] = camNow; return ok; };
 const JOKES = ['Why did the fish blush? It saw the pool\'s bottom.', 'What kind of tree grows by the pool? A swim-amore.', 'Why can\'t robots swim? Okay but leva, can you?', 'What do you call a dog in the deep end? Ari. Every day.'];
 const CATFISH = ['Did you know catfish have taste buds all over their body? Their whole body is a tongue.', 'Catfish whiskers are called barbels. They don\'t sting. That\'s the fins.', 'A channel catfish can live more than fifteen years. Older than me!', 'Catfish don\'t have scales. They\'re smooth, like a wet balloon.', 'A flathead catfish can weigh a hundred pounds. A hundred!', 'Catfish find food in muddy water by taste and smell, not by looking.'];
@@ -2559,8 +2562,10 @@ const pickRnd = a => a[Math.floor(Math.random() * a.length)];
 // somebody close by they haven't hugged in a while
 function hugPlan(n){ if (n.inWater || !cool(n, 'hugtry', 18) || Math.random() > 0.7) return false; const who = FAMILY.map(id => byId[id]).filter(o => o && o !== n && !o.played && !o.inWater && !o.rb && !o.busy && !(o.plan && o.plan.order) && Math.hypot(o.x - n.x, o.z - n.z) < 24 && region(o.x, o.z) === region(n.x, n.z) && chat.n !== o && !(n.cool['hug' + o.id] && camNow - n.cool['hug' + o.id] < 150)).sort((a, b) => Math.hypot(a.x - n.x, a.z - n.z) - Math.hypot(b.x - n.x, b.z - n.z))[0]; if (!who) return false; n.cool['hug' + who.id] = camNow; who.cool = who.cool || {}; who.cool['hug' + n.id] = camNow;
   return plan(n, [{k: 'fetchdog', who: who.id, max: 22, stop: who.a.sitting ? 1.5 : 1.2}, S_fn(() => { if (HUGS.pair(n, who)){ event(n.id, `Gave ${who.name} a hug.`); event(who.id, `${n.name} gave me a hug.`); } }), S_act('idle', 1.2)], `going to give ${who.name} a hug`); }
+// a while in one of the lounge chairs
+function loungePlan(n){ if (n.inWater || !LOUNGE || !cool(n, 'chair', 80) || Math.random() > 0.45 || !LOUNGE.spot(n.x, n.z, 60)) return false; return plan(n, [{k: 'lounge', secs: 20 + Math.random() * 26}, S_fn(() => { n.feel.energy = Math.min(1, n.feel.energy + 0.15); event(n.id, {em: 'Took a break in a lounge chair. A short one.', mel: 'Lay in a lounge chair and named the clouds.', yen: 'Put my feet up in a lounge chair. Five whole minutes.', leva: 'Sat in a lounge chair. The view is good from there.'}[n.id] || 'Sat in a lounge chair for a while.'); })], {em: 'taking a break in a lounge chair', mel: 'in a lounge chair, naming the clouds', yen: 'in a lounge chair with her feet up', leva: 'sitting down for a minute'}[n.id] || 'in a lounge chair'); }
 function pickEm(n){
-  if (hugPlan(n)) return true; const h = hourNow(), lv = levaAt(), dl = dist2([n.x, n.z], lv), r = Math.random();
+  if (hugPlan(n) || loungePlan(n)) return true; const h = hourNow(), lv = levaAt(), dl = dist2([n.x, n.z], lv), r = Math.random();
   if (dl < 14 && !n.inWater && r < 0.25 && cool(n, 'joke', 150)) return plan(n, [S_go(lv, 2.0, 1.6), S_say(pickRnd(JOKES), 5), S_act('talk', 5), S_fn(() => event('em', `Told ${PLAYER.id === 'leva' ? 'leva' : 'leva'} a joke.`))], 'telling leva a joke');
   if (h < 11.3) return plan(n, [S_go(TOWEL.em), S_act('idle', 8, Math.PI)], 'getting her goggles on', null, true);
   if (h >= 12.4 && h < 13) return plan(n, [S_go(MU(395, 68)), S_act('idle', 9, 0), S_go(TOWEL.em), S_act('lawn', 10, Math.PI)], 'in line at the window', () => { n.feel.hunger = Math.max(0, n.feel.hunger - 0.5); });
@@ -2573,7 +2578,7 @@ function pickEm(n){
 }
 // Mel
 function pickMel(n){
-  if (hugPlan(n)) return true; const h = hourNow(), lv = levaAt(), dl = dist2([n.x, n.z], lv), r = Math.random(), ari = byId.ari;
+  if (hugPlan(n) || loungePlan(n)) return true; const h = hourNow(), lv = levaAt(), dl = dist2([n.x, n.z], lv), r = Math.random(), ari = byId.ari;
   if (dl < 14 && !n.inWater && r < 0.3 && cool(n, 'catfish', 140)) return plan(n, [S_go(lv, 1.7, 1.6), S_say(pickRnd(CATFISH), 6), S_act('talk', 6), S_fn(() => event('mel', 'Asked leva about catfish.'))], 'asking leva about catfish');
   if (h < 11.5) return plan(n, [S_go(TOWEL.mel), S_act('sing', 10, Math.PI)], 'humming and putting on sunscreen', null, true);
   if (((h >= 11.5 && h < 12.5) || h >= 17.5) && cool(n, 'floated', 85)) return plan(n, [S_go(ZERO_IN), S_fn(() => { n.doing = 'floating in the zero depth, looking at clouds'; }), S_wade(ZERO_FLOAT), S_float(20 + Math.random() * 12), S_wade(ZERO_IN), S_act('idle', 3, 0)], 'wading into the zero depth', () => { n.feel.fun = Math.min(1, n.feel.fun + 0.2); n.feel.energy = Math.min(1, n.feel.energy + 0.1); event('mel', 'Floated in the zero depth and watched the clouds.'); });
@@ -2587,7 +2592,7 @@ function pickMel(n){
 }
 // Yenny
 function pickYen(n){
-  if (hugPlan(n)) return true; const h = hourNow(), lv = levaAt(), r = Math.random(), em = byId.em, mel = byId.mel, ari = byId.ari;
+  if (hugPlan(n) || loungePlan(n)) return true; const h = hourNow(), lv = levaAt(), r = Math.random(), em = byId.em, mel = byId.mel, ari = byId.ari;
   if (h >= 12.3 && h < 13 && cool(n, 'lunch', 400)) return plan(n, [S_go(MU(388, 76)), S_act('idle', 8, 0), S_go(TOWEL.yen), S_fn(() => { event('yen', 'Brought lunch for everybody. Hot dogs and lemonade.'); n.feel.hunger = 0.1; })], 'getting lunch for everybody');
   if (h >= 14 && h < 15.5 && cool(n, 'snack', 400)) return plan(n, [S_go(MU(388, 76)), S_act('idle', 6, 0), S_go(TOWEL.yen), S_fn(() => event('yen', 'Snack run. Pretzels.'))], 'on a snack run');
   if (h >= 16.5 && h < 17.8) return plan(n, [S_go([gma.seat.x + 0.50, gma.seat.z - 0.95], 1.7, 0.4), S_fn(() => { if (gma.a.sitting && HUGS.pair(n, gma)) event('gma', 'Yenny came by and gave me a hug.'); }), S_act('idle', 0.5), S_go([gma.seat.x + 0.50, gma.seat.z - 0.80], 1.2, 0.16), {k: 'seat', at: [gma.seat.x + 0.50, gma.seat.z, Math.PI]}, S_act('sit', 24, Math.PI), {k: 'seat', at: [gma.seat.x + 0.50, gma.seat.z - 0.85, Math.PI], up: true}], 'sitting with Grandma Sweetheart', () => { n.feel.social = Math.min(1, n.feel.social + 0.3); });
@@ -2625,6 +2630,8 @@ function runPlan(n, dt){
   else if (st.k === 'orbit'){ const c = byId[st.who], ang = st.ang + P.t * 4, tx = c.x + Math.cos(ang) * st.r, tz = c.z + Math.sin(ang) * st.r, dx = tx - n.x, dz = tz - n.z, d = Math.hypot(dx, dz), sp = 5.5 * dt; if (d > sp){ n.x += dx / d * sp; n.z += dz / d * sp; } else { n.x = tx; n.z = tz; } a.g.rotation.y = Math.atan2(dx, dz); n.y = 0; a.tick(dt, true, true); done = P.t > 0.75; }
   else if (st.k === 'tail' || st.k === 'back' || st.k === 'fetchdog'){ const o = st.k === 'fetchdog' ? byId[st.who] : null, tx = o ? o.x : me.x, tz = o ? o.z : me.z, d = Math.hypot(tx - n.x, tz - n.z), stop = st.stop || 1.9, far = d > stop + (n.moving ? 0 : 0.7), sp = d > 9 ? 4.6 : d > 4.5 ? 3.0 : 1.9;
     if (far) moveNpc(n, [tx, tz], dt, sp, stop); else { n.moving = false; a.g.rotation.y += angTo(a.g.rotation.y, Math.atan2(tx - n.x, tz - n.z)) * Math.min(1, dt * 6); } n.y = inPool(n.x, n.z) === 'zero' ? -zeroDepth(n.x, n.z) : 0; a.tick(dt, far && n.moving, sp > 2.4); done = P.t > st.max || (st.k !== 'tail' && d <= stop + 0.25); }
+  else if (st.k === 'lounge') done = LOUNGE.npc(n, st, dt);      // over to a chair, down into it, and up again after a while
+  else if (st.k === 'rise') done = LOUNGE.rise(n, dt);
   else if (st.k === 'say'){ bubble(n, st.text, st.secs); done = true; }
   else if (st.k === 'fn'){ st.f(n); done = true; }
   else if (st.k === 'until'){ a.set(st.state); a.tick(dt); done = st.cond(n) || P.t > st.max; }
@@ -2636,9 +2643,11 @@ function crewStep(n, dt){
   const f = n.feel; f.hunger = Math.min(1, f.hunger + 0.0025 * dt); f.energy = Math.max(0, Math.min(1, f.energy + ((n.moving || n.inWater) ? -0.004 : 0.0015) * dt)); f.fun = Math.max(0, f.fun - 0.0015 * dt); f.social = Math.max(0, f.social - 0.001 * dt);
   if (n.a.state === 'talk' && talker !== n && !(n.plan && n.plan.steps[n.plan.i].k === 'act' && n.plan.steps[n.plan.i].state === 'talk')) n.a.set('idle');
   if (n.plan && n.plan.soft && !n.inWater && slotOf(n.id, hourNow()) !== n.plan.slot) n.plan = null;   // the day moved on
+  if (n.lg && !n.plan) plan(n, [{k: 'rise'}], n.doing);
   if (n.plan){ runPlan(n, dt); return; }
   if (fetchPlay(n)) return;   // sometimes somebody picks up a dog's toy and throws it
   if (PICK[n.id] && PICK[n.id](n)) return;
+  if (n.id === 'leva' && cool(n, 'five', 190) && loungePlan(n)) return;      // he says he doesn't get tired
   routine(n, dt);
 }
 // leva (the character) gets Ari out of the pool, the way he does every day
@@ -3066,13 +3075,15 @@ const steelM = M('#9aa3ad', {metalness: 0.7, roughness: 0.35}), railM = M('#f4f3
 const SEAT_Y = 2.13, CLIMB_S = 1.1, WALK_V = 4.0;   // guards walk briskly on a change and a handoff takes a few seconds, so the chairs are all re-seated in under twenty
 function guardStand(mx, my, yaw, pool){
   const g = new THREE.Group(), cx = X(mx), cz = Z(my); g.position.set(cx, 0, cz); g.rotation.y = yaw; g.userData.st = 1; scene.add(g);   // the chair faces +z in its own space; yaw turns it to the water
-  PROPS.stamp(scene, 'guardchair', PROPS.guardChair, [[cx, 0.045, cz, yaw]]).forEach(o => { o.userData.dyn = true; });
+  const im = PROPS.stamp(scene, 'guardchair', PROPS.guardChair, [[cx, 0.045, cz, yaw]]); im.forEach(o => { o.userData.dyn = true; });
   const tube = new THREE.Mesh(new THREE.CapsuleGeometry(0.072, 0.80, 6, 16), tubeM); tube.position.set(0.50, 1.55, 0.10); tube.rotation.z = 0.10; tube.castShadow = tube.receiveShadow = true; tube.userData.dyn = true; g.add(tube);   // the rescue tube on its hook
   solidBox(cx, cz, 1.0, 1.0, 2.2);
   const fx = Math.sin(yaw), fz = Math.cos(yaw), sx = Math.cos(yaw), sz = -Math.sin(yaw);   // forward (to the water) and sideways, in the world
-  const st = {x: cx, z: cz, yaw, pool, mx, my, g, seat: [cx - fx * 0.08, SEAT_Y, cz - fz * 0.08], ladder: [cx - fx * 0.95, cz - fz * 0.95], base: [cx + fx * 0.5 + sx * 1.15, cz + fz * 0.5 + sz * 1.15], guard: null, tube};
+  const st = {x: cx, z: cz, yaw, pool, mx, my, g, seat: [cx - fx * 0.08, SEAT_Y, cz - fz * 0.08], ladder: [cx - fx * 0.95, cz - fz * 0.95], base: [cx + fx * 0.5 + sx * 1.15, cz + fz * 0.5 + sz * 1.15], guard: null, tube, im, seen: true};
   STANDS.push(st); return st;
 }
+// a guard chair never fills the picture: when the camera would be inside one, that one steps out of the way
+function standsClear(){ for (const s of STANDS){ const see = camera.position.y > 3.7 || Math.hypot(camera.position.x - s.x, camera.position.z - s.z) > 1.35; if (see === s.seen) continue; s.seen = see; s.g.visible = see; s.im.forEach(o => { o.visible = see; }); } }
 function makeGuard(i, at){
   const look = GUARD_LOOKS[i % GUARD_LOOKS.length], a = actorFrom(look); a.g.position.set(at[0], 0, at[1]);
   const t = part(new THREE.CapsuleGeometry(0.07, 0.7, 4, 10), tubeM, 0.03, -0.5, 0.09, a.foreR); t.rotation.x = 0.12; a.tube = t;   // the tube in hand, carried when not in the chair
@@ -3285,11 +3296,12 @@ const jumpsEl = document.getElementById('jumps');
 let jumpsKey = '';
 function poolUi(swimming){
   if (chat.n || insideOpen){ if (jumpsKey){ jumpsKey = ''; jumpsEl.innerHTML = ''; jumpsEl.classList.remove('on'); } return; }
-  const riding = !!me.tube, edge = !swimming && !riding ? waterAhead() : null, up = SWIM.d < 0.3, tb = !riding && up && TUBE ? TUBE.near() : null, ex = swimming && up && !riding && !tb && !me.exit && !me.sub ? exitOptions() : null, dry = edge && edge.pool !== 'dive' ? edge.pool : '';
-  const key = riding ? 'ride' : tb ? 'tube:' + tb.kind : edge ? 'edge:' + jumpStyle + dry : ex ? 'exit:' + ex.kind : swimming && !tapping() ? 'swim' : '';
+  const riding = !!me.tube, seated = !!me.lg, edge = !swimming && !riding && !seated ? waterAhead() : null, up = SWIM.d < 0.3, tb = !riding && up && TUBE ? TUBE.near() : null, ex = swimming && up && !riding && !tb && !me.exit && !me.sub ? exitOptions() : null, dry = edge && edge.pool !== 'dive' ? edge.pool : '';
+  const key = seated ? (me.lg.k === 'out' || me.lg.k === 'away' || me.lg.k === 'walk' ? '' : 'seat') : riding ? 'ride' : tb ? 'tube:' + tb.kind : edge ? 'edge:' + jumpStyle + dry : ex ? 'exit:' + ex.kind : swimming && !tapping() ? 'swim' : '';
   if (dry && illegal(jumpStyle, dry) && !me['told' + dry]){ me['told' + dry] = 1; hint(dry === 'zero' ? 'This is the little kids\' pool. Walk in from the beach side.' : 'This pool is feet first. Cannonball or pencil. Dives and flips are for the diving well.', 4600); }
   if (key !== jumpsKey){ jumpsKey = key;
-    if (riding) jumpsEl.innerHTML = `<button type="button" data-off="1" class="sel">${tapping() ? '' : keyTag('Space', 'A')}Hop off</button>` + (tapping() ? '' : `<span>${keyTag('Shift', 'R2')} kick</span>`);
+    if (key === 'seat') jumpsEl.innerHTML = `<button type="button" data-up="1" class="sel">${tapping() ? '' : keyTag('Space', 'A')}Get up</button>`;
+    else if (riding) jumpsEl.innerHTML = `<button type="button" data-off="1" class="sel">${tapping() ? '' : keyTag('Space', 'A')}Hop off</button>` + (tapping() ? '' : `<span>${keyTag('Shift', 'R2')} kick</span>`);
     else if (tb) jumpsEl.innerHTML = `<button type="button" data-tube="1" class="sel">${tapping() ? '' : keyTag('Space', 'A')}Climb on ${TUBE.name(tb)}</button>`;
     else if (edge) jumpsEl.innerHTML = Object.entries(JUMPS).map(([k, J]) => `<button type="button" data-j="${k}" class="${k === jumpStyle ? 'sel' : ''}${illegal(k, dry) ? ' no' : ''}"${illegal(k, dry) ? ' title="The lifeguard will call this one"' : ''}>${touch || pad.on ? '' : `<kbd>${J.key}</kbd>`}${J.label}</button>`).join('') + (pad.on ? `<span>${PAD.tag('D-pad')} pick</span><span>${PAD.tag('A')} jump</span>` : touch ? '' : `<span><kbd>Space</kbd> jump</span>`);
     else if (ex) jumpsEl.innerHTML = `<button type="button" data-x="1" class="sel">${tapping() ? '' : keyTag('Space', 'A')}${ex.kind === 'ladder' ? 'Climb the ladder' : 'Climb out'}</button>`;
@@ -3299,7 +3311,7 @@ function poolUi(swimming){
     jumpsEl.classList.toggle('on', !!key); if (pad.on){ const q = jumpsEl.querySelector('.sel'); if (q && jumpsEl.scrollWidth > jumpsEl.clientWidth) jumpsEl.scrollLeft = q.offsetLeft - (jumpsEl.clientWidth - q.offsetWidth) / 2; } }
   return edge;
 }
-jumpsEl.addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return; if (b.dataset.off){ wantJump = true; return; } if (b.dataset.tube){ const f = TUBE.near(); if (f) TUBE.climb(f); return; } if (b.dataset.j){ const edge = waterAhead(); if (edge) startDive(b.dataset.j, edge); } else if (b.dataset.x) startExit(); });
+jumpsEl.addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return; if (b.dataset.off){ wantJump = true; return; } if (b.dataset.up){ LOUNGE.up(); return; } if (b.dataset.tube){ const f = TUBE.near(); if (f) TUBE.climb(f); return; } if (b.dataset.j){ const edge = waterAhead(); if (edge) startDive(b.dataset.j, edge); } else if (b.dataset.x) startExit(); });
 addEventListener('keydown', e => { if (mode !== 'walk' || e.parkOff) return; const k = Object.keys(JUMPS).find(s => JUMPS[s].key === e.key); if (k){ jumpStyle = k; save.jumpStyle = k; store(); jumpsKey = ''; } });
 
 // the crew jumps in their own way: Em goes big, Mel likes a pencil and a cannonball, everybody else goes in feet first
@@ -3317,7 +3329,7 @@ function walkStep(dt){
   let f = 0, s = 0;
   const typing = document.activeElement === chat.input, w_ = !typing;
   { if ((w_ && keys['w']) || keys['arrowup']) f += 1; if ((w_ && keys['s']) || keys['arrowdown']) f -= 1; if ((w_ && keys['a']) || keys['arrowleft']) s -= 1; if ((w_ && keys['d']) || keys['arrowright']) s += 1; }
-  if (touch){ f -= sv.y; s += sv.x; } if (pad.on){ f -= pad.y; s += pad.x; if (pad.jump) wantJump = true; if (pad.toy){ if (toyNear || held()) toyWant = true; else wantHug = true; } if (pad.hug) wantHug = true; if (pad.wave) wantWave = true; if (pad.act) act(); if (pad.back && !inWater){ closeInside(); closeChat(); } }
+  if (touch){ f -= sv.y; s += sv.x; } if (pad.on){ f -= pad.y; s += pad.x; if (pad.jump) wantJump = true; if (pad.toy){ if (toyNear || held()) toyWant = true; else wantHug = true; } if (pad.hug) wantHug = true; if (pad.wave) wantWave = true; if (pad.act) act(); if (pad.back && !inWater){ if (me.lg && !chat.n && !insideOpen) LOUNGE.up(); closeInside(); closeChat(); } }
   if (me.act && me.act.k === 'pet' && Math.hypot(f, s) > 0.3) me.act = null; if (playerActStep(dt)){ f = 0; s = 0; }   // petting or handing over a treat: you hold still
   const L0 = Math.hypot(f, s); if (L0 > 1){ f /= L0; s /= L0; } const L = Math.min(1, L0);
   const pool = inPool(me.x, me.z), floor = floorAt(me.x, me.z, me.y), wade = pool === 'zero' ? zeroDepth(me.x, me.z) : 0, swimming = !!pool && pool !== 'zero' && me.y <= 0.05 && floor === 0;
@@ -3332,7 +3344,8 @@ function walkStep(dt){
   if (camNow - camTouched > 1.3 && L > 0.1){ const want = Math.atan2(-dx, -dz); let d = want - camYaw; while (d > Math.PI) d -= Math.PI * 2; while (d < -Math.PI) d += Math.PI * 2; const rate = Math.abs(s) > Math.abs(f) * 1.5 ? 0.5 : 2.2; camYaw += d * Math.min(1, dt * rate); camPitch += (0.32 - camPitch) * Math.min(1, dt * 0.8); }
   // the ladders up the back of the high dives: walk into one and keep pushing to climb
   const LAD = [[X(112) - 0.4, Z(190)], [X(112) - 0.4, Z(216)]]; let climbing = false; const riding = !!me.tube; if (riding){ TUBE.step(dt, dx, dz, sprint, wantJump); wantJump = false; climbing = true; inWater = true; me.ground = true; me.air = 0; me.jumps = 0; me.gy = 0; }
-  if (L > 0.2 && !riding) for (const [lx_, lz_] of LAD) if (Math.hypot(me.x - lx_, me.z - lz_) < 0.9 && me.y < 3.0 && me.y >= -0.1){ climbing = true; me.x = lx_; me.z = lz_; me.vx = me.vz = 0; me.y = Math.min(3.0, me.y + 2.2 * dt); me.vy = 0; me.ground = true; me.jumps = 0; if (me.y >= 3.0){ me.x = lx_ + 0.9; me.y = 3.0; } }
+  if (me.lg){ LOUNGE.mine(dt, L, wantJump); wantJump = toyWant = false; climbing = !!me.lg; inWater = false; me.vx = me.vz = me.vy = 0; me.ground = true; me.air = 0; me.jumps = 0; me.gy = 0; }
+  if (L > 0.2 && !riding && !me.lg) for (const [lx_, lz_] of LAD) if (Math.hypot(me.x - lx_, me.z - lz_) < 0.9 && me.y < 3.0 && me.y >= -0.1){ climbing = true; me.x = lx_; me.z = lz_; me.vx = me.vz = 0; me.y = Math.min(3.0, me.y + 2.2 * dt); me.vy = 0; me.ground = true; me.jumps = 0; if (me.y >= 3.0){ me.x = lx_ + 0.9; me.y = 3.0; } }
   // run: ease toward the speed you're asking for, slower to turn in the air
   const deckNow = !pool && floor === 0 && me.y < 0.5 && onDeck(me.x, me.z), SK = SKILL(PLAYER.id), top = (swimming ? (2.0 + 2.5 * B) * SK.swim * SWIM.pace() : PACE ? PACE.top : ((deckNow ? 3.7 : 4.3) + (deckNow ? 5.1 : 4.5) * B) * SK.run) * (wade > 0 ? Math.max(0.35, 1 - wade * 0.6) : 1), acc = (me.ground || swimming) ? 11 : 4;   // wading is slow going
   if (!climbing && !me.exit){ if (!me.dive && !me.sub){ me.vx += (dx * top - me.vx) * Math.min(1, dt * acc); me.vz += (dz * top - me.vz) * Math.min(1, dt * acc); }
@@ -3366,7 +3379,7 @@ function walkStep(dt){
   if (me.ground && !inWater && !me.dive) me.gy = me.y;   // the last thing you stood on, so the pool knows a high dive from a hop off the deck
   me.squash += (1 - me.squash) * Math.min(1, dt * 9); const sz = player.size || 1, gsz = player.gs || sz; player.g.scale.set(gsz / Math.sqrt(me.squash), gsz * me.squash, gsz / Math.sqrt(me.squash));
   player.g.position.set(me.x, me.y, me.z); player.g.rotation.y = me.face;
-  if (me.exit) player.set(me.exit.kind === 'ladder' ? 'climb' : 'pushout'); else if (me.dive) player.set(divePose(me.dive)); else if (me.sub) player.set(me.sub.t < 0.55 ? (me.sub.style === 'cannon' ? 'cannon' : 'pencil') : 'tread'); else if (me.act && !swimming) player.set(me.act.k === 'throw' ? 'throw' : me.act.k === 'slip' ? 'slip' : me.act.k === 'hug' ? me.act.H.mine || 'idle' : me.act.k === 'do' ? me.act.state : 'pet'); else if (riding && me.tube) player.set(TUBE.up ? 'tuck' : 'tube'); else if (climbing) player.set('climb'); else if (swimming) player.set(SWIM.d > 0.3 ? 'under' : sp > 0.4 ? 'swim' : SWIM.hanging ? 'hang' : 'tread'); else if (!me.ground) player.set(me.vy > 0.5 ? 'jump' : 'fall'); else player.set(sp > 0.4 ? (B > 0.3 ? 'run' : sp < 2.1 || (deckNow && sp < 4.2) ? 'walk' : 'jog') : 'idle', 1);
+  if (me.exit) player.set(me.exit.kind === 'ladder' ? 'climb' : 'pushout'); else if (me.dive) player.set(divePose(me.dive)); else if (me.sub) player.set(me.sub.t < 0.55 ? (me.sub.style === 'cannon' ? 'cannon' : 'pencil') : 'tread'); else if (me.act && !swimming) player.set(me.act.k === 'throw' ? 'throw' : me.act.k === 'slip' ? 'slip' : me.act.k === 'hug' ? me.act.H.mine || 'idle' : me.act.k === 'do' ? me.act.state : 'pet'); else if (riding && me.tube) player.set(TUBE.up ? 'tuck' : 'tube'); else if (me.lg){ /* the chair has them */ } else if (climbing) player.set('climb'); else if (swimming) player.set(SWIM.d > 0.3 ? 'under' : sp > 0.4 ? 'swim' : SWIM.hanging ? 'hang' : 'tread'); else if (!me.ground) player.set(me.vy > 0.5 ? 'jump' : 'fall'); else player.set(sp > 0.4 ? (B > 0.3 ? 'run' : sp < 2.1 || (deckNow && sp < 4.2) ? 'walk' : 'jog') : 'idle', 1);
   player.tick(dt); WATCH.look(dt, {running: me.sprinting && B > 0.45 && deckNow && me.air < 0.5 && !WALK.active && !me.act && !me.dive && !riding});
   if (me.ground && !swimming && sp > 0.6){ const side = Math.sin(player.phase || 0) > 0 ? 1 : -1; if (side !== me.stepSide){ me.stepSide = side; sfx('step', wade > 0.04 ? 0 : sprint ? 1.25 : 0.85); if (wade > 0.04) sfx('plip', 0.8); } }   // footfalls
   if (swimming && sp > 0.4 && me.kick === 0) sfx('plip', 1);
@@ -3377,7 +3390,8 @@ function walkStep(dt){
   { const rm = roomAt(me.x, me.z), want = rm ? rm.roofs : []; ROOF_GROUPS.forEach(g => { const vis = !want.includes(g); if (g.visible !== vis) g.visible = vis; });
     if (rm !== lastRoom){ lastRoom = rm; if (rm && !rm.seen){ rm.seen = true; hint(rm.note, 5000); } } }
   // the camera, behind you, kept out of the walls
-  const cfull = (camDist + (Math.min(camDist, innerWidth < innerHeight ? 5.0 : HUGS.mine ? 3.1 : 4.1) - camDist) * chatLift) + 0.9 * B, cy0 = me.y + 1.4; const tx = me.x + Math.sin(camYaw) * Math.cos(camPitch) * cfull, tz = me.z + Math.cos(camYaw) * Math.cos(camPitch) * cfull, ty = Math.max(0.5, cy0 + Math.sin(camPitch) * cfull);
+  if (me.lg && me.lg.yawTo !== undefined && camTouched < me.lg.at0 && me.lg.t0 < 4.2 && me.lg.k !== 'out'){ camYaw += angTo(camYaw, me.lg.yawTo) * Math.min(1, dt * 1.9); camPitch += (0.27 - camPitch) * Math.min(1, dt * 1.7); }      // around behind the chair, looking out at the water with you
+  const cfull = (camDist + (Math.min(camDist, innerWidth < innerHeight ? 5.0 : HUGS.mine ? 3.1 : 4.1) - camDist) * chatLift) * (1 - 0.20 * (me.low || 0)) + 0.9 * B, low = me.low = (me.low || 0) + ((me.lg ? LOUNGE.down : 0) - (me.low || 0)) * Math.min(1, dt * 5), cy0 = me.y + 1.4 - 0.36 * low; const tx = me.x + Math.sin(camYaw) * Math.cos(camPitch) * cfull, tz = me.z + Math.cos(camYaw) * Math.cos(camPitch) * cfull, ty = Math.max(0.5, cy0 + Math.sin(camPitch) * cfull);
   const ox = Math.cos(camYaw) * 0.36, oz = -Math.sin(camYaw) * 0.36; camSide += ((camReach(me.x, me.z, me.x + ox * 2, me.z + oz * 2, 1.2) < 1 ? 0 : 1) - camSide) * Math.min(1, camFresh ? 1 : dt * 6);   // no stepping to the side into a wall
   const reach = Math.min(camReach(me.x, me.z, tx, tz, ty, cy0), camReach(me.x + ox * camSide, me.z + oz * camSide, tx + ox * camSide, tz + oz * camSide, ty, cy0), overReach(me.x, cy0, me.z, tx, ty, tz)); const cd = Math.max(0.5, cfull * reach - 0.25); camNear = camNear === undefined ? cd : (cd < camNear ? cd : camNear + (cd - camNear) * Math.min(1, dt * 3));
   const pe = camPitch + Math.max(0, 1 - camNear / 3) * 0.9;   // close in, look down from higher up
@@ -3386,7 +3400,7 @@ function walkStep(dt){
   if (PAL){ if (CONV.n !== PAL || CONV.hug !== !!HUGS.mine){ CONV.n = PAL; CONV.hug = !!HUGS.mine; CONV.t0 = camNow; const th = Math.atan2(PAL.x - me.x, PAL.z - me.z) + Math.PI, a = HUGS.mine ? 1.25 : 0.66; CONV.side = Math.abs(angTo(camYaw, th + a)) < Math.abs(angTo(camYaw, th - a)) ? a : -a; if (camReach(me.x, me.z, me.x + Math.sin(th + CONV.side) * 4, me.z + Math.cos(th + CONV.side) * 4, 1.6) < 0.8 && camReach(me.x, me.z, me.x + Math.sin(th - CONV.side) * 4, me.z + Math.cos(th - CONV.side) * 4, 1.6) > 0.8) CONV.side *= -1; }
     CONV.dx += ((PAL.x - me.x) - CONV.dx) * Math.min(1, dt * 5); CONV.dz += ((PAL.z - me.z) - CONV.dz) * Math.min(1, dt * 5); if (camTouched < CONV.t0 && L < 0.1 && camNow - CONV.t0 < 3.2 && Math.hypot(CONV.dx, CONV.dz) > 0.2){ camYaw += angTo(camYaw, Math.atan2(CONV.dx, CONV.dz) + Math.PI + CONV.side) * Math.min(1, dt * 2.6); camPitch += (0.15 - camPitch) * Math.min(1, dt * 2.2); } } else CONV.n = null;
   const sh = 0.36 * camSide * Math.min(1, camNear / 4) * (1 - chatLift), sx = Math.cos(camYaw) * sh, sz2 = -Math.sin(camYaw) * sh;
-  camAt.lerp(camV.set(cx + sx, cy - chatLift * 0.06, cz + sz2).add(convV.set(CONV.dx * 0.42 * chatLift, 0, CONV.dz * 0.42 * chatLift)), camFresh ? 1 : Math.min(1, realDt * 12)); camTo.set(me.x + sx + convV.x, me.y + 1.28 - chatLift * 0.06, me.z + sz2 + convV.z); camFresh = false; camera.position.copy(camAt);
+  camAt.lerp(camV.set(cx + sx, cy - chatLift * 0.06, cz + sz2).add(convV.set(CONV.dx * 0.42 * chatLift, 0, CONV.dz * 0.42 * chatLift)), camFresh ? 1 : Math.min(1, realDt * 12)); camTo.set(me.x + sx + convV.x, me.y + 1.28 - chatLift * 0.06 - 0.44 * low, me.z + sz2 + convV.z); camFresh = false; camera.position.copy(camAt);
   { const Q = POOLS_M[pool], on = !!Q && swimming && SWIM.d > 0.42 && !me.cine; me.uw = cl01((me.uw || 0) + (on ? realDt * 2.6 : -realDt * 3.4)); if (me.uw > 0.001 && Q){ const k = smooth(me.uw), r = Math.min(camDist, 3.3) * (innerWidth < innerHeight ? 1.25 : 1), pt = Math.max(-0.25, Math.min(0.55, camPitch - 0.14)), low = -(Q.depth - 0.24), ux = Math.max(Q.x0 + 0.22, Math.min(Q.x1 - 0.22, me.x + Math.sin(camYaw) * Math.cos(pt) * r)), uz = Math.max(Q.z0 + 0.22, Math.min(Q.z1 - 0.22, me.z + Math.cos(camYaw) * Math.cos(pt) * r)), uy = Math.max(low, Math.min(-0.20, me.y + 0.36 + Math.sin(pt) * r)); camera.position.lerp(camV.set(ux, uy, uz), k); camTo.lerp(camV.set(me.x + Math.sin(me.face) * 0.35, Math.max(low + 0.1, me.y + 0.20), me.z + Math.cos(me.face) * 0.35), k); } }
   if (me.cine){ const C = me.cine; if (me.dive) C.k = Math.min(1, C.k + realDt * 2.6); else { C.hold += realDt; if (C.hold > 0.85) C.k -= realDt * 1.5; } if (C.k <= 0 || (!me.dive && !me.sub && C.hold > 1.2)){ me.cine = null; document.body.classList.remove('cine'); } else { const k = smooth(C.k), px = C.x + C.dx * 3.4 + C.dz * 5.6 * C.side, pz = C.z + C.dz * 3.4 - C.dx * 5.6 * C.side; camera.position.lerp(camV.set(px, 0.95 + C.h * 0.16, pz), k); camTo.lerp(camV.set(me.x, Math.max(0.25, me.y + 0.9), me.z), k); } }
   if (!me.cine && document.body.classList.contains('cine')) document.body.classList.remove('cine');
@@ -3394,8 +3408,8 @@ function walkStep(dt){
   HUD.fov(camera, (me.cine ? 44 : 53 + 11 * B * Math.min(1, sp / 3)) + (innerWidth < innerHeight ? 10 : 0), realDt, 4); camera.lookAt(camTo);
   if (FLY.t < FLY.T){ FLY.t += realDt; const u = Math.min(1, FLY.t / FLY.T), k = u < 0.5 ? 4 * u * u * u : 1 - Math.pow(-2 * u + 2, 3) / 2; camV.copy(camera.position); camera.position.lerpVectors(FLY.p, camV, k); camera.position.y += Math.sin(k * Math.PI) * Math.min(3.2, FLY.p.distanceTo(camV) * 0.16); const off = Math.sin(k * Math.PI) * 2.6; camera.position.x += Math.cos(camYaw) * off; camera.position.z -= Math.sin(camYaw) * off; camera.lookAt(camTo); flyQ.copy(camera.quaternion); camera.quaternion.slerpQuaternions(FLY.q, flyQ, Math.min(1, k * 1.7)); }
   if (RACK.on){ RACK.step(dt); const fv = RACK.cam(camera, realDt); if (camera.fov !== fv){ camera.fov = fv; camera.updateProjectionMatrix(); } camFresh = true; }
-  fadePlayer(camNear < 0.62 && !RACK.on ? 0.3 : 1); if (!RACK.on) thinOut(realDt); else thinOff(); PROPS.thinShades(camera.position, me, realDt); PROPS.SEE.value.set(me.x, me.y + 1.1, me.z, 1);
-  const w = me.tube ? 'On ' + TUBE.name(me.tube.f) : floor > 0 ? (floor > 2 ? 'On the high dive' : 'On the low board') : placeName(me.x, me.z); if (w !== lastWhere){ lastWhere = w; where.textContent = w; }
+  fadePlayer(camNear < 0.62 && !RACK.on ? 0.3 : 1); if (!RACK.on) thinOut(realDt); else thinOff(); standsClear(); PROPS.thinShades(camera.position, me, realDt); PROPS.SEE.value.set(me.x, me.y + 1.1, me.z, 1);
+  const w = me.tube ? 'On ' + TUBE.name(me.tube.f) : me.lg && me.lg.k !== 'walk' ? 'In a lounge chair' : floor > 0 ? (floor > 2 ? 'On the high dive' : 'On the low board') : placeName(me.x, me.z); if (w !== lastWhere){ lastWhere = w; where.textContent = w; }
   if (WALK.active) WALK.step(dt); else KIT.step(dt);
   crewTick(dt);
 }
@@ -3405,7 +3419,7 @@ function crewTick(dt){
   const playerHead = player.head ? player.head.getWorldPosition(headTmp) : null;
   // whoever is being talked to listens: turns to the one talking and nods along
   NPC.forEach(t => { if (t.played || t.a.dog || t.a.state !== 'talk' || chat.n === t) return; let best = null, bd = 2.8;
-    NPC.forEach(o => { if (o === t || o.played || o.a.dog || o.inWater || o.moving || o.a.state === 'talk' || o.a.sitting) return; const dd = Math.hypot(o.x - t.x, o.z - t.z); if (dd < bd){ bd = dd; best = o; } });
+    NPC.forEach(o => { if (o === t || o.played || o.a.dog || o.inWater || o.moving || o.a.state === 'talk' || o.a.sitting || o.lg) return; const dd = Math.hypot(o.x - t.x, o.z - t.z); if (dd < bd){ bd = dd; best = o; } });
     if (best){ best.a.listenT = 0.5; best.a.g.rotation.y += angTo(best.a.g.rotation.y, Math.atan2(t.x - best.x, t.z - best.z)) * Math.min(1, dt * 4); } });
   HUGS.step(dt); ORDERS.step(dt); if (RANGER && !RANGER.on) RANGER.park(dt); if (RANGERS) RANGERS.step(dt); if (POINT && (POINT.t -= dt) <= 0) POINT = null; if (POINTER.visible !== !!POINT) POINTER.visible = !!POINT; if (POINT){ const o = POINT.n; POINTER.position.set(o.a.g.position.x, o.a.g.position.y + (o.a.height || (o.a.dog ? 0.8 : 1.7)) + 0.72 + Math.abs(Math.sin(camNow * 4)) * 0.16, o.a.g.position.z); }
   NPC.forEach(n => { if (n.rb === 'hug' && n.a.state === 'hug' && n.a.face) hugFace(n.a.face); if (n.played || n.rb) return; const d = Math.hypot(n.x - me.x, n.z - me.z); if (d < nd && !n.fast){ nd = d; near = n; }
@@ -3414,12 +3428,13 @@ function crewTick(dt){
       else if (d > 1.5 && (n.hiT === undefined || camNow - n.hiT > 70) && n.a.state !== 'talk' && !n.seated){ n.hiT = camNow; gesture(n.a, n.id === 'em' || n.id === 'mel' ? 'waveBig' : 'wave'); credit('hello', n.id); } }
     if (n.a.face){ const F = n.a.face; if (!F.robot && n.feel){ const md = FACE_MOODS[moodOf(n)] || FACE_MOODS.chill; F.want.brow = md.brow; F.want.tilt = md.tilt; F.want.lid = md.lid; F.want.squint = md.squint; F.want.smile = md.smile * (0.5 + F.smileBase * 0.7); if (chat.n === n){ F.want.smile = Math.min(1, F.want.smile + 0.25); F.want.brow += 0.15; } } F.target = d < 6 && playerHead ? playerHead : null; }
     if (n.own){ n.own(dt, d); n.tag.visible = !(n.seated && RANGERS && RANGERS.riding) && d < (n.seated ? 16 : 7); return; }      // the rangers have their own day
-    if (n.id !== 'gma' && !n.a.dog && !n.moving && !n.busy && !n.inWater){ if (d < 6){ const want = Math.atan2(me.x - n.x, me.z - n.z); let dd = want - n.a.g.rotation.y; while (dd > Math.PI) dd -= Math.PI * 2; while (dd < -Math.PI) dd += Math.PI * 2; n.a.g.rotation.y += dd * Math.min(1, dt * 6); } else n.a.g.rotation.y += (n.face - n.a.g.rotation.y) * Math.min(1, dt * 2); }
+    if (n.id !== 'gma' && !n.a.dog && !n.moving && !n.busy && !n.inWater && !n.lg){ if (d < 6){ const want = Math.atan2(me.x - n.x, me.z - n.z); let dd = want - n.a.g.rotation.y; while (dd > Math.PI) dd -= Math.PI * 2; while (dd < -Math.PI) dd += Math.PI * 2; n.a.g.rotation.y += dd * Math.min(1, dt * 6); } else n.a.g.rotation.y += (n.face - n.a.g.rotation.y) * Math.min(1, dt * 2); }
     if (n.a.dog && (n.cmd || n.fetch)){ if (n.fetch) fetchStep(n, dt); else dogCmdStep(n, dt); n.tag.visible = d < 18; return; }   // a command or a fetch comes first
     // walk up to somebody and they stop for you: they hold still and turn to you while you're close or talking, and go back to what they were doing a moment after you leave
     { const talking = chat.n === n, st_ = n.plan && n.plan.steps[n.plan.i], fetched = n.id === 'luke' && st_ && st_.k === 'follow';
-      const job = n.plan && n.plan.order; if (n.stay > 0) n.stay -= dt;
+      const job = n.plan && (n.plan.order || (st_ && st_.k === 'lounge' && (n.lg || me.lg) && !(n.lg && n.lg.k === 'on'))); if (n.stay > 0) n.stay -= dt;
       if (!n.played && !job && (talking || n.stay > 0 || (d < 3.2 && !fetched && !n.inWater))) n.hold = talking ? 2.5 : 1.5; else n.hold = job ? 0 : Math.max(0, (n.hold || 0) - dt);
+      if (n.hold > 0 && n.lg){ LOUNGE.keep(n, dt); n.tag.visible = d < 7; return; }      // they stay in the chair and talk to you from there
       if (n.hold > 0){ n.moving = false; n.nudge = null; n.stuck = 0; if (n.a.state === 'lawn') n.a.set('idle');      // up off the towel to say hi
         if (n.id !== 'gma'){ const want = Math.atan2(me.x - n.x, me.z - n.z); let dd = want - n.a.g.rotation.y; while (dd > Math.PI) dd -= Math.PI * 2; while (dd < -Math.PI) dd += Math.PI * 2; n.a.g.rotation.y += dd * Math.min(1, dt * 6); }
         if (n.id !== 'ari'){ if (n.inWater && n.a.set) n.a.set('tread'); n.a.tick(dt, false); }
@@ -3430,16 +3445,16 @@ function crewTick(dt){
     n.tag.visible = n.a.dog ? d < 18 : d < 7; });
   { const n = chat.n, D = n && n.a.dog ? dogOf(n) : null, L = D && D.last, t = L ? nowS() - L.t : 99, on = !!(L && L.ok && !L.paid && (t <= 2.5 || (D.mark >= L.t && D.mark - L.t <= 2.5 && t <= 9))); if (on !== !!chat.now){ chat.now = on; chat.acts.classList.toggle('now', on); } }      // he just did it: this is the second to say so
   // the shade under your feet stays on the ground: none in the air, on a board or in the water
-  NPC.forEach(n => { if (n.played || n.rb) return; const b = n.a.g.userData.blob, up = !n.inWater && Math.abs(n.y || 0) < 0.06; if (b && b.visible !== up) b.visible = up; }); if (player && !player.seat){ const b = player.g.userData.blob, up = me.ground && Math.abs(me.y) < 0.06 && !inWater && !me.dive && !me.exit && !me.tube; if (b && b.visible !== up) b.visible = up; }
+  NPC.forEach(n => { if (n.played || n.rb) return; const b = n.a.g.userData.blob, up = !n.inWater && !n.lg && Math.abs(n.y || 0) < 0.06; if (b && b.visible !== up) b.visible = up; }); if (player && !player.seat){ const b = player.g.userData.blob, up = me.ground && Math.abs(me.y) < 0.06 && !inWater && !me.dive && !me.exit && !me.tube && !me.lg; if (b && b.visible !== up) b.visible = up; }
   if (RB.active || FS.active || RACK.on) NPC.forEach(n => { n.tag.visible = false; });      // the score has the names on it, and the rack has them on its buttons
   guardsStep(dt); toyStep(dt); heartsStep(dt); playerToyStep(dt); if (wantWave){ wantWave = false; if (!toyUsed && !me.act) emote(); } toyUsed = false;   // F waves, unless there was a toy to pick up or throw
   if (PLAYER.id === 'leva' && !courtOn() && !WALK.active && MIND.plan && MIND.plan.goal === 'sneak' && MIND.plan.steps[MIND.plan.i].kind === 'paddle' && !MIND.plan.told){ MIND.plan.told = true; hint('Ari is in the lap pool. Go get him out.', 5000); }
-  gameNear = null; if (!KIT.on && !WALK.active && me.ground && !inWater && !me.dive && !me.exit){ let gd = 9; for (const g of GAMES){ const d = g.idle(me.x, me.z); if (d >= 0 && d < gd && (!near || d < nd)){ gd = d; gameNear = g; } } } else GAMES.forEach(g => g.idle(1e6, 1e6)); if (gameNear) near = null; if (WALK.active) near = null;
+  gameNear = null; if (!KIT.on && !WALK.active && me.ground && !inWater && !me.dive && !me.exit && !me.lg){ let gd = 9; for (const g of GAMES){ const d = g.idle(me.x, me.z); if (d >= 0 && d < gd && (!near || d < nd)){ gd = d; gameNear = g; } } } else GAMES.forEach(g => g.idle(1e6, 1e6)); if (gameNear) near = null; if (WALK.active) near = null;
   if (player.face && !player.face.robot){ const F = player.face; if (player.state === 'hug'){ hugFace(F); F.hugged = true; } else if (F.hugged){ F.hugged = false; Object.assign(F.want, FACE_REST); } }
   nearNpc = near; if (player.face && !courtOn()) player.face.target = player.state === 'hug' ? null : near && near.a.head && Math.hypot(near.x - me.x, near.z - me.z) < 5 ? near.a.head.getWorldPosition(headTmp2) : null;
   const verb = gameNear ? gameNear.verb : near ? 'Talk to ' + near.name : '', showP = !!verb && !insideOpen && !chat.n && !courtOn() && !WALK.active && !me.act, hug = near && !gameNear && FAMILY.includes(near.id) && !near.inWater && nd < 3 ? 'Hug' : near && !gameNear && near.a.dog && !near.inWater && nd < 2.6 ? 'Pet him' : '';
   setHTML(prompt, verb ? (tapping() ? verb : `<span>${keyTag('E', 'X')} ${verb}</span>${hug ? `<span>${keyTag('G', toyNear || held() ? 'R3' : 'Y')} ${hug}</span>` : ''}`) : ''); prompt.classList.toggle('on', showP); setText(talkBtn, gameNear ? gameNear.btn || 'Play' : 'Talk'); talkBtn.classList.toggle('on', showP); setText(hugBtn, hug || 'Hug'); hugBtn.classList.toggle('on', showP && !!hug); hugNear = hug ? near : null;
-  if (wantHug){ wantHug = false; if (hugNear && !me.act && !chat.n){ if (hugNear.a.dog) playerDog(hugNear, 'pet'); else hugNow(hugNear); } }
+  if (wantHug){ wantHug = false; if (hugNear && !me.act && !chat.n){ if (hugNear.a.dog){ const g = hugNear; if (me.lg) LOUNGE.up(() => playerDog(g, 'pet')); else playerDog(g, 'pet'); } else hugNow(hugNear); } }
   if (near && near.id === 'ari' && firstNear){ firstNear = false; hint(tapping() ? 'Tap Talk to give Ari a command, or Inside to see how he thinks.' : `Press ${pad.on ? PAD.letter('X') : 'E'} to give Ari a command. Inside shows how he thinks.`); }
   // Ari thinks for himself
   if (!ari.rb) think(dt, camNow);
@@ -3476,7 +3491,7 @@ jumpBtn.addEventListener('pointerdown', e => { e.preventDefault(); wantJump = tr
 { const b = document.getElementById('under-btn'); b.addEventListener('pointerdown', e => { e.preventDefault(); underHeld = true; b.classList.add('held'); }); ['pointerup', 'pointercancel', 'pointerleave'].forEach(ev => b.addEventListener(ev, () => { underHeld = false; b.classList.remove('held'); })); }
 runBtn.addEventListener('pointerdown', e => { e.preventDefault(); runHeld = true; runBtn.classList.add('held'); }); ['pointerup', 'pointercancel', 'pointerleave'].forEach(ev => runBtn.addEventListener(ev, () => { runHeld = false; runBtn.classList.remove('held'); }));
 // the one button that does the thing in front of you: talk to whoever is near, or pick up the roof ball
-function act(){ if (courtOn() || WALK.active || picking()) return; if (nearNpc) talk(nearNpc); else if (gameNear){ closeInside(); closeChat(); gameNear.open(); } }
+function act(){ if (courtOn() || WALK.active || picking()) return; if (nearNpc) talk(nearNpc); else if (me.lg) LOUNGE.up(); else if (gameNear){ closeInside(); closeChat(); gameNear.open(); } }
 talkBtn.addEventListener('click', act);
 // who you play: leva, Em or Mel. The one you are steps out of the crew; the one you were steps back in where you left them.
 await boot(68, 'Putting out the loungers'); const PLAYABLE = {leva: 'leva', em: 'Em', mel: 'Mel'}; let PLAYER = {id: 'leva', name: 'leva'}, player = null;
@@ -3484,7 +3499,7 @@ const MINE = {};   // everybody you have played as: made once, kept
 // a clear dry spot beside you, for whoever just stepped out of being you
 function dryNear(x, z, face, home){ const ex = poolExit(x, z), cx = ex ? ex[0] : x, cz = ex ? ex[1] : z; for (const r of [1.4, 2.0, 2.8]) for (let k = 0; k < 8; k++){ const a = face + Math.PI / 2 + (k % 2 ? 1 : -1) * Math.ceil(k / 2) * Math.PI / 4, p = {x: cx + Math.sin(a) * r, z: cz + Math.cos(a) * r}, q = {x: p.x, z: p.z}; if (inPool(q.x, q.z)) continue; collide(q, 0); if (Math.hypot(q.x - p.x, q.z - p.z) < 0.02 && region(q.x, q.z) === region(cx, cz)) return [q.x, q.z]; } return home; }
 function setPlayer(id){
-  if (gamesUp){ GAMES.forEach(g => { if (g.active && g.close) g.close(); }); RACK.close(true); HUGS.stop(); const nn = byId[id]; if (nn && nn.order) ORDERS.stop(nn, true); } if (me.tube && TUBE) TUBE.off(false);
+  if (gamesUp){ GAMES.forEach(g => { if (g.active && g.close) g.close(); }); RACK.close(true); HUGS.stop(); const nn = byId[id]; if (nn && nn.order) ORDERS.stop(nn, true); if (me.lg) LOUNGE.drop(); if (nn && nn.lg) LOUNGE.drop(nn); } if (me.tube && TUBE) TUBE.off(false);
   if (!PLAYABLE[id]) id = 'leva'; const px = me.x, pz = me.z, face = me.face;
   if (player){ fadePlayer(1); thinOff(); fadeMats = null; scene.remove(player.g); const old = byId[PLAYER.id]; if (old){ old.played = false; old.a.g.visible = true; const T = {leva: [286, 316], em: [244, 309], mel: [297, 312]}[old.id], home = HUD && HUD.on || !HUD || me.y > 0.5 ? [X(T[0]), Z(T[1])] : dryNear(px, pz, face, [X(T[0]), Z(T[1])]); old.x = home[0]; old.z = home[1]; old.a.g.position.set(old.x, 0, old.z); old.a.g.rotation.y = face; old.arrived = false; old.wps = null; } }
   PLAYER = {id, name: PLAYABLE[id]}; save.who = id; store();
@@ -3523,16 +3538,16 @@ const camAim = new THREE.Vector3();
 // the camera while somebody else has you: the stick and the drag still turn it, around a point
 function camHold(dt, x, y, z, dist, want){ if (pad.on && Math.abs(pad.cx) + Math.abs(pad.cy) > 0.05){ camYaw -= pad.cx * dt * 2.6 * OPT.look; camPitch = Math.max(-0.05, Math.min(0.9, camPitch + pad.cy * dt * 1.8 * OPT.look * (OPT.invert ? -1 : 1))); camTouched = camNow; }
   if (want !== undefined && camNow - camTouched > 1.6){ camYaw += angTo(camYaw, want) * Math.min(1, realDt * 2.4); camPitch += (0.24 - camPitch) * Math.min(1, realDt * 1.6); } const r = dist * (innerWidth < innerHeight ? 1.3 : 1), h = Math.cos(camPitch) * r, sx = Math.sin(camYaw), sz = Math.cos(camYaw), k = Math.max(0.18, camReach(x, z, x + sx * h, z + sz * h, Math.max(0.5, y + Math.sin(camPitch) * r), Math.max(1.0, y)) - 0.05);
-  camAt.lerp(camV.set(x + sx * h * k, Math.max(0.45, y + Math.sin(camPitch) * r * k), z + sz * h * k), camFresh ? 1 : Math.min(1, realDt * 6)); camAim.lerp(camV.set(x, y, z), camFresh ? 1 : Math.min(1, realDt * 7)); camFresh = false; camera.position.copy(camAt); HUD.fov(camera, 50 + (innerWidth < innerHeight ? 10 : 0), realDt, 4); camera.lookAt(camAim); fadePlayer(1); thinOff(); PROPS.SEE.value.set(me.x, 1.5, me.z, 1); }
+  camAt.lerp(camV.set(x + sx * h * k, Math.max(0.45, y + Math.sin(camPitch) * r * k), z + sz * h * k), camFresh ? 1 : Math.min(1, realDt * 6)); camAim.lerp(camV.set(x, y, z), camFresh ? 1 : Math.min(1, realDt * 7)); camFresh = false; camera.position.copy(camAt); HUD.fov(camera, 50 + (innerWidth < innerHeight ? 10 : 0), realDt, 4); camera.lookAt(camAim); fadePlayer(1); thinOut(realDt); standsClear(); PROPS.thinShades(camera.position, me, realDt); PROPS.SEE.value.set(me.x, 1.5, me.z, 1); }
 function WATCHED(){
   SWIM = createSwim({THREE, me, scene, X, Z, save, store, sfx, credit, kit: KIT, hint, water, splash, bubbles: bubblesAt, boxes: POOLS_M, who: () => PLAYER.id, player: () => player, rope: (k, z, how) => WATCH.rope(k, z, how), out: why => WATCH.out(why),
     band(id, i, b, text){ CARD.note({kind: b.name, title: text, icon: 'lane', tone: 'big', secs: 6}); heartsAt(me.x, 1.6, me.z, 7); const n = byId[id]; if (n && n.a) SWIM.wear(n.a, id); if (CROWD.ready) CROWD.react(me.x, me.z, 1); }, tiring(){ const gd = GUARDS.find(g => g.task === 'sit' && Math.hypot(g.stand.x - me.x, g.stand.z - me.z) < 24); if (gd) KIT.say(gd.a, `Grab the wall, ${PLAYER.name}!`, 2.8); }});
-  WATCH = createWatch({THREE, me, X, Z, scene, stands: STANDS, guards: GUARDS, chains: CHAINS, leaves: guardLeaves, kit: KIT, sfx, gesture, hint, credit, save, store, splash, bigSplash, bubbles: bubblesAt, boxes: POOLS_M, inPool, zeroDepth, reach: camReach, tubeM, player: () => player, who: () => PLAYER.id, grandma: () => byId.gma, crowd: () => CROWD.ready ? CROWD.G : null, stepTo: (g, x, z, v, dt) => CROWD.walkTo(g, x, z, v, dt), walking: () => mode === 'walk', quiet: () => !!(chat.n || talker || insideOpen || courtOn()), note: (kind, title) => CARD.note({kind, title, icon: 'shield', secs: 4.4}), cheer: (x, z) => { if (CROWD.ready) CROWD.react(x, z, 1); }, fade: quickFade, cam: camHold, camTo(yaw, pitch){ camYaw = yaw; camPitch = pitch; camTouched = camNow - 9; camFresh = true; },
-    take(){ CARD.hush(); closeInside(); closeChat(); talkBox.classList.remove('on'); talker = null; if (me.tube) TUBE.off(false); me.dive = me.sub = me.exit = me.act = me.cine = null; me.boost = 0; me.squash = 1; me.uw = 0; me.vx = me.vz = me.vy = 0; HUGS.stop(); letGo(); wantJump = wantWave = toyWant = wantHug = false; document.body.classList.remove('cine', 'deep'); deepWas = false; HUD.entryRing(false); jumpsKey = ''; jumpsEl.innerHTML = ''; jumpsEl.classList.remove('on'); prompt.classList.remove('on'); talkBtn.classList.remove('on'); hugBtn.classList.remove('on'); player.g.rotation.x = 0; player.gest = null; player.g.scale.setScalar(player.gs || player.size || 1); camAim.set(me.x, 1.2, me.z); }, put: putMe,
+  WATCH = createWatch({THREE, me, X, Z, scene, stands: STANDS, guards: GUARDS, chains: CHAINS, leaves: guardLeaves, kit: KIT, sfx, gesture, hint, credit, save, store, splash, bigSplash, bubbles: bubblesAt, boxes: POOLS_M, inPool, zeroDepth, reach: camReach, tubeM, player: () => player, who: () => PLAYER.id, grandma: () => byId.gma, crowd: () => CROWD.ready ? CROWD.G : null, stepTo: (g, x, z, v, dt) => CROWD.walkTo(g, x, z, v, dt), walking: () => mode === 'walk', quiet: () => !!(chat.n || talker || insideOpen || courtOn()), note: (kind, title) => CARD.note({kind, title, icon: 'shield', secs: 4.4}), cheer: (x, z) => { if (CROWD.ready) CROWD.react(x, z, 1); }, easy: () => { SPRINT.latch = false; CARD.hush(); }, fade: quickFade, cam: camHold, camTo(yaw, pitch){ camYaw = yaw; camPitch = pitch; camTouched = camNow - 9; camFresh = true; },
+    take(){ CARD.hush(); closeInside(); closeChat(); talkBox.classList.remove('on'); talker = null; if (me.tube) TUBE.off(false); if (me.lg) LOUNGE.drop(); me.dive = me.sub = me.exit = me.act = me.cine = null; me.boost = 0; me.squash = 1; me.uw = 0; me.vx = me.vz = me.vy = 0; HUGS.stop(); letGo(); wantJump = wantWave = toyWant = wantHug = false; document.body.classList.remove('cine', 'deep'); deepWas = false; HUD.entryRing(false); jumpsKey = ''; jumpsEl.innerHTML = ''; jumpsEl.classList.remove('on'); prompt.classList.remove('on'); talkBtn.classList.remove('on'); hugBtn.classList.remove('on'); player.g.rotation.x = 0; player.gest = null; player.g.scale.setScalar(player.gs || player.size || 1); camAim.set(me.x, 1.2, me.z); }, put: putMe,
     give(x, z, yaw){ me.x = x; me.z = z; me.y = 0; me.vx = me.vz = me.vy = 0; me.face = yaw; me.ground = true; me.air = 0; me.jumps = 0; inWater = false; player.g.position.set(x, 0, z); player.g.rotation.set(0, yaw, 0); camNear = undefined; camTouched = camNow; SWIM.fill(); }});
   GAMES.push(WATCH); SWIM.rings(); for (const id of ['em', 'mel']) if (byId[id]) SWIM.wear(byId[id].a, id); }
 // ---------------- the games on the deck: roof ball, four square, and Walk, Don't Run ----------------
-const putMe = (x, z, yaw) => { me.x = x; me.z = z; me.y = 0; me.vx = me.vz = me.vy = 0; me.face = yaw; me.ground = true; me.act = null; me.dive = null; player.g.position.set(x, 0, z); player.g.rotation.set(0, yaw, 0); player.set('idle'); if (player.face) player.face.target = null; camYaw = yaw + Math.PI; camPitch = 0.28; camNear = undefined; camTouched = camNow; camFresh = true; };
+const putMe = (x, z, yaw) => { if (me.lg) LOUNGE.drop(); me.x = x; me.z = z; me.y = 0; me.vx = me.vz = me.vy = 0; me.face = yaw; me.ground = true; me.act = null; me.dive = null; player.g.position.set(x, 0, z); player.g.rotation.set(0, yaw, 0); player.set('idle'); if (player.face) player.face.target = null; camYaw = yaw + Math.PI; camPitch = 0.28; camNear = undefined; camTouched = camNow; camFresh = true; };
 const quickFade = () => { const f = document.getElementById('fade'); f.classList.add('on'); setTimeout(() => f.classList.remove('on'), 170); };
 const KIT = createCourtKit({scene, camera, canvas, touch, pad: PAD, stick: () => [sv.x, sv.y], crowd: () => CROWD.ready ? CROWD : null});
 const hooks = name => ({X, Z, S, scene, camera, kit: KIT, tag: PAD.tag, save, store, label: makeLabel, gesture, sfx, touch, who: () => PLAYER.id, player: () => player, npc: id => byId[id], skill: () => SKILL(PLAYER.id), crowd: () => CROWD.ready ? CROWD : null, splash: (x, z) => { splash(x, z, true, 1.6); water.poke(x, z, 0.5, -0.05, 0.2); }, shadow: v => { shadowAt = v; },
@@ -3543,17 +3558,19 @@ const hooks = name => ({X, Z, S, scene, camera, kit: KIT, tag: PAD.tag, save, st
     NPC.forEach(n => { if (n.played || n.a.dog) return; const px = n.x - x, pz = n.z - z, along = px * sx + pz * sz, off = px * sz - pz * sx; if (along < -0.9 || along > camDist + 0.8 || Math.abs(off) > 1.1) return; const s = off === 0 ? (k++ % 2 ? 1 : -1) : Math.sign(off); let to = s * (1.35 + (k++ % 3) * 0.5); const nx = x + sx * along + sz * to, nz = z + sz * along - sx * to; if (!onDeck(nx, nz) || inPool(nx, nz)) return; n.x = nx; n.z = nz; n.wps = null; n.plan = null; n.arrived = false; n.a.g.position.set(nx, 0, nz); n.a.g.rotation.y = Math.atan2(x - nx, z - nz); }); }, report(kind, v){ credit(name, Object.assign({kind}, v)); }});
 let fitDrag = 0; const RACK = createRack({scene, camera, X, Z, solids, me, player: () => player, who: () => PLAYER.id, byId, mine: id => MINE[id], LOOKS, save, store, sfx, gesture, credit, pad, fade: () => quickFade(), put: (x, z, yaw) => { putMe(x, z, yaw); }, dock: () => measureDock(), shades: shadesOn, say: (a, t) => KIT.say(a, t, 2.6), drag: () => { const d = fitDrag; fitDrag = 0; return d; }});
 const HUGS = createHugs({me, player: () => player, npcs: NPC, inPool, floor: (x, z) => inPool(x, z) === 'zero' ? -zeroDepth(x, z) : 0, free: (x, z) => { if (inPool(x, z) && inPool(x, z) !== 'zero') return false; const q = {x, z}; collide(q, 0, 0.16); return Math.hypot(q.x - x, q.z - z) < 0.12; }, hearts: heartsAt, bubble, sfx, paired(a, b){ a.cool = a.cool || {}; b.cool = b.cool || {}; a.cool['hug' + b.id] = b.cool['hug' + a.id] = camNow; }, camera(){ camFresh = false; }, done: id => { credit('hug', id); remember(id, PLAYER.name + ' gave me a hug'); event(id, `${PLAYER.name} gave me a hug.`); if (chat.n) acts(chat.n); }});
-const ORDERS = createOrders({THREE, X, Z, scene, me, byId, S: {go: S_go, act: S_act, fn: S_fn, hop: S_hop, swim: S_swim, tread: S_tread, climb: S_climb, wade: S_wade}, plan, tell, splash, sfx, credit, ladder: LADDER, boards: BOARDS, boardTrip, zeroIn: ZERO_IN, zeroWade: ZERO_WADE, hug: n => HUGS.begin(n), pair: (a, b) => HUGS.pair(a, b), apart: (a, b) => region(a.x, a.z) !== region(b.x, b.z), heel: d => { if (d.id === 'ari'){ MIND.plan = null; } startCmd(d, {k: 'come'}); }, sparkle: (x, y, z) => KIT.wave(x, y, z, 0.6, '#ffe6a8'), fixed: k => { if (k === 'board') me.bouncy = 3; }});
+LOUNGE = createLounge({CHAIR, fit: loungeFit, me, chairs: LOUNGERS, player: () => player, who: () => PLAYER.id, npcs: NPC, byId, inPool, solids, trunks, walls, move: moveNpc, plan, say: (n, t) => bubble(n, t, 4), sfx, hint, credit, chatting: n => chat.n === n, busy: () => !!chat.n || !!talker || HUGS.on, family: ['em', 'mel', 'yen'],
+  sat(S){ closeInside(); if (held()) letGo(); const back = S.l.yaw + Math.PI, ok = a => camReach(S.l.x, S.l.z, S.l.x + Math.sin(back + a) * 4.6, S.l.z + Math.cos(back + a) * 4.6, 2.2), a = 0.62; S.at0 = camNow + 0.001; S.yawTo = back + (ok(a) >= 0.9 && ok(-a) >= 0.9 ? (Math.abs(angTo(camYaw, back + a)) < Math.abs(angTo(camYaw, back - a)) ? a : -a) : ok(a) >= ok(-a) ? a : -a); }});
+const ORDERS = createOrders({THREE, X, Z, scene, me, byId, S: {go: S_go, act: S_act, fn: S_fn, hop: S_hop, swim: S_swim, tread: S_tread, climb: S_climb, wade: S_wade}, plan, tell, splash, sfx, credit, ladder: LADDER, boards: BOARDS, boardTrip, zeroIn: ZERO_IN, zeroWade: ZERO_WADE, chair: p => LOUNGE.spot(p.x, p.z, 60), hug: n => HUGS.begin(n), pair: (a, b) => HUGS.pair(a, b), apart: (a, b) => region(a.x, a.z) !== region(b.x, b.z), heel: d => { if (d.id === 'ari'){ MIND.plan = null; } startCmd(d, {k: 'come'}); }, sparkle: (x, y, z) => KIT.wave(x, y, z, 0.6, '#ffe6a8'), fixed: k => { if (k === 'board') me.bouncy = 3; }});
 const RB = createRoofBall(hooks('roofball')), FS = createFourSquare(Object.assign(hooks('foursquare'), {at: [232, 326], roof: () => RB.spot}));
 const WALK = createWalk(Object.assign(hooks('walk'), {me, head: () => player.head ? player.head.getWorldPosition(headTmp2).clone() : null, place(x, z, yaw){ closeInside(); closeChat(); putMe(x, z, yaw); }, fade: quickFade, wet: (x, z, r, w) => DECK.wet(x, z, r, w), slip(){ me.act = {k: 'slip', t: 0, dur: 1.1}; }}));
-let RANGER = null, RANGERS = null; const COURTS = [RB, FS], GAMES = [RB, FS, WALK, RACK], courtOn = () => RB.active ? RB : FS.active ? FS : RANGER && RANGER.active ? RANGER : RANGERS && RANGERS.ride.active ? RANGERS.ride : WATCH && WATCH.active ? WATCH : null, picking = () => GAMES.some(g => g.picking || g.asking); let gameNear = null; gamesUp = true;
+let RANGER = null, RANGERS = null; const COURTS = [RB, FS], GAMES = [RB, FS, WALK, RACK, LOUNGE], courtOn = () => RB.active ? RB : FS.active ? FS : RANGER && RANGER.active ? RANGER : RANGERS && RANGERS.ride.active ? RANGERS.ride : WATCH && WATCH.active ? WATCH : null, picking = () => GAMES.some(g => g.picking || g.asking); let gameNear = null; gamesUp = true;
 WATCHED();
 TUBE = createTube({me, floats: FLOATS, inPool, boxes: POOLS_M, deep: zeroDepth, middle: [X(353), Z(228)], ropes: [Z(188.5), Z(233.8)], splash, water, sfx, hint, credit, player: () => player, tip: () => tapping() ? 'Stick to paddle. Push it all the way to kick.' : pad.on ? `Left stick to paddle, R2 to kick. ${PAD.letter('A')} hops off.` : 'W A S D to paddle, Shift to kick, Space to hop off.',
   others: () => { const L = []; NPC.forEach(n => { if (n.inWater && !n.played) L.push(n); }); if (CROWD && CROWD.G) CROWD.G.forEach(g => { if (g.y < -0.3 && inPool(g.x, g.z)) L.push(g); }); return L; },
   bumped(o, f){ if (o.a && !o.a.dog && o.name) KIT.say(o.a, ['Hey!', 'Bumper boats!', 'Watch it, captain!', 'Got me!'][(Math.random() * 4) | 0], 1.8); }});
 CARD.ready();
 // ---------------- everybody else at the pool ----------------
-const headV = new THREE.Vector3(), CROWD = createCrowd({paths: STROLL, THREE, CAST, TIER, X, Z, S, scene, actorFrom, loungers: LOUNGERS, zeroDepth, splash, bigSplash, bubbles: bubblesAt, water, deck: DECK, beachBall: PROPS.beachBall, sfx, inZero: (x, z) => inPool(x, z) === 'zero', pop: (t, x, y, z) => KIT.pop(t, x, y, z, 'small'), rush: /[?&]rush=1/.test(location.search), me: () => me, head: () => player && player.head ? player.head.getWorldPosition(headV) : null,
+const headV = new THREE.Vector3(), CROWD = createCrowd({lounge: {CHAIR, fit: loungeFit}, paths: STROLL, THREE, CAST, TIER, X, Z, S, scene, actorFrom, loungers: LOUNGERS, zeroDepth, splash, bigSplash, bubbles: bubblesAt, water, deck: DECK, beachBall: PROPS.beachBall, sfx, inZero: (x, z) => inPool(x, z) === 'zero', pop: (t, x, y, z) => KIT.pop(t, x, y, z, 'small'), rush: /[?&]rush=1/.test(location.search), me: () => me, head: () => player && player.head ? player.head.getWorldPosition(headV) : null,
   dive: {JUMPS, divePose, diveRot, pivotPitch, G}, boardBusy: y => { const zc = Z(y); return mode === 'walk' && me.y > 0.6 && Math.abs(me.z - zc) < 1; }, spring: y => { const b = SPRINGS.find(q => Math.abs(q.z - Z(y)) < 0.2); if (b) b.v = -2.2; }});
 if (CAST && !/[?&]crowd=0/.test(location.search)) setTimeout(() => CROWD.start().catch(e => console.warn('no crowd today', e)), 1200);
 
@@ -3568,9 +3585,9 @@ const RHOOKS = {THREE, scene, kit: KIT, shades: UMBRELLAS, me, X, Z, D, PLAN, by
   player: () => player, crowd: () => CROWD.ready ? CROWD.G : [], stick: () => [sv.x, sv.y], drag: () => cartDrag[0] || cartDrag[1] ? cartDrag.splice(0, 2, 0, 0) : null, realDt: () => realDt, dusk: () => Math.max(0, Math.min(1, (hourNow() - 17.5) / 2.2)), shadow: v => { shadowAt = v; }, head: () => player && player.head ? player.head.getWorldPosition(headTmp) : null, busy: () => !!(chat.n || talker || insideOpen || HUGS.on), dock: () => measureDock(), menu: () => menuShow(true),
   whistle: d => startCmd(d, {k: 'come'}), free(x, z){ if (inPool(x, z)) return false; const q = {x, z}; collide(q, 0); return Math.hypot(q.x - x, q.z - z) < 0.12; }, seen: n => onScreen(n), enter: hooks('ranger').enter, fade: quickFade, leave(x, z, yaw){ quickFade(); putMe(x, z, yaw); },
   // somebody comes along: whatever they were doing can wait
-  take(n){ if (n.order) ORDERS.stop(n, true); if (n.a.dog && n.cmd) n.cmd = null; n.fetch = null; n.plan = null; n.busy = false; n.moving = false; n.inWater = false; n.y = 0; n.flip = 0; n.wps = null; n.nudge = null; n.a.sitting = false; n.a.gest = null; n.a.g.rotation.x = n.a.g.rotation.z = 0; if (n.id === 'ari') MIND.plan = null; if (n.tag) n.tag.visible = false; if (n.a.cast) n.a.cast.wet(0); },
+  take(n){ if (n.order) ORDERS.stop(n, true); if (n.lg) LOUNGE.drop(n); if (n.a.dog && n.cmd) n.cmd = null; n.fetch = null; n.plan = null; n.busy = false; n.moving = false; n.inWater = false; n.y = 0; n.flip = 0; n.wps = null; n.nudge = null; n.a.sitting = false; n.a.gest = null; n.a.g.rotation.x = n.a.g.rotation.z = 0; if (n.id === 'ari') MIND.plan = null; if (n.tag) n.tag.visible = false; if (n.a.cast) n.a.cast.wet(0); },
   // and goes back to the pool when the ride is over. now: put them there, because nobody is looking
-  home(n, now){ Object.assign(n, {rb: null, plan: null, wps: null, nudge: null, prog: null, stuck: 0, hold: 0, y: 0, spot: null, arrived: false}); if (now) [n.x, n.z] = homeSpot(n); n.a.g.position.set(n.x, 0, n.z); if (n.id === 'ari') MIND.plan = null; if (n.id !== 'gma') return; const s = n.seat, sit = () => { n.x = s.x; n.z = s.z; n.a.g.position.set(s.x, 0, s.z); n.a.g.rotation.y = s.yaw; n.a.sitting = true; n.a.set('sit'); n.moving = n.busy = false; };
+  home(n, now){ if (n.lg) LOUNGE.drop(n); Object.assign(n, {rb: null, plan: null, wps: null, nudge: null, prog: null, stuck: 0, hold: 0, y: 0, spot: null, arrived: false}); if (now) [n.x, n.z] = homeSpot(n); n.a.g.position.set(n.x, 0, n.z); if (n.id === 'ari') MIND.plan = null; if (n.id !== 'gma') return; const s = n.seat, sit = () => { n.x = s.x; n.z = s.z; n.a.g.position.set(s.x, 0, s.z); n.a.g.rotation.y = s.yaw; n.a.sitting = true; n.a.set('sit'); n.moving = n.busy = false; };
     if (now) sit(); else { plan(n, [S_go([s.x + Math.sin(s.yaw) * 0.75, s.z + Math.cos(s.yaw) * 0.75], 1.35, 0.4), S_fn(sit)], 'walking back to her bench'); n.plan.order = {k: 'home'}; } },
   cart: {trunks, walls, solids, camReach, camera, SND, meep: () => sfx('meep')}};
 RANGER = createRanger(RHOOKS);
@@ -3671,7 +3688,7 @@ const inWaterNow = []; function poolsideStep(dt){ const walking = mode === 'walk
   CROWD.step(dt); if (walking) CROWD.push(me);
   const f = walking ? [me.x, me.z] : HUD.on ? (HUD.sel ? [player.g.position.x, player.g.position.z - 6] : [HUD.look.x, HUD.look.z]) : [orbit.target.x, orbit.target.z]; if (shadowAt) f.splice(0, 2, shadowAt[0], shadowAt[1]); FLOATS.step(dt, inWaterNow); SHROOM.step(dt, Math.hypot(f[0] - X(367.5), f[1] - Z(209.5)) < 13); water.step(dt, f[0], f[1], true); DECK.step(dt); }
 // one tick of everything. A dive runs in slow motion; the camera and the screen do not.
-let blurK = 0, shookWas = 0; function tick(rdt, draw){ realDt = rdt; if (PAD.on){ const s = mode !== 'walk' ? 0 : Math.max(me.shake || 0, RANGER.on ? RANGER.C.bump : 0); if (s > shookWas + 0.07) PAD.rumble(s * 1.1, 0.3 + s * 0.6, 110 + s * 260); shookWas = s; } PAD.poll(rdt); viewStep(rdt); const D0 = me.dive; timeK += ((D0 && me.cine && D0.t > 0.2 && D0.t < D0.T * 0.96 ? 0.45 : WHEEL.on ? 0.16 : courtOn() ? courtOn().slow : 1) - timeK) * Math.min(1, rdt * 10); const paused = menuBox.classList.contains('on') || helpBox.classList.contains('on') || (MAP.on && !!RANGER.J), dt = paused && mode === 'walk' ? 0 : rdt * timeK;
+let blurK = 0, shookWas = 0; function tick(rdt, draw){ realDt = rdt; if (PAD.on){ const s = mode !== 'walk' ? 0 : Math.max(me.shake || 0, RANGER.on ? RANGER.C.bump : 0); if (s > shookWas + 0.07) PAD.rumble(s * 1.1, 0.3 + s * 0.6, 110 + s * 260); shookWas = s; } PAD.poll(rdt); viewStep(rdt); const D0 = me.dive; timeK += ((D0 && me.cine && D0.t > 0.2 && D0.t < D0.T * 0.96 ? 0.45 : WHEEL.on ? 0.16 : courtOn() ? courtOn().slow : 1) - timeK) * Math.min(1, rdt * 10); const paused = menuBox.classList.contains('on') || helpBox.classList.contains('on') || (MAP.on && !!RANGER.J), dt = paused && mode === 'walk' ? 0 : rdt * timeK; if (dt === 0 && paused) for (const R of [RANGER, RANGERS]) if (R) R.cart.hush(rdt);
   ambience(rdt); GFX.tick(rdt); dayStep(dt); poolsideStep(dt || 1e-4); printsStep(dt); let dof = 0, fd = 5;
   if (mode === 'walk'){ if (dt > 0) walkStep(dt); if (chat.n && !chat.n.a.dog){ dof = 1; fd = camera.position.distanceTo(chat.n.a.g.position); } else if (me.cine){ dof = 0.55; fd = Math.hypot(camera.position.x - me.x, camera.position.z - me.z); } }
   else { camNow += rdt; if (player) player.tick(rdt); crewTick(rdt); splashStep(rdt); if (HUD.on){ const b = HUD.camera(camera, rdt); if (b){ dof = 1; fd = b; } } else orbit.update(); }
@@ -3680,7 +3697,7 @@ await boot(84, 'Opening the gate');
 // have the graphics card get its programs ready before the title lets go, so the first steps don't stutter
 if (!/[?&]rush=1/.test(location.search) && renderer.compileAsync){ try { dayStep(0); sunRig.focus(me.x, me.z, TIER.shadowHalf, true); const cur = renderer.getRenderTarget(); if (post) renderer.setRenderTarget(post.target); await Promise.race([renderer.compileAsync(scene, camera), new Promise(r => setTimeout(r, 9000))]); renderer.setRenderTarget(cur); } catch (e) { console.warn('compile', e); } }
 await boot(96, 'Letting everybody in'); clock.getDelta(); { tick(0.016); } renderer.setAnimationLoop(() => { const rdt = Math.min(0.05, clock.getDelta()); govern(); tick(rdt); }); boot(100, 'The pool is open'); setTimeout(() => HUD.ready(), 260);
-window.__park3d = {get RANGERS(){ return RANGERS; }, UMB: UMBRELLAS, inFence: PLAN.inFence, async askTest(n, text){ const off = guarded(text) || !!careLine(n, text); n.lastLearned = off ? [] : learnAbout(n.id, text); return answer(n, text); }, CROWDG: () => CROWD.G.map(g => ['crowd ' + g.kind, g.x, g.y, g.z, g]), get SWIM(){ return SWIM; }, get WATCH(){ return WATCH; }, POOLS_M, RANGER, moveNpc, WHEEL, PADCARD, MAP, SPOTS, travel, RACK, HUGS, ORDERS, hugNow, tell, say, chat, answer, gmaSays, DOCK, measureDock, TUBE, SPRINT, overlay, THREE, PAD, KIT, FS, WALK, GAMES, trunks, solids, walls, byId, setPlayer, startDive, enterWater, gesture, CAST, LOOKS, actorFrom, RB, CARD, SND, GOV, sfx, credit, helpShow, menuShow, crewTick, scene, camera, me, setMode, D, poolC, X, Z, S, SITE, inPool, onDeck, placeName, NPC, STARS, talk, save, keys, MIND, FOUND, openInside, closeInside, openChat, closeChat, ask, pocket, CARDS, memOf, endOfDay, moodOf, region, routeWps, brain, get player(){ return player; }, jump: () => { wantJump = true; }, cam: () => [camYaw, camPitch], setCam: (y, p) => { camYaw = y; camPitch = p; camTouched = camNow; }, setDay: t => { dayT = t; sky.dirty = true; envT = -1; }, step: (dt, n = 1) => { for (let i = 0; i < n; i++) walkStep(dt); }, tick, get post(){ return post; }, HUD, FLY, play, get timeK(){ return timeK; }, pause: () => renderer.setAnimationLoop(null), draw: () => { drawFrame(0.5); }, poolside: (dt, n = 1) => { for (let i = 0; i < n; i++){ GFX.tick(dt); poolsideStep(dt); SPL.step(dt); } }, render: () => { dayStep(0.001); camLod.copy(camera.position); for (let i = 0; i < 20; i++){ NPC.forEach(n => { if (n.id !== 'ari') n.a.tick(0.03); }); if (player) player.tick(0.03); } drawFrame(); }, sky, sunRig, sun, renderer, TIER, GFX, orbit, get mode(){ return mode; }, gesture, GEST, fade: a => fadePlayer(a), lod: () => camLod.copy(camera.position), shadowAt: v => { shadowAt = v; }, bladesAt: v => { bladesAt = v; }, BATCH, water, forest, blades, get post(){ return post; }, walls, solids, trunks, STANDS, GUARDS, CHAINS, guardChange: startChanges, zeroDepth, setPlayer, get who(){ return PLAYER.id; }, byId, bubble, runPlan, get levaN(){ return levaN; }, LUKE, poolDetour, moveNpc, ROOMS3, roomAt, ROOF_GROUPS, JUMPS, startDive, waterAhead, startExit, exitOptions, bigSplash, get DROPS(){ return SPL.D; }, CROWD, SPL, DECK, SHROOM, FLOATS, SPRINGS, LOUNGERS, LADDERS, TOYS, DOGS, hearCue, reward, playerDog, fetchPlay, throwToy, setToy, dogOf, skillOf, ari, playerToy, dogHears};
+window.__park3d = {get RANGERS(){ return RANGERS; }, get LOUNGE(){ return LOUNGE; }, UMB: UMBRELLAS, inFence: PLAN.inFence, async askTest(n, text){ const off = guarded(text) || !!careLine(n, text); n.lastLearned = off ? [] : learnAbout(n.id, text); return answer(n, text); }, CROWDG: () => CROWD.G.map(g => ['crowd ' + g.kind, g.x, g.y, g.z, g]), get SWIM(){ return SWIM; }, get WATCH(){ return WATCH; }, POOLS_M, RANGER, moveNpc, WHEEL, PADCARD, MAP, SPOTS, travel, RACK, HUGS, ORDERS, hugNow, tell, say, chat, answer, gmaSays, DOCK, measureDock, TUBE, SPRINT, overlay, THREE, PAD, KIT, FS, WALK, GAMES, trunks, solids, walls, byId, setPlayer, startDive, enterWater, gesture, CAST, LOOKS, actorFrom, RB, CARD, SND, GOV, sfx, credit, helpShow, menuShow, crewTick, scene, camera, me, setMode, D, poolC, X, Z, S, SITE, inPool, onDeck, placeName, NPC, STARS, talk, save, keys, MIND, FOUND, openInside, closeInside, openChat, closeChat, ask, pocket, CARDS, memOf, endOfDay, moodOf, region, routeWps, brain, get player(){ return player; }, jump: () => { wantJump = true; }, cam: () => [camYaw, camPitch], setCam: (y, p) => { camYaw = y; camPitch = p; camTouched = camNow; }, setDay: t => { dayT = t; sky.dirty = true; envT = -1; }, step: (dt, n = 1) => { for (let i = 0; i < n; i++) walkStep(dt); }, tick, get post(){ return post; }, HUD, FLY, play, get timeK(){ return timeK; }, pause: () => renderer.setAnimationLoop(null), draw: () => { drawFrame(0.5); }, poolside: (dt, n = 1) => { for (let i = 0; i < n; i++){ GFX.tick(dt); poolsideStep(dt); SPL.step(dt); } }, render: () => { dayStep(0.001); camLod.copy(camera.position); for (let i = 0; i < 20; i++){ NPC.forEach(n => { if (n.id !== 'ari') n.a.tick(0.03); }); if (player) player.tick(0.03); } drawFrame(); }, sky, sunRig, sun, renderer, TIER, GFX, orbit, get mode(){ return mode; }, gesture, GEST, fade: a => fadePlayer(a), lod: () => camLod.copy(camera.position), shadowAt: v => { shadowAt = v; }, bladesAt: v => { bladesAt = v; }, BATCH, water, forest, blades, get post(){ return post; }, walls, solids, trunks, STANDS, GUARDS, CHAINS, guardChange: startChanges, zeroDepth, setPlayer, get who(){ return PLAYER.id; }, byId, bubble, runPlan, get levaN(){ return levaN; }, LUKE, poolDetour, moveNpc, ROOMS3, roomAt, ROOF_GROUPS, JUMPS, startDive, waterAhead, startExit, exitOptions, bigSplash, get DROPS(){ return SPL.D; }, CROWD, SPL, DECK, SHROOM, FLOATS, SPRINGS, LOUNGERS, LADDERS, TOYS, DOGS, hearCue, reward, playerDog, fetchPlay, throwToy, setToy, dogOf, skillOf, ari, playerToy, dogHears};
 </script>
 </body>
 </html>

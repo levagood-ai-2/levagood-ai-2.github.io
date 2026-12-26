@@ -3,6 +3,7 @@
 // The sound is made from the inside out. Every time the cylinder fires there's a puff of pressure, never quite on time and never quite as strong as the last one.
 // The puffs go down the pipe and through the muffler, which is what gives them their voice. Turn the engine faster and the puffs run together into a growl; the pipe doesn't change.
 const cl = (x, a, b) => x < a ? a : x > b ? b : x;
+const LOUD = 0.62;      // how loud the whole engine is next to everything else in the park
 const IDLE = 1120, FIRE = 10;      // idle in turns a minute; how many times a second the recordings below fire (a four stroke single fires every other turn, so 10 a second is 1200 rpm)
 
 /** the puffs themselves, painted into a loop. rough: how uneven they are (an idling engine is lumpy, a working one is steady) */
@@ -50,5 +51,21 @@ export function createEngine(S){
     to(A.raspG.gain, 0.55 + load * 0.95 + hi * 0.25); to(A.lp.frequency, 1500 + load * 2400 + hi * 900 + (st === 'crank' ? -600 : 0)); to(A.body[0].gain, 0.62 - hi * 0.20, 0.05); to(A.body[3].gain, 1.45 + load * 0.75 + hi * 0.25, 0.05);
     to(A.tickG.gain, live * (0.055 + hi * 0.060)); to(A.fanG.gain, live * (0.02 + hi * hi * 0.16)); to(A.fanF.frequency, 380 + rpm * 0.16);
     const cr = st === 'crank' ? 1 : 0; to(A.stG.gain, cr * (0.20 + 0.15 * Math.sin(T * 41)), 0.012); to(A.st1.frequency, 88 + 11 * Math.sin(T * 41) + t * 22 * cr, 0.012);
-    const vol = (x.vol === undefined ? 1 : x.vol) * live * (0.205 + load * 0.050 - hi * 0.010); to(A.out.gain, st === 'off' ? 0 : vol, st === 'crank' ? 0.03 : 0.05); to(A.air.frequency, 9000 * Math.pow(0.075, cl(x.far || 0, 0, 1)) + 300); if (A.pan.pan) to(A.pan.pan, cl(x.pan || 0, -0.9, 0.9), 0.06); }
+    const vol = LOUD * (x.vol === undefined ? 1 : x.vol) * live * (0.205 + load * 0.050 - hi * 0.010); to(A.out.gain, st === 'off' ? 0 : vol, st === 'crank' ? 0.03 : 0.05); to(A.air.frequency, 9000 * Math.pow(0.075, cl(x.far || 0, 0, 1)) + 300); if (A.pan.pan) to(A.pan.pan, cl(x.pan || 0, -0.9, 0.9), 0.06); }
   return {step, get rpm(){ return rpm; }, get st(){ return st; }, now(){ st = 'run'; t = 9; rpm = IDLE; }}; }
+
+/** The buzzer under the seat. The whole time the lever's in reverse it goes beep, beep, beep, the way a golf cart does: thin, high and steady, a little better than two a second.
+ *  Each beep is set up whole, start and finish, a moment before it's due, so nothing (a pause, a slow frame, a hidden tab) can leave one stuck on. */
+export const BEEP = {hz: 2600, on: 0.21, off: 0.21};
+export function createBeeper(S){
+  let N = null, was = false, next = 0; const L = [];
+  function build(){ const c = S.ctx, bq = (type, f, Q, g) => { const q = c.createBiquadFilter(); q.type = type; q.frequency.value = f; q.Q.value = Q; if (g) q.gain.value = g; return q; };
+    // a little disc in a plastic can: it rings at its own note and there's nothing much under it
+    const into = bq('highpass', 1100, 0.6), ring = bq('peaking', BEEP.hz, 3.2, 5), lid = bq('lowpass', 5600, 0.6), out = c.createGain(), air = bq('lowpass', 9000, 0.4), pan = c.createStereoPanner ? c.createStereoPanner() : c.createGain(); out.gain.value = 0; into.connect(ring); ring.connect(lid); lid.connect(out); out.connect(air); air.connect(pan); pan.connect(S.master); N = {into, out, air, pan}; }
+  function beep(t){ const c = S.ctx, o = c.createOscillator(), g = c.createGain(), e = t + BEEP.on; o.type = 'square'; o.frequency.setValueAtTime(BEEP.hz * 0.982, t); o.frequency.exponentialRampToValueAtTime(BEEP.hz, t + 0.012); g.gain.setValueAtTime(0, t); g.gain.linearRampToValueAtTime(1, t + 0.004); g.gain.linearRampToValueAtTime(0.86, t + 0.040); g.gain.setValueAtTime(0.86, e - 0.012); g.gain.linearRampToValueAtTime(0, e); o.connect(g); g.connect(N.into); o.start(t); o.stop(e + 0.02); const q = {o, g, e}; L.push(q); o.onended = () => { L.splice(L.indexOf(q), 1); g.disconnect(); }; }
+  /** on: the lever's in reverse. x: {vol 0..1, pan -1..1, far 0..1}. Call it every frame */
+  function step(on, x = {}){ if (!S.ctx || !S.on){ was = false; return; } const now = S.ctx.currentTime;
+    if (!on){ if (was) for (const q of L){ q.g.gain.cancelScheduledValues(now); q.g.gain.setTargetAtTime(0, now, 0.004); try { q.o.stop(now + 0.04); } catch (e) {} } was = false; return; }
+    if (!N) build(); const v = 0.018 * (x.vol === undefined ? 1 : x.vol); if (!was){ was = true; next = now + 0.10; N.out.gain.value = v; } else N.out.gain.setTargetAtTime(v, now, 0.05); N.air.frequency.setTargetAtTime(9000 * Math.pow(0.12, cl(x.far || 0, 0, 1)) + 300, now, 0.05); if (N.pan.pan) N.pan.pan.setTargetAtTime(cl(x.pan || 0, -0.9, 0.9), now, 0.06);
+    if (next < now) next = now + 0.004; if (next - now < 0.15){ beep(next); next += BEEP.on + BEEP.off; } }
+  return {step, get on(){ return was; }}; }

@@ -1,8 +1,8 @@
 // Ranger Glenn and Ranger Doc, out in the park. What they know is in park-dearborn.js. This is what they do all day.
 // Doc keeps the Ranger Mobile up by the north gate and hands you the keys. Glenn has the other one, the one with no top. He drives his rounds, gets out, picks up whatever people dropped,
 // and ends up back at the gate with Doc, or in the head guard office with a cup of coffee. Walk up to either one and he stops for you. Get in next to Glenn and he'll show you around.
-import { buildGrabber, GRAB_L } from './park-cart.js?v=2';
-import { PASSING, FACTS } from './park-dearborn.js?v=1';
+import { buildGrabber, GRAB_L } from './park-cart.js?v=3';
+import { PASSING, FACTS } from './park-dearborn.js?v=2';
 
 const TAU = Math.PI * 2, hyp = Math.hypot, cl = (x, a, b) => x < a ? a : x > b ? b : x, one = a => a[(Math.random() * a.length) | 0], ease = v => { v = cl(v, 0, 1); return v * v * (3 - 2 * v); }, turn = (a, b) => { let d = (b - a) % TAU; if (d > Math.PI) d -= TAU; if (d < -Math.PI) d += TAU; return d; };
 const JUNK = ['cup', 'bag', 'can', 'bottle', 'napkin'], CALLED = {cup: 'a cup', bag: 'a chip bag', can: 'a can', bottle: 'a bottle', napkin: 'a napkin', box: 'a pizza box'};
@@ -107,7 +107,7 @@ export function createRangers(E){
   /** who's standing in front of him: how far, or 0 for nobody */
   function ahead(sp){ const fx = Math.sin(C.yaw), fz = Math.cos(C.yaw), look = 3.4 + sp * 0.9; let best = 0; const see = (x, z, w) => { const dx = x - C.x, dz = z - C.z, al = dx * fx + dz * fz, sd = Math.abs(dx * fz - dz * fx); if (al > 0.4 && al < look && sd < w && (!best || al < best)) best = al; }; if (!riding && E.walking()) see(me.x, me.z, 1.35); if (RANGER.on) see(RANGER.C.x, RANGER.C.z, 2.1); for (const n of E.npcs){ if (n === glenn || n.played || n.inWater || n.rb) continue; see(n.x, n.z, 1.15); } return best; }
   /** two carts can't be in one place */
-  function bump(){ const c = RANGER.C, dx = C.x - c.x, dz = C.z - c.z, d = hyp(dx, dz) || 1; if (d > 2.15) return; const nx = dx / d, nz = dz / d, p = 2.15 - d, on = RANGER.on, mine = on ? 0.5 : 1; if (cart.clear(C.x + nx * p * mine, C.z + nz * p * mine, 0.6)){ C.x += nx * p * mine; C.z += nz * p * mine; } if (on){ c.x -= nx * p * 0.5; c.z -= nz * p * 0.5; const v = (c.vx - C.vx) * nx + (c.vz - C.vz) * nz; if (v > 0.4){ c.vx -= nx * v * 0.8; c.vz -= nz * v * 0.8; C.vx += nx * v * 0.5; C.vz += nz * v * 0.5; sfx('thud', Math.min(1.6, 0.4 + v * 0.2)); if (T - bumpT > 5){ bumpT = T; kit.say(glenn.a, one(['Easy! She\'s an antique.', 'That\'s coming out of your allowance.', 'Hey now! Two hands on the wheel.', 'I used to write tickets for that.']), 2.6); } } } solidAt = '-'; } let bumpT = -99;
+  function bump(){ const c = RANGER.C, dx = C.x - c.x, dz = C.z - c.z, d = hyp(dx, dz) || 1; if (d > 2.15) return; const nx = dx / d, nz = dz / d, p = 2.15 - d, on = RANGER.on, mine = on ? 0.5 : 1; if (cart.clear(C.x + nx * p * mine, C.z + nz * p * mine, 0.6)){ C.x += nx * p * mine; C.z += nz * p * mine; } if (on){ if (RANGER.cart.clear(c.x - nx * p * 0.5, c.z - nz * p * 0.5, 0.75)){ c.x -= nx * p * 0.5; c.z -= nz * p * 0.5; } const v = (c.vx - C.vx) * nx + (c.vz - C.vz) * nz; if (v > 0.4){ c.vx -= nx * v * 0.8; c.vz -= nz * v * 0.8; C.vx += nx * v * 0.5; C.vz += nz * v * 0.5; sfx('thud', Math.min(1.6, 0.4 + v * 0.2)); if (T - bumpT > 5){ bumpT = T; kit.say(glenn.a, one(['Easy! She\'s an antique.', 'That\'s coming out of your allowance.', 'Hey now! Two hands on the wheel.', 'I used to write tickets for that.']), 2.6); } } } solidAt = '-'; } let bumpT = -99;
 
   // ---------------- Glenn's day: a list of small things, one after another ----------------
   const B = {steps: [], i: 0, t: 0, hold: 0, at: 'gate', passT: 18, plans: 0}; const S = {

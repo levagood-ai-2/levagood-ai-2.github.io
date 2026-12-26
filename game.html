@@ -47,7 +47,7 @@
     <i class="bolt"></i><i class="bolt"></i><i class="bolt"></i><i class="bolt"></i>
     <h2 id="rules-h">Pool rules</h2>
     <ol>
-      <li><b>Walk, don't run.</b> If a guard sees you running on the deck, it's fifteen seconds sitting next to the guard.</li>
+      <li><b>Walk, don't run.</b> Every time a guard catches you running on the deck, it's a whistle. Three whistles and you sit next to the guard for fifteen seconds.</li>
       <li><b>Dive in the diving well.</b> The middle pool is feet first. In the kids' pool, you walk in.</li>
       <li><b>Stay in your lane.</b> Nobody swims through the ropes. That's a whistle too.</li>
       <li><b>One at a time on the boards.</b> Three judges hold up a score for every jump, belly flops too.</li>
@@ -181,7 +181,7 @@
     <figure><img src="pool/game/timeout.webp" width="1280" height="720" alt="Em sitting on the pool deck next to a lifeguard, waiting out her fifteen seconds" loading="lazy" decoding="async"><figcaption>Fifteen seconds. It feels longer.</figcaption></figure>
     <div>
       <h3>The guards can see you</h3>
-      <p>Run on the deck, dive in the middle pool or swim through a lane rope, and you'll hear the whistle. Then you're sitting on the deck next to the guard until your time's up.</p>
+      <p>Run on the deck and you'll hear the whistle. You get three strikes, and on the third one you're sitting on the deck next to the guard until your time's up. Dive in the middle pool and you're sitting right then.</p>
       <p>Every so often somebody else gets tired out there. Keep an eye on the stands. The guard is in the water before most people look up.</p>
     </div>
   </div>
@@ -225,7 +225,7 @@
     <div class="ctl-pane" id="ctl-pad">
       <p class="pad-state" id="pad-state" role="status">Turn yours on and press any button. It lights up right here.</p>
       <div class="pad-wrap">
-        <ul class="pad-l"><li data-for="6"><b>L2</b>Pick a jump. In the cart, brake.</li><li data-for="4"><b>L1</b>Tap to wave. Hold it for the wheel: hugs, orders, the map.</li><li data-for="ls"><b>Left stick</b>A little to walk, all the way to jog. Click it to keep sprinting.</li><li data-for="12,13,14,15"><b>D-pad</b>Up is the map, down is the radio, left and right pick a jump.</li></ul>
+        <ul class="pad-l"><li data-for="6"><b>L2</b>Pick a jump. In the cart, brake. Keep holding and it backs up.</li><li data-for="4"><b>L1</b>Tap to wave. Hold it for the wheel: hugs, orders, the map.</li><li data-for="ls"><b>Left stick</b>A little to walk, all the way to jog. Click it to keep sprinting.</li><li data-for="12,13,14,15"><b>D-pad</b>Up is the map, down is the radio, left and right pick a jump.</li></ul>
         <svg id="pad" viewBox="0 0 520 330" role="img" aria-label="A game controller"></svg>
         <ul class="pad-r"><li data-for="7,5"><b>R2</b>Sprint. In the cart, gas. R1 slides.</li><li data-for="3"><b class="k3">Y</b>Hug somebody, pet a dog, throw a toy.</li><li data-for="2"><b class="k2">X</b>Talk, or start what's in front of you.</li><li data-for="0"><b class="k0">A</b>Jump. In a game, hit the ball.</li><li data-for="1"><b class="k1">B</b>Close, or go back. In the cart, honk. In the water, go under.</li><li data-for="rs"><b>Right stick</b>Look around.</li></ul>
       </div>
@@ -241,10 +241,11 @@
         <div><dt><kbd>F</kbd></dt><dd>Wave. Close to Em or Mel, it's a high five.</dd></div>
         <div><dt><kbd>Q</kbd></dt><dd>Hold it for the wheel: hugs, orders, the dogs, the radio.</dd></div>
         <div><dt><kbd>M</kbd></dt><dd>The park map.</dd></div>
+        <div><dt>In the cart</dt><dd><kbd>W</kbd> goes, <kbd>S</kbd> stops. Keep holding <kbd>S</kbd> and it backs up.</dd></div>
       </dl>
     </div>
     <div class="ctl-pane" id="ctl-touch" hidden>
-      <div class="phones"><img src="pool/game/phone.webp" width="780" height="1688" alt="The game on a phone, with a thumb stick on the left and Jump, Run and Wave on the right" loading="lazy" decoding="async"><div><p>Left thumb runs, right thumb looks. Jump, Run and Wave sit where your thumb already is, and a Talk button shows up when somebody's close. In deep water you get one for going under.</p><p>Hold Wave for the wheel. Tap the round map to go anywhere. It works standing up or on its side.</p></div></div>
+      <div class="phones"><img src="pool/game/phone.webp" width="780" height="1688" alt="The game on a phone, with a thumb stick on the left and Jump, Run and Wave on the right" loading="lazy" decoding="async"><div><p>Left thumb runs, right thumb looks. Jump, Run and Wave sit where your thumb already is, and a Talk button shows up when somebody's close. In deep water you get one for going under.</p><p>Hold Wave for the wheel. Tap the round map to go anywhere. It works standing up or on its side.</p><p>In the cart, the red button is the brake. Once you've stopped it turns into Reverse.</p></div></div>
     </div>
   </div>
 </section>
@@ -252,6 +253,9 @@
 <section class="deck news" aria-labelledby="news-h">
   <h2 class="paint" id="news-h">New at the park</h2>
   <ul>
+    <li><b>Three strikes.</b> Get caught running and it's a whistle. The third whistle is a time-out.</li>
+    <li><b>Lounge chairs.</b> Walk up to an open one and lie back. Ask Em, Mel, Yenny or leva and they'll come sit with you.</li>
+    <li><b>Reverse.</b> The Ranger Mobile backs up now, and it beeps like a golf cart the whole way.</li>
     <li><b>Ranger Glenn and Ranger Doc.</b> One knows the history. The other has the pictures.</li>
     <li><b>Ride along with Glenn.</b> He'll take you around the whole park and tell you what used to be here.</li>
     <li><b>Lifeguards on duty.</b> Whistles, time-outs and rescues.</li>
@@ -283,6 +287,6 @@
   </div>
 </footer>
 <script src="pool/game/game.js?v=2"></script>
-<script type="module" src="pool/game/gas.js?v=1"></script>
+<script type="module" src="pool/game/gas.js?v=2"></script>
 </body>
 </html>

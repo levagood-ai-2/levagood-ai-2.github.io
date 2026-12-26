@@ -19,7 +19,7 @@ export const FAMILY = ['gma', 'yen', 'em', 'mel', 'leva'];
 const SIDE = 0.12;      // half a step to one side, so they end up cheek to cheek, each looking past the other
 /** E: {me, player(), who(), npcs, byId, inPool(x, z), free(x, z), hearts(x, y, z, n), bubble(n, text, secs), done(id), sfx(name, v), camera(n)} */
 export function createHugs(E){
-  const L = [], spot = n => n ? [n.x, n.z] : [E.me.x, E.me.z], act = n => n ? n.a : E.player(), busy = n => !n || n.rb || n.played || n.a.dog;
+  const L = [], spot = n => n ? [n.x, n.z] : [E.me.x, E.me.z], act = n => n ? n.a : E.player(), busy = n => !n || n.rb || n.played || n.a.dog || n.lg;
   const seatOf = n => n.a.sitting && n.seat;
   function make(n, m){ const A = act(m), B = n.a, H = {n, m, t: 0, ph: Math.random() * 6, step: 0, from: null, rise: seatOf(n) ? 1 : 0, wasSeat: seatOf(n) ? n.seat : null}; n.rb = 'hug'; n.moving = false; n.nudge = null; B.gest = null; A.gest = null; if (m){ m.rb = 'hug'; m.moving = false; m.nudge = null; }
     if (H.wasSeat){ const s = H.wasSeat; B.sitting = false; B.set('idle'); H.up = [s.x + Math.sin(s.yaw) * 0.70, s.z + Math.cos(s.yaw) * 0.70]; H.yaw = s.yaw; }
