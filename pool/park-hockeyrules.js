@@ -16,12 +16,12 @@ export const PALS = {
   easy: {top: 4.5, acc: 7, react: 0.46, steal: 0.60, err: 0.160, range: 5.0, pass: 0.85, wind: 0.56, grab: 0.62, deke: 0.28, guard: 0.50},
   hard: {top: 5.5, acc: 8.5, react: 0.28, steal: 1.05, err: 0.105, range: 6.0, pass: 0.85, wind: 0.42, grab: 0.80, deke: 0.50, guard: 0.80},
   really: {top: 5.8, acc: 9.2, react: 0.22, steal: 1.40, err: 0.088, range: 7.2, pass: 0.88, wind: 0.36, grab: 0.90, deke: 0.70, guard: 0.92}};
-export const mkSkater = o => Object.assign({x: 0, z: 0, vx: 0, vz: 0, yaw: 0, team: 0, side: 1, top: 6.0, acc: 10, human: false, hold: null, charge: 0, cool: 0, stun: 0, poke: 0, shot: 0, think: 0, go: null, call: 0, sprint: false, ix: 0, iz: 0, dribble: Math.random() * 6, goals: 0, wild: 0}, o);
+export const mkSkater = o => Object.assign({x: 0, z: 0, vx: 0, vz: 0, yaw: 0, team: 0, side: 1, top: 6.0, acc: 10, human: false, hold: null, charge: 0, cool: 0, stun: 0, poke: 0, shot: 0, think: 0, go: null, call: 0, sprint: false, ix: 0, iz: 0, dribble: Math.random() * 6, goals: 0, wild: 0, reach: 1}, o);
 
 /** o: {players, to: goals to win, ball: a roller ball instead of a puck, rnd, emit} */
 export function hockeyRules(o){ const {hw, hl, rc, gz, gw, gh, gd} = RINK, P = o.players, rnd = o.rnd || Math.random, emit = o.emit || (() => {}), ball = !!o.ball, r = ball ? 0.045 : 0.05;
   const S = {P, to: o.to || 10, score: [0, 0], phase: 'drop', pause: 1.2, time: 0, acc: 0, has: -1, last: -1, prev: -1, from: 0, shot: null, puck: {x: 0, z: 0, y: 0, vx: 0, vz: 0, vy: 0, live: true}, ball, shots: [0, 0], winner: -1, starts: -1, slow: 1};
-  const dir = t => t === 0 ? 1 : -1, team = t => P.filter(p => p.team === t), blade = (p, far = 0) => { const f = [Math.sin(p.yaw), Math.cos(p.yaw)], s = -p.side; return [p.x + f[0] * (0.72 + far) + f[1] * 0.42 * s, p.z + f[1] * (0.72 + far) - f[0] * 0.42 * s]; };
+  const dir = t => t === 0 ? 1 : -1, team = t => P.filter(p => p.team === t), blade = (p, far = 0) => { const f = [Math.sin(p.yaw), Math.cos(p.yaw)], s = -p.side * 0.60 * p.reach, a = 0.72 * p.reach + far; return [p.x + f[0] * a + f[1] * s, p.z + f[1] * a - f[0] * s]; };      // out to the side they shoot from, and a little ahead (the same spot park-rinkmoves.js holds the stick)
   /** keep something round inside the boards. Hands back how hard it hit, and which way the boards faced */
   function boards(q, rad){ const ax = Math.abs(q.x), az = Math.abs(q.z), cx = hw - rc, cz = hl - rc; let nx = 0, nz = 0, d = 0; if (ax > cx && az > cz){ const dx = ax - cx, dz = az - cz, l = hyp(dx, dz); if (l > rc - rad){ d = l - (rc - rad); nx = dx / l * Math.sign(q.x); nz = dz / l * Math.sign(q.z); } } else if (ax > hw - rad){ d = ax - (hw - rad); nx = Math.sign(q.x); } else if (az > hl - rad){ d = az - (hl - rad); nz = Math.sign(q.z); } if (!d) return null; q.x -= nx * d; q.z -= nz * d; return [nx, nz]; }
   /** where each side stands when it starts */

@@ -4,7 +4,7 @@
 import * as THREE from 'three';
 import {roofWorld, roofRules, FOES, mkP, windUp, GY, R, cl, hyp} from './park-ballrules.js?v=2';
 import {NAMES, face} from './park-court.js?v=5';
-import {hairUp} from './park-gear.js?v=3';
+import {hairUp} from './park-gear.js?v=4';
 
 const LINES = {
   mel: {about: 'Lobs it up there and hopes.', mine: ['I got one!', 'Ha!', 'Did you see that?'], yours: ['Wait, really? Nice.', 'Good one!', 'No fair, that was good.'], fault: ['Oops. Too much roof.', 'I meant to do that.'], win: ['I won? I won!'], lose: ['Good game! Again?'], long: ['Keep it going!']},

@@ -75,7 +75,7 @@
     {id: 'allday', name: 'Swim All Day', desc: 'Swim thirty laps with one swimmer and earn the gold wristband.', pts: 60, icon: 'lane', park: true},
     {id: 'rings', name: 'Ring Diver', desc: 'Go under and get all six rings off the bottom.', pts: 25, icon: 'splash', park: true},
     {id: 'ranger', name: 'Park Ranger', desc: 'Finish a day as the park ranger in the Ranger Mobile.', pts: 40, icon: 'shield', park: true},
-    {id: 'historian', name: 'Local Historian', desc: 'Hear 20 true stories about Dearborn from Ranger Glenn or Ranger Doc.', pts: 40, icon: 'shades', park: true},
+    {id: 'historian', name: 'Local Historian', desc: 'Hear 20 true stories about Dearborn from Ranger Glenn.', pts: 40, icon: 'shades', park: true},
     {id: 'townquiz', name: 'Knows This Town', desc: "Get five of the rangers' Dearborn questions right.", pts: 25, icon: 'bulb', park: true},
     {id: 'keeper', name: 'Park Keeper', desc: 'Pick up ten pieces of trash.', pts: 25, icon: 'can', park: true},
     {id: 'hugs', name: 'Hug Champion', desc: 'Hug Grandma Sweetheart, Yenny and everybody else in the family.', pts: 25, icon: 'heart', park: true},

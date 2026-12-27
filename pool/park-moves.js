@@ -1,9 +1,9 @@
 // The things people do with their hands besides swim and play: hug, drive, ride along, skim, fix, write a ticket, pick something up.
 // Each one sets the body the way the park's other poses do (see toonTick), and says where the hands have to be. park-cast.js solves the arms from there.
 import {SPORT} from './park-sportmoves.js?v=1';
-import {RINKMOVES} from './park-rinkmoves.js?v=2';
+import {RINKMOVES} from './park-rinkmoves.js?v=3';
 import {TENNISMOVES} from './park-tennismoves.js?v=1';
-import {PLAYMOVES} from './park-playmoves.js?v=1';
+import {PLAYMOVES} from './park-playmoves.js?v=2';
 import {FIELDMOVES} from './park-fieldmoves.js?v=1';
 const S = Math.sin, C = Math.cos, ease = v => { v = Math.max(0, Math.min(1, v)); return v * v * (3 - 2 * v); };
 // where a hand goes: o is the thing it's on (or nothing, for a spot in the person's own frame), x y z in that thing's frame, pole is the elbow's side in the person's frame

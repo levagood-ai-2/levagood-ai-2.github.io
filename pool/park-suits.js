@@ -67,7 +67,7 @@ const FRAG = kind => `
     if (uAll < 0.5 && uDe.z > 0.0){ vec2 u = vec2(q.x * (q.z > -0.02 ? 1.0 : -1.0), y - uDe.y) / vec2(uDe.z, uDe.w); if (abs(u.x) < 1.0 && abs(u.y) < 1.0) col = mix(col, vec3(0.93), texture2D(tDecal, u * 0.5 + 0.5).a * step(low, 0.5)); }
     return m; }`;
 const PAINT = (kind, part) => `
-  { ${kind === 'K' ? 'zoneK = texture2D(tZone, vMapUv).rgb;' : ''} vec3 sc; float m = suit(sc); ${part === 'head' ? '' : `m = max(m, uSt > 0 && abs(vRest.x) < 0.27 * uSz ? cm.b : 0.0) * (uSt > 0 ? 1.0 : 0.0);`} float fold = mix(0.97, clamp(dot(sampledDiffuseColor.rgb, vec3(0.2126, 0.7152, 0.0722)) / 0.275, 0.42, 1.5), cm.b); diffuseColor.rgb = mix(diffuseColor.rgb, sc * fold, m); cm = mix(cm, vec3(0.30, 0.0, 1.0), m); }`;
+  { ${kind === 'K' ? 'zoneK = texture2D(tZone, vMapUv).rgb;' : ''} vec3 sc; float m = suit(sc)${kind === 'F' ? ', own = m' : ''}; ${part === 'head' ? /* a collar can come up the neck a little. It never gets as far as the ears or the hair */ `m *= 1.0 - smoothstep(1.440, 1.448, vRest.y / uSz);` : `m = max(m, uSt > 0 && abs(vRest.x) < 0.27 * uSz ? cm.b : 0.0) * (uSt > 0 ? 1.0 : 0.0);`} float fold = mix(0.97, clamp(dot(sampledDiffuseColor.rgb, vec3(0.2126, 0.7152, 0.0722)) / 0.275, 0.42, 1.5), cm.b); ${kind === 'F' ? /* the little bit of old strap that shows past the new suit takes its color and nothing brighter */ 'if (own < 0.5) fold = min(fold, 0.97);' : ''} diffuseColor.rgb = mix(diffuseColor.rgb, sc * fold, m); cm = mix(cm, vec3(0.30, 0.0, 1.0), m); }`;
 /** put a suit on a body's material. kind: K, F or M */
 export function suitPatch(sh, kind, U, part){ Object.assign(sh.uniforms, U);
   sh.vertexShader = sh.vertexShader.replace('#include <common>', VERT).replace('#include <begin_vertex>', PUFF(kind));

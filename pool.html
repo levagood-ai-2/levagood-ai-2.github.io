@@ -2,39 +2,34 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>The pool · levagood</title>
-<meta name="description" content="Levagood Pool in Dearborn, Michigan, from above. Where levagood started. Every room is where it really is.">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Levagood Pool, the game &middot; levagood</title>
+<meta name="description" content="It started as a pixel map of the pool in Dearborn, Michigan. Now it's a whole 3D park with eight games in it. Go off the high dive, get in a soccer game, or run the old map. Free, right in your browser.">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
-<meta name="theme-color" content="#ffffff">
+<meta name="theme-color" content="#071a26">
 <link rel="canonical" href="https://www.levagood.com/pool.html">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="levagood">
-<meta property="og:title" content="Levagood Pool, from above">
-<meta property="og:description" content="Dearborn, Michigan. The 50 meter pool, the diving well, the zero depth pool, and leva running the deck. Every room is where it really is.">
+<meta property="og:title" content="It started as a map">
+<meta property="og:description" content="Levagood Pool in Dearborn, Michigan: a pixel map in September, a 3D park with eight games in it now. Free, right in your browser.">
 <meta property="og:url" content="https://www.levagood.com/pool.html">
-<meta property="og:image" content="https://www.levagood.com/pool/share-pool.png">
+<meta property="og:image" content="https://www.levagood.com/pool/eras/share.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="The same view of Levagood Pool five times over, split up by lane ropes: a pixel map, a first try in 3D, a cartoon, and on up to the way it looks now">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600;800;900&family=Silkscreen&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700;800&family=Inter+Tight:wght@400;500;600;800;900&family=Nunito:wght@600;700;800;900&family=Silkscreen&display=swap" rel="stylesheet">
 <style>
+  /* the old map, its radio, its rooms and its pop-ups. The rest of the page is in pool/page/pool.css */
   :root{--black:#0A0A0A;--white:#fff;--grey:#5F5F66;--line:#E6E6EA;--pink:#FF2E88;--cyan:#00F0FF;--lil:#8C6BFF;
     --wpink:#FFD3E8;--mint:#D4FFF0;--lilac:#DCD6FF;--sky:#D3EEFF;--peach:#FFE4D1}
   *{box-sizing:border-box;margin:0;padding:0}
   html{scroll-behavior:smooth}
-  body{font-family:"Inter Tight",system-ui,sans-serif;color:var(--black);background:var(--white);font-size:18px;line-height:1.6;-webkit-font-smoothing:antialiased}
+  body{-webkit-font-smoothing:antialiased}
   a{color:inherit} a:focus-visible{outline:3px solid var(--black);outline-offset:4px}
-  .wrap{max-width:960px;margin:0 auto;padding:0 32px}
 
-  /* nav, same as the other pages */
-  nav{position:fixed;top:0;left:0;right:0;z-index:10;padding:22px 0;background:#fff;border-bottom:1px solid #E6E6EA}
-  nav .inner{max-width:1180px;margin:0 auto;padding:0 32px;display:flex;justify-content:space-between;align-items:center}
-  nav .logo{display:flex;align-items:baseline;gap:.12em;font-weight:900;letter-spacing:-.04em;font-size:22px;line-height:1;text-decoration:none;color:#0A0A0A}
-  .navheart{height:.78em;width:auto;overflow:visible;vertical-align:baseline}
-  nav a.back{font-size:14px;font-weight:500;color:#5F5F66;text-decoration:none} nav a.back:hover{color:#0A0A0A}
   /* the deck radio: power, a tuning dial, and the station readout */
   .radio{position:relative;display:flex;align-items:stretch;min-height:44px;background:#0A0A0A;border:2px solid #0A0A0A;box-shadow:4px 4px 0 var(--pink);pointer-events:auto}
   .radio button{font:inherit;border:0;margin:0;cursor:pointer;color:#fff;background:#0A0A0A}
@@ -91,24 +86,14 @@
   @media(max-width:1240px){.r-dial{display:none}}
   @media(max-width:920px){.r-vmeter{display:none} .r-lcd{min-width:0}}
   @media(max-width:700px){.r-lcd{padding:0 8px} .r-panel{position:fixed;top:72px;left:12px;right:12px;width:auto;max-height:calc(100vh - 84px);max-height:calc(100dvh - 84px);overflow-y:auto}}
-  @media(max-width:600px){nav .inner{padding:0 16px} nav a.back .bk-txt{display:none} nav a.back{font-size:18px}}
   @media(max-width:380px){.r-pw{display:none}}
   @media (prefers-reduced-motion:reduce){.r-needle{transition:none} .r-eq i,.radio[data-state] .r-led,.radio[data-state="waiting"] #r-call{animation:none}}
 
-  /* hero */
-  .hero{padding:150px 0 56px;position:relative;overflow:hidden}
-  .eyebrow{font-size:12px;font-weight:700;letter-spacing:.14em;color:var(--pink);margin-bottom:20px;text-transform:uppercase}
-  .hero h1{font-weight:900;letter-spacing:-.04em;line-height:1;font-size:clamp(44px,7vw,88px);margin-bottom:24px}
-  .hero .lead{font-size:clamp(17px,1.8vw,22px);color:var(--grey);max-width:54ch;font-weight:500;line-height:1.5}
-
   /* the park: the page's own wash behind the map */
-  .park{position:relative;padding:32px 0 48px;overflow:hidden;overflow:clip;
-    background:radial-gradient(60% 80% at 20% 10%,var(--wpink) 0%,transparent 60%),radial-gradient(50% 70% at 80% 20%,var(--lilac) 0%,transparent 60%),
-      radial-gradient(60% 60% at 70% 80%,var(--mint) 0%,transparent 60%),radial-gradient(50% 60% at 15% 85%,var(--sky) 0%,transparent 60%),
-      radial-gradient(40% 40% at 50% 50%,var(--peach) 0%,transparent 70%),#F4F1FA}
+  .park{position:relative;padding:0 0 clamp(56px,7vw,100px);overflow:hidden;overflow:clip}
   .park-wrap{position:relative;width:100%;max-width:1440px;margin:0 auto;overflow-x:auto;overflow-y:hidden;-webkit-overflow-scrolling:touch;scrollbar-width:thin}
   .sizer{position:relative;width:calc(1440px * var(--s,1));height:calc(840px * var(--s,1))}
-  .swipe-hint{display:none;max-width:960px;margin:0 auto 10px;padding:0 20px;font-size:13px;font-weight:500;color:var(--grey)}
+  .swipe-hint{display:none;max-width:960px;margin:0 auto 12px;padding:0 20px;font-size:15px;color:#cfc8ee}
   @media(max-width:700px){.swipe-hint{display:block}}
   .stage{position:absolute;left:0;top:0;width:1440px;height:840px;transform-origin:0 0;transform:scale(var(--s,1))}
   .stage canvas{position:absolute;left:0;top:0;width:1440px;height:840px;image-rendering:pixelated;image-rendering:crisp-edges}
@@ -118,9 +103,6 @@
   .stage canvas#lights{mix-blend-mode:screen}
   .park[data-time="dusk"] #dark{background:#ff9fbd;opacity:.42}
   .park[data-time="night"] #dark{background:transparent;opacity:1}
-  .park[data-time="night"]{background:radial-gradient(60% 80% at 20% 10%,#2a2f6b 0%,transparent 60%),radial-gradient(50% 70% at 80% 20%,#3a2a66 0%,transparent 60%),#10142e}
-  .park[data-time="night"] .park-note,.park[data-time="night"] .park-links{color:#c9cde6}
-  .park[data-time="dusk"]{background:radial-gradient(60% 80% at 20% 10%,#ffc2d6 0%,transparent 60%),radial-gradient(50% 70% at 80% 20%,#c9b8ff 0%,transparent 60%),#f1dfee}
 
   /* room chips: white map labels with hard black type */
 
@@ -181,21 +163,9 @@
   .entrance-foot p{font-size:13px;color:#9a9aa3;margin:0}
   .entrance-home{font-family:Silkscreen,monospace;font-size:12px;letter-spacing:.08em;color:#0A0A0A;background:#fff;border:2px solid #fff;padding:8px 12px;text-decoration:none}
   .entrance-home:hover{background:var(--pink);border-color:var(--pink);color:#fff}
-  .park-note{max-width:960px;margin:28px auto 0;padding:0 32px;font-size:15px;color:var(--grey)}
-  .park-links{list-style:none;max-width:960px;margin:12px auto 0;padding:0 32px;display:flex;flex-wrap:wrap;gap:8px 20px;font-size:15px;font-weight:500}
-  .park-links a{text-decoration:underline;text-underline-offset:3px} .park-links a:hover{color:var(--pink)}
-
-  /* footer, same as the other pages */
-  footer{background:#0A0A0A;color:#fff;padding:64px 0 0}
-  .footer-inner{display:grid;grid-template-columns:1fr 2fr;gap:64px;padding-bottom:48px;border-bottom:1px solid #1E1E1E;max-width:1180px;margin:0 auto;padding-left:32px;padding-right:32px}
-  .footer-logo{font-weight:900;letter-spacing:-.04em;font-size:22px;text-decoration:none;color:#fff;display:inline-flex;align-items:baseline;gap:.12em} .footer-logo .navheart{height:.8em;width:auto;overflow:visible}
-  .footer-tagline{margin-top:12px;font-size:14px;color:#5F5F66;line-height:1.6;max-width:22ch}
-  .footer-links{display:grid;grid-template-columns:repeat(3,1fr);gap:32px}
-  .footer-col{display:flex;flex-direction:column;gap:10px}
-  .footer-col-head{font-size:11px;font-weight:700;letter-spacing:.12em;color:#5F5F66;text-transform:uppercase;margin-bottom:6px}
-  .footer-col a{font-size:14px;color:rgba(255,255,255,.55);text-decoration:none} .footer-col a:hover{color:#fff}
-  .footer-bottom{padding:20px 0;font-size:13px;color:#3A3A3A} .footer-bottom .wrap{max-width:1180px;margin:0 auto;padding:0 32px}
-  @media(max-width:720px){.hero{padding:120px 0 40px} .footer-inner{grid-template-columns:1fr;gap:32px} .footer-links{grid-template-columns:1fr 1fr}}
+  .park-note{max-width:1440px;margin:26px auto 0;padding:0 var(--g);font-size:17px;line-height:1.5;color:#cfc8ee}.park-note>span{display:block;max-width:58em}
+  .park-links{list-style:none;max-width:1440px;margin:12px auto 0;padding:0 var(--g);display:flex;flex-wrap:wrap;gap:2px 26px;font:700 20px/1 var(--disp)}
+  .park-links a{display:inline-block;padding:10px 0;color:#fff;text-decoration:none} .park-links a:hover{color:#ff96c8}
 
   /* speech bubbles over the map, sized against the stage scale like the room labels */
   .bubbles{position:absolute;left:0;top:0;width:1440px;height:840px;pointer-events:none;z-index:4}
@@ -207,59 +177,8 @@
   .bub::after{content:"";position:absolute;left:50%;bottom:-7px;width:10px;height:10px;background:#fff;border-right:2px solid #0A0A0A;border-bottom:2px solid #0A0A0A;transform:translateX(-50%) rotate(45deg)}
   .bub-leva{--who:#FF2E88} .bub-ari{--who:#b4501f} .bub-m{--who:#26358c} .bub-mel{--who:#16876a} .bub-yenny{--who:#8a5a2b} .bub-gma{--who:#5b7fbf}
 
-  /* the board under the map */
-  .deck{padding:72px 0 88px;background:#fff}
-  .deck-wrap{max-width:1180px;margin:0 auto;padding:0 32px}
-  .deck-head{max-width:720px;margin-bottom:40px}
-  .deck-head h2{font-weight:900;letter-spacing:-.04em;line-height:1.02;font-size:clamp(32px,4.4vw,52px);margin-bottom:16px;text-wrap:balance}
-  .deck-lead{font-size:18px;color:var(--grey);font-weight:500;line-height:1.55;max-width:60ch}
-  .deck-grid{display:grid;grid-template-columns:minmax(0,340px) minmax(0,1fr);gap:28px;align-items:start}
-  .panel{background:#fff;border:2px solid #0A0A0A;box-shadow:5px 5px 0 #0A0A0A;padding:20px 20px 22px;min-width:0}
-  .panel h3,.who h3{font-family:Silkscreen,"Press Start 2P",monospace;font-weight:400;font-size:12px;letter-spacing:.1em;text-transform:uppercase;margin-bottom:16px}
-  .water .reading{margin-bottom:18px}
-  .rtop{display:flex;justify-content:space-between;align-items:baseline;gap:12px}
-  .lbl{font-size:14px;font-weight:600;color:var(--grey)}
-  .val{font-weight:900;font-size:38px;letter-spacing:-.03em;line-height:1;font-variant-numeric:tabular-nums}
-  .val small{font-size:14px;font-weight:600;color:var(--grey);margin-left:4px;letter-spacing:0}
-  .gauge{position:relative;height:12px;margin:10px 0 6px;background:#EFEDF4;border:2px solid #0A0A0A}
-  .gauge::before{content:"";position:absolute;top:0;bottom:0;left:var(--ok-l,30%);right:var(--ok-r,30%);background:var(--mint);border-left:2px solid #0A0A0A;border-right:2px solid #0A0A0A}
-  .gauge i{position:absolute;top:-6px;bottom:-6px;left:var(--v,50%);width:4px;margin-left:-2px;background:#0A0A0A;transition:left .6s}
-  .gauge.off i{background:var(--pink)} .gauge.none i{display:none}
-  .scale{display:flex;justify-content:space-between;gap:8px;font-size:12px;color:var(--grey);font-variant-numeric:tabular-nums}
-  .tested{font-size:14px;color:var(--grey);margin:4px 0 16px;line-height:1.45}
-  .leaves{display:flex;justify-content:space-between;align-items:baseline;padding:12px 0;border-top:2px solid #0A0A0A;border-bottom:2px solid #0A0A0A;margin-bottom:14px}
-  .leaves .val{font-size:26px}
-  .today{font-size:14px;line-height:1.5;color:#2a2a30} .today b{display:block;font-family:Silkscreen,monospace;font-weight:400;font-size:10px;letter-spacing:.1em;text-transform:uppercase;color:var(--grey);margin-bottom:4px}
-  .cast{grid-column:1 / -1;list-style:none;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:20px}
-  .who{display:grid;grid-template-columns:80px minmax(0,1fr);grid-template-areas:"face head" "body body";gap:14px;align-content:start;background:#fff;border:2px solid #0A0A0A;box-shadow:5px 5px 0 #0A0A0A;padding:16px;min-width:0}
-  .who .face{grid-area:face;width:80px;height:80px;border:2px solid #0A0A0A;background:url(pool/faces.png) calc(var(--i) * -81.6667px) 0/325px 80px no-repeat;image-rendering:pixelated;image-rendering:crisp-edges}
-  .who-leva .face{background-color:var(--sky)} .who-ari .face{background-color:var(--peach)} .who-m .face{background-color:var(--wpink)} .who-mel .face{background-color:var(--lilac)}
-  .who-yenny .face{background:var(--mint) url(pool/yenny_face.png) 0 0/100% 100% no-repeat}
-  .lchat-tface.yface,.lchat-mface.yface{background-image:url(pool/yenny_face.png);background-size:100% 100%;background-position:0 0}
-  .who-gma .face{background:var(--sky) url(pool/gma_face.png) 0 0/100% 100% no-repeat}
-  .lchat-tface.gface,.lchat-mface.gface{background-image:url(pool/gma_face.png);background-size:100% 100%;background-position:0 0}
-  .who-head{grid-area:head;min-width:0;align-self:center}
-  .who-body{grid-area:body;min-width:0;border-top:2px solid #0A0A0A;padding-top:12px}
-  .who h3{font-family:"Inter Tight",system-ui,sans-serif;font-weight:900;font-size:24px;letter-spacing:-.03em;text-transform:none;margin:0 0 4px;line-height:1}
-  .role{font-size:13px;color:var(--grey);line-height:1.4}
-  .now{font-size:15px;font-weight:700;line-height:1.35;margin-bottom:8px;text-wrap:pretty}
-  .now::before{content:"Now";display:block;font-family:Silkscreen,monospace;font-weight:400;font-size:10px;letter-spacing:.1em;text-transform:uppercase;color:var(--pink);margin-bottom:4px}
-  .knows{font-size:13px;color:#3d3d44;line-height:1.45;text-wrap:pretty}
-  .who .talk{margin-top:12px;font:800 13px/1 "Inter Tight",system-ui,sans-serif;padding:9px 12px;border:2px solid #0A0A0A;background:#fff;color:#0A0A0A;cursor:pointer;box-shadow:3px 3px 0 var(--pink);transition:transform .12s,box-shadow .12s}
-  .who .talk:hover{transform:translate(-1px,-1px);box-shadow:4px 4px 0 var(--pink)}
-  .who .talk:focus-visible{outline:3px solid var(--cyan);outline-offset:2px}
-  .cast-spot{border-radius:8px}
-  .cast-spot.quiet .tip{opacity:0 !important;visibility:hidden !important}
-  .log-list{list-style:none;display:flex;flex-direction:column;gap:12px;max-height:520px;overflow-y:auto}
-  .log-list li{font-size:14px;line-height:1.45;padding:2px 0 2px 12px;border-left:4px solid var(--line)}
-  .log-list li.w-leva{border-left-color:var(--pink)} .log-list li.w-ari{border-left-color:#c65a28} .log-list li.w-m{border-left-color:#26358c} .log-list li.w-mel{border-left-color:#3fbf93} .log-list li.w-yenny{border-left-color:#8a5a2b} .log-list li.w-gma{border-left-color:#5b7fbf}
-  .log-list time{display:block;font-family:Silkscreen,monospace;font-size:10px;letter-spacing:.06em;color:var(--grey);margin-bottom:2px;font-variant-numeric:tabular-nums}
-  .log-list .empty{color:var(--grey)}
-  @media(max-width:1100px){.cast{grid-template-columns:repeat(2,minmax(0,1fr))}}
-  @media(max-width:720px){.deck{padding:48px 0 64px} .deck-wrap{padding:0 16px} .deck-grid{grid-template-columns:minmax(0,1fr)} .cast{grid-template-columns:minmax(0,1fr)}}
-
   /* live Dearborn weather: warnings above the map, conditions on the board */
-  .wx-alert{max-width:1180px;margin:0 auto 18px;padding:14px 18px;display:flex;flex-wrap:wrap;align-items:baseline;gap:6px 14px;border:3px solid #0A0A0A;box-shadow:5px 5px 0 #0A0A0A;background:#fff;font-size:15px;line-height:1.45}
+  .wx-alert{color:#0A0A0A;max-width:1180px;margin:0 auto 18px;padding:14px 18px;display:flex;flex-wrap:wrap;align-items:baseline;gap:6px 14px;border:3px solid #0A0A0A;box-shadow:5px 5px 0 #0A0A0A;background:#fff;font-size:15px;line-height:1.45}
   .wx-alert[hidden]{display:none}
   .wx-alert strong{font-family:Silkscreen,"Press Start 2P",monospace;font-weight:400;font-size:13px;letter-spacing:.06em;text-transform:uppercase}
   .wx-alert span{flex:1 1 320px;min-width:0}
@@ -268,12 +187,6 @@
   .wx-alert.watch{background:#FFF0DC;border-color:#B35C00;box-shadow:5px 5px 0 #B35C00} .wx-alert.watch strong{color:#8A4600}
   .wx-alert.advisory{background:#FFF9D6}
   @media(max-width:720px){.wx-alert{margin:0 16px 14px}}
-  .wx{padding-bottom:16px;margin-bottom:18px;border-bottom:2px solid #0A0A0A}
-  .wx .lbl{color:#0A0A0A;font-weight:700;font-size:15px;line-height:1.35;min-width:0}
-  .wx-pool{font-size:14px;font-weight:600;line-height:1.4;margin-top:10px;color:#2a2a30}
-  .wx-pool.bad{color:#B00020}
-  .wx-src{font-size:12px;color:var(--grey);margin-top:6px;line-height:1.4}
-
   /* the game: a scoreboard over the map, pop-ups when you earn something, and your crew card */
   .scorebar-row{max-width:1440px;margin:0 auto 12px;padding:0 24px;display:flex;justify-content:flex-end;align-items:stretch;flex-wrap:wrap;gap:10px 16px}
   .scorebar{display:inline-flex;align-items:stretch;padding:0;background:#0A0A0A;border:2px solid #0A0A0A;box-shadow:4px 4px 0 var(--pink);cursor:pointer;font:inherit;color:#fff;transition:transform .12s,box-shadow .12s}
@@ -287,20 +200,15 @@
   .sb-go{display:flex;align-items:center;padding:0 12px;border-left:2px solid #2a2a33;font-family:Silkscreen,monospace;font-size:10px;letter-spacing:.1em;text-transform:uppercase;color:#fff;white-space:nowrap}
   @keyframes sbbump{0%{color:#FFD23A}100%{color:#00F0FF}}
   /* on a laptop the map is taller than the window, so the scoreboard rides along under the nav while you play */
-  @media(min-width:701px){.scorebar-row{position:sticky;top:78px;z-index:9;pointer-events:none} .scorebar,.fullbtn{pointer-events:auto}}
+  @media(min-width:701px){.scorebar-row{position:sticky;top:72px;z-index:9;pointer-events:none} .scorebar,.fullbtn{pointer-events:auto}}
   /* full screen: the whole park fills the browser, scaled to fit */
   .fullbtn{display:inline-flex;align-items:center;gap:8px;padding:0 14px;min-height:44px;background:#0A0A0A;color:#fff;border:2px solid #0A0A0A;box-shadow:4px 4px 0 var(--pink);font:700 13px/1 "Inter Tight",system-ui,sans-serif;cursor:pointer}
   .fullbtn:hover{background:var(--pink);border-color:var(--pink)} .fullbtn:focus-visible{outline:3px solid var(--cyan);outline-offset:2px}
   .fullbtn.go3d{text-decoration:none;background:var(--pink);border-color:#0A0A0A;box-shadow:4px 4px 0 #0A0A0A} .fullbtn.go3d:hover{background:#0A0A0A;border-color:#0A0A0A}
   .fullbtn.go3d b{font-family:Silkscreen,monospace;font-weight:400;font-size:13px;letter-spacing:.06em}
-  .hero-go{display:flex;flex-wrap:wrap;gap:12px;margin-top:28px}
-  .hero-go a{display:inline-block;padding:13px 20px;border:2px solid #0A0A0A;font-weight:800;font-size:16px;text-decoration:none;color:#0A0A0A;background:#fff;box-shadow:3px 3px 0 #0A0A0A;transition:transform .12s,box-shadow .12s}
-  .hero-go a.pink{background:var(--pink);color:#fff}
-  .hero-go a:hover{transform:translate(-1px,-1px);box-shadow:4px 4px 0 #0A0A0A} .hero-go a:active{transform:translate(2px,2px);box-shadow:1px 1px 0 #0A0A0A} .hero-go a:focus-visible{outline:3px solid var(--cyan);outline-offset:3px}
   #map{scroll-margin-top:70px}
   .rb-row a.rb-3d{font-family:Silkscreen,monospace;font-size:12px;letter-spacing:.06em;color:#0A0A0A;background:var(--cyan);border:2px solid var(--cyan);padding:10px 12px;min-height:44px;display:inline-flex;align-items:center;text-decoration:none}
   .rb-row a.rb-3d:hover,.rb-row a.rb-3d:focus-visible{background:#fff;border-color:#fff;outline:0}
-  .badge.from-park b::after{content:"3D park";margin-left:8px;padding:2px 5px;font-family:Silkscreen,monospace;font-weight:400;font-size:9px;letter-spacing:.06em;color:#fff;background:#0A0A0A;vertical-align:middle;white-space:nowrap}
   .fb-ic{width:12px;height:12px;flex:none;background:linear-gradient(#fff,#fff) 0 0/5px 2px,linear-gradient(#fff,#fff) 0 0/2px 5px,linear-gradient(#fff,#fff) 100% 0/5px 2px,linear-gradient(#fff,#fff) 100% 0/2px 5px,linear-gradient(#fff,#fff) 0 100%/5px 2px,linear-gradient(#fff,#fff) 0 100%/2px 5px,linear-gradient(#fff,#fff) 100% 100%/5px 2px,linear-gradient(#fff,#fff) 100% 100%/2px 5px;background-repeat:no-repeat}
   .park.full{position:fixed;inset:0;z-index:35;padding:0;display:block;overflow:hidden;background:#5a9a4a}
   .park.full .swipe-hint,.park.full .park-note,.park.full .park-links,.park.full .gate-band{display:none}
@@ -325,65 +233,7 @@
   @keyframes toastin{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
   @media(max-width:560px){.toasts{left:50%;transform:translateX(-50%);bottom:auto;top:76px;align-items:center;gap:8px} .toast{min-width:0;gap:10px;padding:7px 12px 7px 7px} .toast .px-icon{width:32px;height:32px} .t-name{font-size:14px} .t-pts{font-size:13px}}
   .px-icon{image-rendering:pixelated;image-rendering:crisp-edges}
-  .crew{padding:72px 0 8px;background:#fff}
-  .crew-wrap{max-width:1180px;margin:0 auto;padding:0 32px}
-  .crew-head{max-width:720px;margin-bottom:32px}
-  .crew-head h2{font-weight:900;letter-spacing:-.04em;line-height:1.02;font-size:clamp(32px,4.4vw,52px);margin-bottom:16px;text-wrap:balance}
-  .crew-lead{font-size:18px;color:var(--grey);font-weight:500;line-height:1.55;max-width:62ch}
-  .crew-grid{display:grid;grid-template-columns:minmax(0,340px) minmax(0,1fr);grid-template-areas:"lvl order" "lvl towel" "park park" "badges badges";gap:28px;align-items:start}
-  .crew-rank{grid-area:lvl} .crew-order{grid-area:order} .crew-towel{grid-area:towel} .crew-badges{grid-area:badges} .crew-park{grid-area:park}
-  .park3d-row{display:flex;align-items:center;gap:20px;flex-wrap:wrap} .park3d-row p{flex:1 1 320px;font-size:15px;line-height:1.5;color:#2a2a30}
-  .park3d-go{flex:none;display:inline-block;padding:13px 20px;background:var(--pink);color:#fff;border:2px solid #0A0A0A;box-shadow:3px 3px 0 #0A0A0A;font-weight:800;font-size:16px;text-decoration:none;transition:transform .12s,box-shadow .12s}
-  .park3d-go:hover{transform:translate(-1px,-1px);box-shadow:4px 4px 0 #0A0A0A} .park3d-go:active{transform:translate(2px,2px);box-shadow:1px 1px 0 #0A0A0A} .park3d-go:focus-visible{outline:3px solid var(--cyan);outline-offset:3px}
-  .rank-top{display:flex;align-items:center;gap:14px;margin-bottom:14px}
-  .rank-top .px-icon{width:60px;height:60px;flex:none}
-  .rank-top b{display:block;font-weight:900;font-size:28px;letter-spacing:-.03em;line-height:1.05}
-  .rank-top span{display:block;font-family:Silkscreen,monospace;font-size:12px;letter-spacing:.06em;color:var(--grey);margin-top:6px}
-  .rank-bar{position:relative;height:14px;background:#EFEDF4;border:2px solid #0A0A0A}
-  .rank-bar i{position:absolute;left:0;top:0;bottom:0;width:var(--v,0%);background:var(--pink);transition:width .6s}
-  .rank-next{font-size:14px;color:#2a2a30;margin:8px 0 16px}
-  .ladder{list-style:none;display:flex;flex-direction:column;gap:6px;border-top:2px solid #0A0A0A;padding-top:14px}
-  .ladder li{display:grid;grid-template-columns:24px minmax(0,1fr) auto;align-items:center;gap:10px;font-size:14px;color:#9a9aa2}
-  .ladder .px-icon{width:24px;height:24px;filter:grayscale(1);opacity:.4}
-  .ladder li.team-row{margin-top:4px;padding-top:8px;border-top:2px dashed #d9d9e0}
-  .tryout{margin:0 0 16px} .tryout[hidden]{display:none}
-  .tryout h4{font-family:Silkscreen,monospace;font-weight:400;font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:var(--pink);margin-bottom:8px}
-  .tryout .jobs{margin-bottom:0;gap:8px} .tryout .jobs li{font-size:14px;padding:10px;grid-template-columns:20px minmax(0,1fr) auto;gap:10px} .tryout .jobs .box{width:20px;height:20px}
-  .towel-row{display:flex;gap:16px;align-items:center}
-  .towel-cv{flex:none;width:48px;height:64px;padding:8px;box-sizing:content-box;background:#EFEDF4;border:2px solid #0A0A0A;image-rendering:pixelated;image-rendering:crisp-edges}
-  .towel-text{font-size:15px;line-height:1.5;color:#2a2a30} .towel-note{font-size:13px;line-height:1.45;color:var(--grey);margin-top:4px} .towel-note:empty{display:none}
-  .swatches{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px} .swatches[hidden]{display:none}
-  .swatch{width:36px;height:36px;padding:0;background:var(--c);border:2px solid #0A0A0A;box-shadow:inset 0 0 0 3px #fff;cursor:pointer}
-  .swatch[aria-pressed="true"]{outline:3px solid #0A0A0A;outline-offset:2px}
-  .swatch:disabled{cursor:not-allowed;opacity:.3}
-  .swatch:focus-visible{outline:3px solid var(--cyan);outline-offset:2px}
-  .ladder li span{font-family:Silkscreen,monospace;font-size:10px;letter-spacing:.06em}
-  .ladder li.past,.ladder li.at{color:#0A0A0A} .ladder li.past .px-icon,.ladder li.at .px-icon{filter:none;opacity:1}
-  .ladder li.at b{color:var(--pink)}
-  .jobs{list-style:none;display:flex;flex-direction:column;gap:10px;margin-bottom:14px}
-  .jobs li{display:grid;grid-template-columns:22px minmax(0,1fr) auto;gap:12px;align-items:start;font-size:16px;font-weight:600;line-height:1.35;padding:12px;border:2px solid #0A0A0A;background:#fff}
-  .jobs li.wait{display:block;color:var(--grey);border-style:dashed}
-  .jobs .box{width:22px;height:22px;border:2px solid #0A0A0A;background:#fff;margin-top:1px}
-  .jobs li.done{background:var(--mint)} .jobs li.done .box{background:#0A0A0A;box-shadow:inset 0 0 0 3px var(--mint)} .jobs li.done .jt{text-decoration:line-through;text-decoration-thickness:2px}
-  .jobs em{font-style:normal;font-family:Silkscreen,monospace;font-size:11px;letter-spacing:.04em;color:var(--pink);white-space:nowrap}
-  .jobs b{font-family:Silkscreen,monospace;font-weight:400;font-size:12px;color:var(--grey);white-space:nowrap;margin-top:3px}
-  .streak{font-size:14px;color:#2a2a30;line-height:1.5}
-  .how{margin-top:16px;padding-top:14px;border-top:2px solid #0A0A0A;font-size:14px;line-height:1.55;color:#2a2a30}
-  .how b{font-family:Silkscreen,monospace;font-weight:400;font-size:10px;letter-spacing:.1em;text-transform:uppercase;display:block;color:var(--grey);margin-bottom:6px}
-  .badges-head{display:flex;justify-content:space-between;align-items:baseline;gap:12px}
-  .badges-head span{font-family:Silkscreen,monospace;font-size:12px;letter-spacing:.06em;color:var(--grey)}
-  .badges{list-style:none;display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:12px}
-  .badge{display:grid;grid-template-columns:44px minmax(0,1fr) auto;gap:12px;align-items:center;padding:10px 12px 10px 10px;border:2px solid #0A0A0A;background:#fff}
-  .badge .px-icon{width:44px;height:44px}
-  .badge b{display:block;font-weight:800;font-size:14px;line-height:1.2}
-  .badge div span{display:block;font-size:12.5px;color:var(--grey);line-height:1.35;margin-top:3px}
-  .badge .b-pts{font-style:normal;font-family:Silkscreen,monospace;font-size:11px;color:var(--grey);align-self:start;margin-top:2px}
-  .badge.locked{border-style:dashed;border-color:#b9b9c2;background:#FBFAFD}
-  .badge.locked .px-icon{filter:grayscale(1);opacity:.3}
-  .badge.locked b{color:#5f5f66}
-  .badge.new{box-shadow:4px 4px 0 var(--pink)}
-  @media(max-width:720px){.crew{padding:48px 0 0} .crew-wrap{padding:0 16px} .crew-grid{grid-template-columns:minmax(0,1fr);grid-template-areas:"lvl" "order" "towel" "park" "badges"} .badges{grid-template-columns:minmax(0,1fr)}}
-  @media (prefers-reduced-motion:reduce){.toast{animation:none} .toast.bye{transition:none} .sb-cell b.bump{animation:none} .rank-bar i{transition:none} .scorebar{transition:none}}
+  @media (prefers-reduced-motion:reduce){.toast{animation:none} .toast.bye{transition:none} .sb-cell b.bump{animation:none} .scorebar{transition:none}}
 
   /* the chat box */
   .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
@@ -447,26 +297,76 @@
   @media (prefers-reduced-motion:reduce){.lchat.thinking .lchat-heart svg,.lchat-beat.beating svg{animation:none} .gauge i{transition:none} .lchat-open{transition:none}}
 .skip{position:absolute;left:12px;top:-60px;z-index:1000;padding:10px 14px;background:#0A0A0A;color:#fff;font-weight:700;text-decoration:none;border-radius:8px;transition:top .15s}.skip:focus{top:12px;outline:3px solid #00F0FF;outline-offset:2px}
 </style>
+<link rel="stylesheet" href="pool/page/pool.css?v=1">
+<link rel="preload" as="image" href="pool/eras/1.webp" media="(min-aspect-ratio: 4/5)">
+<link rel="stylesheet" href="pool/foot/foot.css?v=1">
 </head>
 <body>
-<a class="skip" href="#top">Skip to the page</a>
+<a class="skip" href="#menu">Skip to what you can play</a>
 
-<nav>
-  <div class="inner">
-    <a class="logo" href="index.html">leva <svg class="navheart" viewBox="0 0 114 108" shape-rendering="crispEdges" aria-hidden="true"><rect x="12" y="0" width="6" height="6" fill="#FF2E88"/><rect x="18" y="0" width="6" height="6" fill="#FF2E88"/><rect x="24" y="0" width="6" height="6" fill="#FF2E88"/><rect x="30" y="0" width="6" height="6" fill="#FF2E88"/><rect x="36" y="0" width="6" height="6" fill="#FF2E88"/><rect x="42" y="0" width="6" height="6" fill="#FF2E88"/><rect x="60" y="0" width="6" height="6" fill="#FF2E88"/><rect x="66" y="0" width="6" height="6" fill="#FF2E88"/><rect x="72" y="0" width="6" height="6" fill="#FF2E88"/><rect x="78" y="0" width="6" height="6" fill="#FF2E88"/><rect x="84" y="0" width="6" height="6" fill="#FF2E88"/><rect x="90" y="0" width="6" height="6" fill="#FF2E88"/><rect x="6" y="6" width="6" height="6" fill="#FF2E88"/><rect x="12" y="6" width="6" height="6" fill="#FF2E88"/><rect x="18" y="6" width="6" height="6" fill="#FF2E88"/><rect x="24" y="6" width="6" height="6" fill="#FF2E88"/><rect x="30" y="6" width="6" height="6" fill="#FF2E88"/><rect x="36" y="6" width="6" height="6" fill="#FF2E88"/><rect x="42" y="6" width="6" height="6" fill="#FF2E88"/><rect x="48" y="6" width="6" height="6" fill="#FF2E88"/><rect x="54" y="6" width="6" height="6" fill="#FF2E88"/><rect x="60" y="6" width="6" height="6" fill="#FF2E88"/><rect x="66" y="6" width="6" height="6" fill="#FF2E88"/><rect x="72" y="6" width="6" height="6" fill="#FF2E88"/><rect x="78" y="6" width="6" height="6" fill="#FF2E88"/><rect x="84" y="6" width="6" height="6" fill="#FF2E88"/><rect x="90" y="6" width="6" height="6" fill="#FF2E88"/><rect x="96" y="6" width="6" height="6" fill="#FF2E88"/><rect x="6" y="12" width="6" height="6" fill="#FF2E88"/><rect x="12" y="12" width="6" height="6" fill="#FF96C8"/><rect x="18" y="12" width="6" height="6" fill="#FF96C8"/><rect x="24" y="12" width="6" height="6" fill="#FF96C8"/><rect x="30" y="12" width="6" height="6" fill="#FF96C8"/><rect x="36" y="12" width="6" height="6" fill="#FF2E88"/><rect x="42" y="12" width="6" height="6" fill="#FF2E88"/><rect x="48" y="12" width="6" height="6" fill="#FF2E88"/><rect x="54" y="12" width="6" height="6" fill="#FF2E88"/><rect x="60" y="12" width="6" height="6" fill="#FF2E88"/><rect x="66" y="12" width="6" height="6" fill="#FF2E88"/><rect x="72" y="12" width="6" height="6" fill="#FF2E88"/><rect x="78" y="12" width="6" height="6" fill="#FF2E88"/><rect x="84" y="12" width="6" height="6" fill="#FF2E88"/><rect x="90" y="12" width="6" height="6" fill="#FF2E88"/><rect x="96" y="12" width="6" height="6" fill="#FF2E88"/><rect x="0" y="18" width="6" height="6" fill="#FF2E88"/><rect x="6" y="18" width="6" height="6" fill="#FF2E88"/><rect x="12" y="18" width="6" height="6" fill="#FF96C8"/><rect x="18" y="18" width="6" height="6" fill="#FF96C8"/><rect x="24" y="18" width="6" height="6" fill="#FF96C8"/><rect x="30" y="18" width="6" height="6" fill="#FF96C8"/><rect x="36" y="18" width="6" height="6" fill="#FF2E88"/><rect x="42" y="18" width="6" height="6" fill="#FF2E88"/><rect x="48" y="18" width="6" height="6" fill="#FF2E88"/><rect x="54" y="18" width="6" height="6" fill="#FF2E88"/><rect x="60" y="18" width="6" height="6" fill="#FF2E88"/><rect x="66" y="18" width="6" height="6" fill="#FF2E88"/><rect x="72" y="18" width="6" height="6" fill="#FF2E88"/><rect x="78" y="18" width="6" height="6" fill="#FF2E88"/><rect x="84" y="18" width="6" height="6" fill="#FF2E88"/><rect x="90" y="18" width="6" height="6" fill="#FF2E88"/><rect x="96" y="18" width="6" height="6" fill="#FF2E88"/><rect x="102" y="18" width="6" height="6" fill="#FF2E88"/><rect x="0" y="24" width="6" height="6" fill="#FF2E88"/><rect x="6" y="24" width="6" height="6" fill="#FF2E88"/><rect x="12" y="24" width="6" height="6" fill="#FF96C8"/><rect x="18" y="24" width="6" height="6" fill="#FF96C8"/><rect x="24" y="24" width="6" height="6" fill="#FF96C8"/><rect x="30" y="24" width="6" height="6" fill="#FF96C8"/><rect x="36" y="24" width="6" height="6" fill="#FF2E88"/><rect x="42" y="24" width="6" height="6" fill="#FF2E88"/><rect x="48" y="24" width="6" height="6" fill="#FF2E88"/><rect x="54" y="24" width="6" height="6" fill="#FF2E88"/><rect x="60" y="24" width="6" height="6" fill="#FF2E88"/><rect x="66" y="24" width="6" height="6" fill="#FF2E88"/><rect x="72" y="24" width="6" height="6" fill="#FF2E88"/><rect x="78" y="24" width="6" height="6" fill="#FF2E88"/><rect x="84" y="24" width="6" height="6" fill="#FF2E88"/><rect x="90" y="24" width="6" height="6" fill="#FF2E88"/><rect x="96" y="24" width="6" height="6" fill="#FF2E88"/><rect x="102" y="24" width="6" height="6" fill="#FF2E88"/><rect x="6" y="30" width="6" height="6" fill="#FF2E88"/><rect x="12" y="30" width="6" height="6" fill="#FF2E88"/><rect x="18" y="30" width="6" height="6" fill="#FF96C8"/><rect x="24" y="30" width="6" height="6" fill="#FF96C8"/><rect x="30" y="30" width="6" height="6" fill="#FF96C8"/><rect x="36" y="30" width="6" height="6" fill="#FF96C8"/><rect x="42" y="30" width="6" height="6" fill="#FF2E88"/><rect x="48" y="30" width="6" height="6" fill="#FF2E88"/><rect x="54" y="30" width="6" height="6" fill="#FF2E88"/><rect x="60" y="30" width="6" height="6" fill="#FF2E88"/><rect x="66" y="30" width="6" height="6" fill="#FF2E88"/><rect x="72" y="30" width="6" height="6" fill="#FF2E88"/><rect x="78" y="30" width="6" height="6" fill="#FF2E88"/><rect x="84" y="30" width="6" height="6" fill="#FF2E88"/><rect x="90" y="30" width="6" height="6" fill="#FF2E88"/><rect x="96" y="30" width="6" height="6" fill="#FF2E88"/><rect x="102" y="30" width="6" height="6" fill="#FF2E88"/><rect x="108" y="30" width="6" height="6" fill="#FF2E88"/><rect x="-6" y="36" width="6" height="6" fill="#FF2E88"/><rect x="0" y="36" width="6" height="6" fill="#FF2E88"/><rect x="6" y="36" width="6" height="6" fill="#FF2E88"/><rect x="12" y="36" width="6" height="6" fill="#FF2E88"/><rect x="18" y="36" width="6" height="6" fill="#FF2E88"/><rect x="24" y="36" width="6" height="6" fill="#FF2E88"/><rect x="30" y="36" width="6" height="6" fill="#FF2E88"/><rect x="36" y="36" width="6" height="6" fill="#FF2E88"/><rect x="42" y="36" width="6" height="6" fill="#FF2E88"/><rect x="48" y="36" width="6" height="6" fill="#FF2E88"/><rect x="54" y="36" width="6" height="6" fill="#FF2E88"/><rect x="60" y="36" width="6" height="6" fill="#FF2E88"/><rect x="66" y="36" width="6" height="6" fill="#FF2E88"/><rect x="72" y="36" width="6" height="6" fill="#FF2E88"/><rect x="78" y="36" width="6" height="6" fill="#FF2E88"/><rect x="84" y="36" width="6" height="6" fill="#FF2E88"/><rect x="90" y="36" width="6" height="6" fill="#FF2E88"/><rect x="96" y="36" width="6" height="6" fill="#FF2E88"/><rect x="0" y="42" width="6" height="6" fill="#FF2E88"/><rect x="6" y="42" width="6" height="6" fill="#FF2E88"/><rect x="12" y="42" width="6" height="6" fill="#FF2E88"/><rect x="18" y="42" width="6" height="6" fill="#FF2E88"/><rect x="24" y="42" width="6" height="6" fill="#FF2E88"/><rect x="30" y="42" width="6" height="6" fill="#FF2E88"/><rect x="36" y="42" width="6" height="6" fill="#FF2E88"/><rect x="42" y="42" width="6" height="6" fill="#FF2E88"/><rect x="48" y="42" width="6" height="6" fill="#FF2E88"/><rect x="54" y="42" width="6" height="6" fill="#FF2E88"/><rect x="60" y="42" width="6" height="6" fill="#FF2E88"/><rect x="66" y="42" width="6" height="6" fill="#FF2E88"/><rect x="72" y="42" width="6" height="6" fill="#FF2E88"/><rect x="78" y="42" width="6" height="6" fill="#FF2E88"/><rect x="84" y="42" width="6" height="6" fill="#FF2E88"/><rect x="90" y="42" width="6" height="6" fill="#FF2E88"/><rect x="96" y="42" width="6" height="6" fill="#FF2E88"/><rect x="102" y="42" width="6" height="6" fill="#FF2E88"/><rect x="6" y="48" width="6" height="6" fill="#FF2E88"/><rect x="12" y="48" width="6" height="6" fill="#FF2E88"/><rect x="18" y="48" width="6" height="6" fill="#FF2E88"/><rect x="24" y="48" width="6" height="6" fill="#FF2E88"/><rect x="30" y="48" width="6" height="6" fill="#FF2E88"/><rect x="36" y="48" width="6" height="6" fill="#FF2E88"/><rect x="42" y="48" width="6" height="6" fill="#FF2E88"/><rect x="48" y="48" width="6" height="6" fill="#FF2E88"/><rect x="54" y="48" width="6" height="6" fill="#FF2E88"/><rect x="60" y="48" width="6" height="6" fill="#FF2E88"/><rect x="66" y="48" width="6" height="6" fill="#FF2E88"/><rect x="72" y="48" width="6" height="6" fill="#FF2E88"/><rect x="78" y="48" width="6" height="6" fill="#FF2E88"/><rect x="84" y="48" width="6" height="6" fill="#FF2E88"/><rect x="90" y="48" width="6" height="6" fill="#FF2E88"/><rect x="96" y="48" width="6" height="6" fill="#FF2E88"/><rect x="6" y="54" width="6" height="6" fill="#FF2E88"/><rect x="12" y="54" width="6" height="6" fill="#FF2E88"/><rect x="18" y="54" width="6" height="6" fill="#FF2E88"/><rect x="24" y="54" width="6" height="6" fill="#FF2E88"/><rect x="30" y="54" width="6" height="6" fill="#FF2E88"/><rect x="36" y="54" width="6" height="6" fill="#FF2E88"/><rect x="42" y="54" width="6" height="6" fill="#FF2E88"/><rect x="48" y="54" width="6" height="6" fill="#FF2E88"/><rect x="54" y="54" width="6" height="6" fill="#FF2E88"/><rect x="60" y="54" width="6" height="6" fill="#FF2E88"/><rect x="66" y="54" width="6" height="6" fill="#FF2E88"/><rect x="72" y="54" width="6" height="6" fill="#FF2E88"/><rect x="78" y="54" width="6" height="6" fill="#FF2E88"/><rect x="84" y="54" width="6" height="6" fill="#FF2E88"/><rect x="90" y="54" width="6" height="6" fill="#FF2E88"/><rect x="96" y="54" width="6" height="6" fill="#FF2E88"/><rect x="6" y="60" width="6" height="6" fill="#FF2E88"/><rect x="12" y="60" width="6" height="6" fill="#FF2E88"/><rect x="18" y="60" width="6" height="6" fill="#FF2E88"/><rect x="24" y="60" width="6" height="6" fill="#FF2E88"/><rect x="30" y="60" width="6" height="6" fill="#FF2E88"/><rect x="36" y="60" width="6" height="6" fill="#FF2E88"/><rect x="42" y="60" width="6" height="6" fill="#FF2E88"/><rect x="48" y="60" width="6" height="6" fill="#FF2E88"/><rect x="54" y="60" width="6" height="6" fill="#FF2E88"/><rect x="60" y="60" width="6" height="6" fill="#FF2E88"/><rect x="66" y="60" width="6" height="6" fill="#FF2E88"/><rect x="72" y="60" width="6" height="6" fill="#FF2E88"/><rect x="78" y="60" width="6" height="6" fill="#FF2E88"/><rect x="84" y="60" width="6" height="6" fill="#FF2E88"/><rect x="90" y="60" width="6" height="6" fill="#FF2E88"/><rect x="96" y="60" width="6" height="6" fill="#FF2E88"/><rect x="12" y="66" width="6" height="6" fill="#FF2E88"/><rect x="18" y="66" width="6" height="6" fill="#FF2E88"/><rect x="24" y="66" width="6" height="6" fill="#FF2E88"/><rect x="30" y="66" width="6" height="6" fill="#FF2E88"/><rect x="36" y="66" width="6" height="6" fill="#FF2E88"/><rect x="42" y="66" width="6" height="6" fill="#FF2E88"/><rect x="48" y="66" width="6" height="6" fill="#FF2E88"/><rect x="54" y="66" width="6" height="6" fill="#FF2E88"/><rect x="60" y="66" width="6" height="6" fill="#FF2E88"/><rect x="66" y="66" width="6" height="6" fill="#FF2E88"/><rect x="72" y="66" width="6" height="6" fill="#FF2E88"/><rect x="78" y="66" width="6" height="6" fill="#FF2E88"/><rect x="84" y="66" width="6" height="6" fill="#FF2E88"/><rect x="90" y="66" width="6" height="6" fill="#FF2E88"/><rect x="18" y="72" width="6" height="6" fill="#FF2E88"/><rect x="24" y="72" width="6" height="6" fill="#FF2E88"/><rect x="30" y="72" width="6" height="6" fill="#FF2E88"/><rect x="36" y="72" width="6" height="6" fill="#FF2E88"/><rect x="42" y="72" width="6" height="6" fill="#FF2E88"/><rect x="48" y="72" width="6" height="6" fill="#FF2E88"/><rect x="54" y="72" width="6" height="6" fill="#FF2E88"/><rect x="60" y="72" width="6" height="6" fill="#FF2E88"/><rect x="66" y="72" width="6" height="6" fill="#FF2E88"/><rect x="72" y="72" width="6" height="6" fill="#FF2E88"/><rect x="78" y="72" width="6" height="6" fill="#FF2E88"/><rect x="84" y="72" width="6" height="6" fill="#FF2E88"/><rect x="24" y="78" width="6" height="6" fill="#FF2E88"/><rect x="30" y="78" width="6" height="6" fill="#FF2E88"/><rect x="36" y="78" width="6" height="6" fill="#FF2E88"/><rect x="42" y="78" width="6" height="6" fill="#FF2E88"/><rect x="48" y="78" width="6" height="6" fill="#FF2E88"/><rect x="54" y="78" width="6" height="6" fill="#FF2E88"/><rect x="60" y="78" width="6" height="6" fill="#FF2E88"/><rect x="66" y="78" width="6" height="6" fill="#FF2E88"/><rect x="72" y="78" width="6" height="6" fill="#FF2E88"/><rect x="78" y="78" width="6" height="6" fill="#FF2E88"/><rect x="84" y="78" width="6" height="6" fill="#FF2E88"/><rect x="90" y="78" width="6" height="6" fill="#FF2E88"/><rect x="24" y="84" width="6" height="6" fill="#FF2E88"/><rect x="30" y="84" width="6" height="6" fill="#FF2E88"/><rect x="36" y="84" width="6" height="6" fill="#FF2E88"/><rect x="42" y="84" width="6" height="6" fill="#FF2E88"/><rect x="48" y="84" width="6" height="6" fill="#FF2E88"/><rect x="54" y="84" width="6" height="6" fill="#FF2E88"/><rect x="60" y="84" width="6" height="6" fill="#FF2E88"/><rect x="66" y="84" width="6" height="6" fill="#FF2E88"/><rect x="72" y="84" width="6" height="6" fill="#FF2E88"/><rect x="78" y="84" width="6" height="6" fill="#FF2E88"/><rect x="36" y="90" width="6" height="6" fill="#FF2E88"/><rect x="42" y="90" width="6" height="6" fill="#FF2E88"/><rect x="48" y="90" width="6" height="6" fill="#FF2E88"/><rect x="54" y="90" width="6" height="6" fill="#FF2E88"/><rect x="60" y="90" width="6" height="6" fill="#FF2E88"/><rect x="66" y="90" width="6" height="6" fill="#FF2E88"/><rect x="42" y="96" width="6" height="6" fill="#FF2E88"/><rect x="48" y="96" width="6" height="6" fill="#FF2E88"/><rect x="54" y="96" width="6" height="6" fill="#FF2E88"/><rect x="60" y="96" width="6" height="6" fill="#FF2E88"/><rect x="48" y="102" width="6" height="6" fill="#FF2E88"/><rect x="54" y="102" width="6" height="6" fill="#FF2E88"/><rect x="-6" y="37.8" width="48" height="2.4" fill="#00F0FF"/><rect x="24" y="85.8" width="24" height="2.4" fill="#00F0FF"/></svg></a>
-    <a class="back" href="index.html" aria-label="Back to leva">&larr;<span class="bk-txt"> Back to leva</span></a>
-  </div>
+<nav class="nav" aria-label="Site">
+  <a class="logo" href="index.html" aria-label="leva, home">leva<svg viewBox="0 0 19 18" shape-rendering="crispEdges" aria-hidden="true"><path fill="#FF2E88" d="M2 0h6v1h-6zM10 0h6v1h-6zM1 1h16v1h-16zM1 2h1v1h-1zM6 2h11v1h-11zM0 3h2v1h-2zM6 3h12v1h-12zM0 4h2v1h-2zM6 4h12v1h-12zM1 5h2v1h-2zM7 5h12v1h-12zM0 6h17v1h-17zM0 7h18v1h-18zM1 8h16v1h-16zM1 9h16v1h-16zM1 10h16v1h-16zM2 11h14v1h-14zM3 12h12v1h-12zM4 13h12v1h-12zM4 14h10v1h-10zM6 15h6v1h-6zM7 16h4v1h-4zM8 17h2v1h-2z"/><path fill="#FF96C8" d="M2 2h4v1h-4zM2 3h4v1h-4zM2 4h4v1h-4zM3 5h4v1h-4z"/></svg></a>
+  <span class="nav-links"><a href="about.html">About</a><a href="world.html">The crew</a><a href="work.html">At work</a><a href="pool.html" aria-current="page">The pool</a><a href="game.html">The game</a></span>
+  <a class="btn" href="park3d.html">Play free</a>
 </nav>
 
-<section class="hero" id="top">
-  <div class="wrap">
-    <div class="eyebrow">Where it started</div>
-    <h1>Levagood Pool,<br>from above.</h1>
-    <p class="lead">Dearborn, Michigan. The 50 meter pool, the diving well, the zero depth pool, the pump room, and the building with every room where it really is. leva is Maintenance, and he runs the place on his own. He tests the water, keeps the chemistry right, skims the leaves, and gets Ari out of the pool. Again. Em and Mel are sisters with big plans for the deep end, their mom Yenny brings them every day, and Grandma Sweetheart drives up with snacks and waits for them on her bench by the bike path. The map follows your clock, day and night, and the real weather in Dearborn. Say hi in the chat. leva, Em, Mel, Ari, Yenny and Grandma Sweetheart are all in there.</p>
-    <div class="hero-go"><a href="#map">See the pool</a><a class="pink" href="park3d.html">Walk the park in 3D</a></div>
+<header class="eras" id="top">
+  <picture><source media="(max-aspect-ratio: 4/5)" srcset="pool/eras/1-m.webp"><img class="era" data-i="1" style="--a:0%;--b:9%" src="pool/eras/1.webp" width="1920" height="1080" alt="" decoding="async"></picture>
+  <picture><source media="(max-aspect-ratio: 4/5)" srcset="pool/eras/2-m.webp"><img class="era" data-i="2" style="--a:9%;--b:18%" src="pool/eras/2.webp" width="1920" height="1080" alt="" decoding="async"></picture>
+  <picture><source media="(max-aspect-ratio: 4/5)" srcset="pool/eras/3-m.webp"><img class="era" data-i="3" style="--a:18%;--b:27%" src="pool/eras/3.webp" width="1920" height="1080" alt="" decoding="async"></picture>
+  <picture><source media="(max-aspect-ratio: 4/5)" srcset="pool/eras/4-m.webp"><img class="era" data-i="4" style="--a:27%;--b:36%" src="pool/eras/4.webp" width="1920" height="1080" alt="" decoding="async"></picture>
+  <picture><source media="(max-aspect-ratio: 4/5)" srcset="pool/eras/5-m.webp"><img class="era" data-i="5" style="--a:36%;--b:100%" src="pool/eras/5.webp" width="1920" height="1080" alt="" decoding="async" fetchpriority="low"></picture>
+  <div class="era spr" data-i="1" style="--a:0%;--b:9%"><img src="pool/eras/leva.png" width="37" height="62" alt=""><img src="pool/eras/ari.png" width="25" height="27" alt=""></div>
+  <video class="era" data-i="5" style="--a:36%;--b:100%" muted loop playsinline preload="none" width="1600" height="900" data-src="pool/eras/now.mp4" data-tall="pool/eras/now-m.mp4" aria-hidden="true" tabindex="-1"></video>
+  <i class="rope" style="--x:9vw"></i><i class="rope" style="--x:18vw"></i><i class="rope" style="--x:27vw"></i><i class="rope" style="--x:36vw"></i>
+  <div class="era-btns" role="group" aria-label="The same spot in five versions of the game">
+    <button type="button" style="--x:0vw;--w:9vw" aria-pressed="false" aria-label="Sept. 28: a pixel map"><span class="block" aria-hidden="true"><b>1</b><span>Sept. 28</span></span></button>
+    <button type="button" style="--x:9vw;--w:9vw" aria-pressed="false" aria-label="Oct. 14: the first try in 3D"><span class="block" aria-hidden="true"><b>2</b><span>Oct. 14</span></span></button>
+    <button type="button" style="--x:18vw;--w:9vw" aria-pressed="false" aria-label="Oct. 17: a cartoon"><span class="block" aria-hidden="true"><b>3</b><span>Oct. 17</span></span></button>
+    <button type="button" style="--x:27vw;--w:9vw" aria-pressed="false" aria-label="Nov. 12: more like real life"><span class="block" aria-hidden="true"><b>4</b><span>Nov. 12</span></span></button>
+    <button type="button" style="--x:36vw;--w:64vw" aria-pressed="true" aria-label="Now: the way it looks today"><span class="block" aria-hidden="true"><b>5</b><span>Now</span></span></button>
+  </div>
+  <div class="era-in">
+    <h1>It started as a map</h1>
+    <div class="era-row">
+      <p class="era-say" aria-live="polite"><span><b>Sept. 28</b> We drew the pool from above, one pixel at a time. leva walked his rounds and you could watch.</span><span><b>Oct. 14</b> Our first try in 3D. It was blocky, but you could walk around on the deck.</span><span><b>Oct. 17</b> It turned into a cartoon. The lifeguards showed up, and so did cannonballs and a beagle.</span><span><b>Nov. 12</b> Real-looking people, a game of roof ball, and five new ways off the board.</span><span class=on><b>Now</b> Eight games, five playgrounds and a gas cart. There's a soccer game on, and they need one more.</span></p>
+      <div class="go"><a class="btn big" href="park3d.html">Play free</a><a class="btn quiet" href="#map">Run the old map</a></div>
+    </div>
+    <button class="film-btn" type="button" hidden>Pause</button>
+  </div>
+</header>
+
+<main>
+<section class="menu" id="menu" aria-labelledby="menu-h">
+  <div class="aw" aria-hidden="true"><div class="awning"></div></div>
+  <div class="menu-in">
+    <div class="board">
+      <h2 class="h2" id="menu-h">What'll it be?</h2>
+      <p>It's all free. Pick something and that's where you start.</p>
+      <ul class="rows">
+        <li><a href="park3d.html?at=dive" data-pic="judges" data-say="Nine ways off it, and three judges who can't agree on anything." data-at="100% 50%"><img class="th" src="pool/game/judges.webp" alt="" loading="lazy" decoding="async" width="112" height="76" style="object-position:100% 50%"><b>The high dive</b><i aria-hidden="true"></i><em>free</em><small>Nine ways off it, and three judges who can't agree on anything.</small></a></li>
+        <li><a href="park3d.html?at=laps" data-pic="rescue" data-say="Every lap buys you more time in the deep end. Run out and a guard comes in after you."><img class="th" src="pool/game/rescue.webp" alt="" loading="lazy" decoding="async" width="112" height="76"><b>Swim your laps</b><i aria-hidden="true"></i><em>free</em><small>Every lap buys you more time in the deep end. Run out and a guard comes in after you.</small></a></li>
+        <li><a href="park3d.html?at=tube" data-pic="tube-960" data-say="Swim up, climb on and kick. He's faster than he looks."><img class="th" src="pool/game/tube-960.webp" alt="" loading="lazy" decoding="async" width="112" height="76"><b>The flamingo</b><i aria-hidden="true"></i><em>free</em><small>Swim up, climb on and kick. He's faster than he looks.</small></a></li>
+        <li><a href="park3d.html?at=roof" data-pic="roof-960" data-say="Off the roof, one bounce, and back up it goes. Beat Mel first." data-at="50% 86%"><img class="th" src="pool/game/roof-960.webp" alt="" loading="lazy" decoding="async" width="112" height="76" style="object-position:50% 86%"><b>Roof ball</b><i aria-hidden="true"></i><em>free</em><small>Off the roof, one bounce, and back up it goes. Beat Mel first.</small></a></li>
+        <li><a href="park3d.html?at=square" data-pic="four" data-say="Push it, don't hit it. Outside lines are in and inside lines are out." data-at="50% 60%"><img class="th" src="pool/game/four.webp" alt="" loading="lazy" decoding="async" width="112" height="76" style="object-position:50% 60%"><b>Four square</b><i aria-hidden="true"></i><em>free</em><small>Push it, don't hit it. Outside lines are in and inside lines are out.</small></a></li>
+        <li><a href="park3d.html?at=soccer" data-pic="soccer-960" data-say="Three on three, first to ten, and nobody has to play goalie."><img class="th" src="pool/game/soccer-960.webp" alt="" loading="lazy" decoding="async" width="112" height="76"><b>Soccer</b><i aria-hidden="true"></i><em>free</em><small>Three on three, first to ten, and nobody has to play goalie.</small></a></li>
+        <li><a href="park3d.html?at=football" data-pic="football-960" data-say="All 32 teams. Be the quarterback or go long."><img class="th" src="pool/game/football-960.webp" alt="" loading="lazy" decoding="async" width="112" height="76"><b>Flag football</b><i aria-hidden="true"></i><em>free</em><small>All 32 teams. Be the quarterback or go long.</small></a></li>
+        <li><a href="park3d.html?at=hockey" data-pic="rink-960" data-say="Ask if you can play and they'll say yes. Sticks are on the bench."><img class="th" src="pool/game/rink-960.webp" alt="" loading="lazy" decoding="async" width="112" height="76"><b>Roller hockey</b><i aria-hidden="true"></i><em>free</em><small>Ask if you can play and they'll say yes. Sticks are on the bench.</small></a></li>
+        <li><a href="park3d.html?at=tennis" data-pic="tennis-960" data-say="Lace up and pick somebody. Mel's easy. leva never gets tired."><img class="th" src="pool/game/tennis-960.webp" alt="" loading="lazy" decoding="async" width="112" height="76"><b>Tennis</b><i aria-hidden="true"></i><em>free</em><small>Lace up and pick somebody. Mel's easy. leva never gets tired.</small></a></li>
+        <li><a href="park3d.html?at=swings" data-pic="flip-960" data-say="Pump every time you get to the top. High enough and you come off with a flip." data-at="60% 50%"><img class="th" src="pool/game/flip-960.webp" alt="" loading="lazy" decoding="async" width="112" height="76" style="object-position:60% 50%"><b>The swings</b><i aria-hidden="true"></i><em>free</em><small>Pump every time you get to the top. High enough and you come off with a flip.</small></a></li>
+        <li><a href="park3d.html?at=cart" data-pic="cart-960" data-say="The keys are in it. Find the little hills and hit one fast."><img class="th" src="pool/game/cart-960.webp" alt="" loading="lazy" decoding="async" width="112" height="76"><b>The gas cart</b><i aria-hidden="true"></i><em>free</em><small>The keys are in it. Find the little hills and hit one fast.</small></a></li>
+        <li><a href="park3d.html?at=gma" data-pic="hug" data-say="She's on her bench with the snack bag. She'd love a hug." data-at="50% 30%"><img class="th" src="pool/game/hug.webp" alt="" loading="lazy" decoding="async" width="112" height="76" style="object-position:50% 30%"><b>Grandma Sweetheart</b><i aria-hidden="true"></i><em>free</em><small>She's on her bench with the snack bag. She'd love a hug.</small></a></li>
+      </ul>
+    </div>
+    <figure class="lit" aria-hidden="true"><div class="lit-p"></div><figcaption><span></span><a class="btn" href="park3d.html" tabindex="-1">Play</a></figcaption></figure>
   </div>
 </section>
 
+<section class="cab" aria-labelledby="cab-h">
+  <div class="cab-top">
+    <h2 class="h2" id="cab-h">The first one still runs</h2>
+    <p>This is the map from September, and it's still going. It keeps Dearborn's time and Dearborn's weather, the radio picks up real stations, and leva does his rounds. When Ari sneaks into the water, tap him before leva sees.</p>
+  </div>
 <section class="park" id="map" aria-label="A pixel map of Levagood Pool">
   <div class="wx-alert" id="wx-alert" role="alert" hidden>
     <strong id="wx-alert-title"></strong>
@@ -537,28 +437,26 @@
     </div>
    </div>
   </div>
-  <p class="park-note">Point at a building or a pool to see what it is. The pink ones open: the pump room, the pit, first aid, the entrance, Nutty Dip, and the arcade in the guard shack. The roof of the boys' bathhouse is where we play roof ball. On a phone, tap. When Ari sneaks into the pool, tap him before leva sees him, and tap floating leaves to net them. It all counts on your crew card.</p>
+  <p class="park-note"><span>Point at a building or a pool to see what it is. The pink ones open: the pump room, the pit, first aid, the entrance, the Nutty Dip, and the arcade in the guard shack. The bathhouse roof is for roof ball. On a phone, just tap. Tap a floating leaf to net it. It all counts on your crew card.</span></p>
   <ul class="park-links">
-    <li><a href="index.html">Home</a></li>
-    <li><a href="park3d.html">The park in 3D, walk it yourself</a></li>
-    <li><a href="account.html">Head guard office, get leva for your Mac</a></li>
-    <li><a href="account.html">Glass window room, sign in</a></li>
-    <li><a href="mailto:ai@levagood.com">First aid, help</a></li>
-    <li><a href="about.html">The pit, where it started</a></li>
-    <li><a href="terms.html">Storage, terms</a></li>
-    <li><a href="privacy.html">Storage, privacy</a></li>
+    <li><a href="park3d.html">Go inside the park</a></li>
+    <li><a href="game.html">See what's new in the game</a></li>
+    <li><a href="account.html">Sign in</a></li>
+    <li><a href="account.html">Get leva for your Mac</a></li>
+    <li><a href="about.html">Where it started</a></li>
+    <li><a href="mailto:ai@levagood.com">Get help</a></li>
   </ul>
 </section>
 
-<section class="crew" id="crew" aria-labelledby="crew-title">
-  <div class="crew-wrap">
-    <div class="crew-head">
-      <div class="eyebrow">The game</div>
-      <h2 id="crew-title">Your crew card.</h2>
-      <p class="crew-lead">Help leva run the deck. Tap Ari when he sneaks into the pool, before leva sees him. Tap floating leaves to net them. Knock out leva's work order every day. Your points move you up the swim levels, from Bubbles to Butterfly, and Level 10 opens the Swim Team tryout. Everything saves in this browser, same as the deck.</p>
-    </div>
-    <div class="crew-grid">
-      <div class="panel crew-rank">
+</section>
+
+<section class="pass" id="crew" aria-labelledby="crew-title">
+  <div class="pass-in">
+    <h2 class="h2" id="crew-title">Your crew card</h2>
+    <p class="pass-lead">Everything you do goes on the same card, out in the park or on the old map. Points move you up from Bubbles to Butterfly. It saves right here in your browser, so there's nothing to sign up for.</p>
+    <div class="lam">
+      <div class="mug"><img src="pool/faces/leva.webp" width="360" height="450" alt="" loading="lazy" decoding="async"><b>You</b><span>Press Play and pick who you are</span></div>
+      <div class="lam-l">
         <h3>Your swim level</h3>
         <div class="rank-top"><span id="crew-rank-icon"></span><div><b id="crew-rank-name">Bubbles</b><span id="crew-rank-pts">Level 1 &middot; 0 points</span></div></div>
         <div class="rank-bar" id="crew-bar"><i></i></div>
@@ -566,52 +464,49 @@
         <div class="tryout" id="crew-tryout" hidden><h4>Swim Team tryout</h4><ul class="jobs" id="crew-tryjobs"></ul></div>
         <ol class="ladder" id="crew-ladder" aria-label="Swim levels"></ol>
       </div>
-      <div class="panel crew-order">
+      <div class="lam-r">
         <h3>Today's work order</h3>
         <ul class="jobs" id="crew-jobs"></ul>
         <p class="streak" id="crew-streak"></p>
-        <div class="how"><b>How points work</b>Spot Ari before leva does: 20 points, and more the faster you are. A leaf is 2. Each job on the work order is 15, and finishing all three is 50 more. Badges pay extra. Points move you up the swim levels.</div>
-      </div>
-      <div class="panel crew-towel">
-        <h3>Your towel</h3>
+        <p class="how"><b>What it pays:</b> spot Ari before leva does and it's 20 points, more if you're fast. A leaf is 2. Badges pay extra.</p>
         <div class="towel-row">
           <canvas class="towel-cv" id="crew-towel-cv" width="12" height="16" aria-hidden="true"></canvas>
           <div><p class="towel-text" id="crew-towel-text">Make Level 3 and leva puts a towel out for you on the deck.</p><p class="towel-note" id="crew-towel-note"></p></div>
         </div>
         <div class="swatches" id="crew-towel-pick" role="group" aria-label="Towel color" hidden></div>
       </div>
-      <div class="panel crew-park">
-        <h3>The park, in 3D</h3>
-        <div class="park3d-row">
-          <p>Walk Levagood Park yourself. Go off the high dive, swim your laps, ride along with Ranger Glenn, and play roof ball off the boys' bathhouse roof. What you earn out there lands on this card, park badges and all.</p>
-          <a class="park3d-go" href="park3d.html">Walk the park in 3D</a>
-        </div>
-      </div>
-      <div class="panel crew-badges">
-        <div class="badges-head"><h3>Badges</h3><span id="crew-count">0 of 42</span></div>
-        <ul class="badges" id="crew-badges"></ul>
-      </div>
+    </div>
+    <div class="slate">
+      <h3>Your season out at the park</h3>
+      <ul class="tally">
+        <li><span>Soccer wins</span><b data-n="soccer" class="z">0</b></li><li><span>Football wins</span><b data-n="football" class="z">0</b></li><li><span>Hockey wins</span><b data-n="hockey" class="z">0</b></li><li><span>Tennis wins</span><b data-n="tennis" class="z">0</b></li><li><span>Roof ball wins</span><b data-n="roof" class="z">0</b></li><li><span>Four square wins</span><b data-n="square" class="z">0</b></li><li><span>Laps swum</span><b data-n="laps" class="z">0</b></li><li><span>Rides given</span><b data-n="rides" class="z">0</b></li>
+      </ul>
+      <p>Nothing up here yet. <a href="park3d.html">Go get your first win.</a></p>
+    </div>
+    <div class="pins">
+      <div class="badges-head"><h3>Badges</h3><span id="crew-count">0 of 64</span></div>
+      <ul class="badges" id="crew-badges"></ul>
+      <button class="see-all" type="button" aria-expanded="false" aria-controls="crew-badges" hidden>See all the badges</button>
     </div>
   </div>
 </section>
 
-<section class="deck" aria-labelledby="deck-title">
-  <div class="deck-wrap">
-    <div class="deck-head">
-      <div class="eyebrow">Live from the deck</div>
-      <h2 id="deck-title">Nobody tells leva what to do next.</h2>
-      <p class="deck-lead">He reads the water and decides. Ari, Em, Mel, Yenny and Grandma Sweetheart learn from each other, and from him. Tap Talk on any of them and you're in one chat with the whole deck. Everything below updates as it happens, and the deck remembers where it left off the next time you come by.</p>
-    </div>
-    <div class="deck-grid">
-      <ul class="cast" aria-label="Who is on the deck">
-        <li class="who who-leva" style="--i:0"><span class="face" aria-hidden="true"></span><div class="who-head"><h3>leva</h3><p class="role">Maintenance. Runs the place.</p></div><div class="who-body"><p class="now" id="s-leva">Starting his rounds</p><p class="knows" id="k-leva"></p><button type="button" class="talk" data-talk="leva">Talk to leva</button></div></li>
-        <li class="who who-ari" style="--i:1"><span class="face" aria-hidden="true"></span><div class="who-head"><h3>Ari</h3><p class="role">Corn red beagle. Not allowed in the pool. Lives for treats.</p></div><div class="who-body"><p class="now" id="s-ari">Waking up</p><p class="knows" id="k-ari"></p><button type="button" class="talk" data-talk="ari">Talk to Ari</button></div></li>
-        <li class="who who-m" style="--i:2"><span class="face" aria-hidden="true"></span><div class="who-head"><h3>Em</h3><p class="role">Goggles on, cannonballs first. All about volleyball, and plays soccer too.</p></div><div class="who-body"><p class="now" id="s-m"></p><p class="knows" id="k-m"></p><button type="button" class="talk" data-talk="m">Talk to Em</button></div></li>
-        <li class="who who-mel" style="--i:3"><span class="face" aria-hidden="true"></span><div class="who-head"><h3>Mel</h3><p class="role">Fishing, catfish and singing. Plays volleyball and soccer with Em.</p></div><div class="who-body"><p class="now" id="s-mel"></p><p class="knows" id="k-mel"></p><button type="button" class="talk" data-talk="mel">Talk to Mel</button></div></li>
-        <li class="who who-yenny" style="--i:4"><span class="face" aria-hidden="true"></span><div class="who-head"><h3>Yenny</h3><p class="role">Em and Mel's mom. Em's volleyball coach, the lunch and snack runs, and Ari's favorite person.</p></div><div class="who-body"><p class="now" id="s-yenny"></p><p class="knows" id="k-yenny"></p><button type="button" class="talk" data-talk="yenny">Talk to Yenny</button></div></li>
-        <li class="who who-gma" style="--i:5"><span class="face" aria-hidden="true"></span><div class="who-head"><h3>Grandma Sweetheart</h3><p class="role">Em and Mel's great grandma. Comes every day in her gold Cutlass, sits on her bench by the bike path, and brings the snacks.</p></div><div class="who-body"><p class="now" id="s-gma"></p><p class="knows" id="k-gma"></p><button type="button" class="talk" data-talk="gma">Talk to Grandma Sweetheart</button></div></li>
-      </ul>
-      <div class="panel water">
+<section class="now-deck" aria-labelledby="deck-title">
+  <div class="now-in">
+    <h2 class="h2" id="deck-title">On the deck right now</h2>
+    <p class="now-lead">This is live. Nobody tells leva what to do next. He reads the water and decides, and everybody else gets on with their day. Tap Talk on any of them and you're in one chat with the whole deck.</p>
+    <ul class="cast" aria-label="Who's around">
+      <li class="who who-leva"><img src="pool/faces/leva.webp" width="360" height="450" alt="" loading="lazy" decoding="async"><h3>leva</h3><p class="role">Maintenance. He runs the place, and he'll tell you when he's guessing.</p><div class="who-body"><p class="now" id="s-leva"></p><p class="knows" id="k-leva"></p></div><span class="sp"></span><button type="button" class="talk" data-talk="leva">Talk to leva</button></li>
+      <li class="who who-m"><img src="pool/faces/em.webp" width="360" height="450" alt="" loading="lazy" decoding="async"><h3>Em</h3><p class="role">Goggles on, cannonballs first. Volleyball's her favorite, and she'll play anything else too.</p><div class="who-body"><p class="now" id="s-m"></p><p class="knows" id="k-m"></p></div><span class="sp"></span><button type="button" class="talk" data-talk="m">Talk to Em</button></li>
+      <li class="who who-mel"><img src="pool/faces/mel.webp" width="360" height="450" alt="" loading="lazy" decoding="async"><h3>Mel</h3><p class="role">Fishing, catfish and singing. She plays volleyball and soccer with Em.</p><div class="who-body"><p class="now" id="s-mel"></p><p class="knows" id="k-mel"></p></div><span class="sp"></span><button type="button" class="talk" data-talk="mel">Talk to Mel</button></li>
+      <li class="who who-hunt"><img src="pool/faces/hunt.webp" width="360" height="450" alt="" loading="lazy" decoding="async"><h3>Hunt</h3><p class="role">Em and Mel's cousin. He'll play anything with a ball, and he knows everything about the Eagles.</p><span class="sp"></span><a class="talk" href="park3d.html?at=football">Find him at the field</a></li>
+      <li class="who who-yenny"><img src="pool/faces/yen.webp" width="360" height="450" alt="" loading="lazy" decoding="async"><h3>Yenny</h3><p class="role">Em and Mel's mom. She coaches volleyball, makes the snack runs, and is Ari's favorite person.</p><div class="who-body"><p class="now" id="s-yenny"></p><p class="knows" id="k-yenny"></p></div><span class="sp"></span><button type="button" class="talk" data-talk="yenny">Talk to Yenny</button></li>
+      <li class="who who-gma"><img src="pool/faces/gma.webp" width="360" height="450" alt="" loading="lazy" decoding="async"><h3>Grandma Sweetheart</h3><p class="role">Em and Mel's great grandma. She drives up in her gold Cutlass and waits on her bench with the snacks.</p><div class="who-body"><p class="now" id="s-gma"></p><p class="knows" id="k-gma"></p></div><span class="sp"></span><button type="button" class="talk" data-talk="gma">Talk to Grandma</button></li>
+      <li class="who who-ari"><img src="pool/faces/ari.webp" width="360" height="450" alt="" loading="lazy" decoding="async"><h3>Ari</h3><p class="role">Corn red beagle. Not allowed in the pool. Lives for treats.</p><div class="who-body"><p class="now" id="s-ari"></p><p class="knows" id="k-ari"></p></div><span class="sp"></span><button type="button" class="talk" data-talk="ari">Talk to Ari</button></li>
+      <li class="who who-luke"><img src="pool/faces/luke.webp" width="360" height="450" alt="" loading="lazy" decoding="async"><h3>Luke</h3><p class="role">The family dog. He'll bring you the rope, and then he'd like you to throw it.</p><span class="sp"></span><a class="talk" href="park3d.html">Go throw it</a></li>
+    </ul>
+    <div class="log-row">
+      <div class="clipb"><div class="sheet water">
         <div class="wx">
           <h3>Dearborn right now</h3>
           <div class="rtop"><span class="lbl" id="b-wxdesc">Checking the weather...</span><span class="val" id="b-temp">--</span></div>
@@ -631,15 +526,17 @@
         </div>
         <p class="tested" id="b-tested">leva is starting his rounds.</p>
         <div class="leaves"><span class="lbl">Leaves on the water</span><span class="val" id="b-leaves">0</span></div>
-        <p class="today"><b>Today</b> <span id="b-today"></span></p>
-      </div>
-      <div class="panel log">
-        <h3>Deck log</h3>
+        <p class="today"><b>Today:</b> <span id="b-today"></span></p>
+      </div></div>
+      <div class="dlog">
+        <img src="pool/game/test.webp" width="1280" height="800" alt="leva crouched at the edge of the pool with a test vial" loading="lazy" decoding="async">
+        <h3>What's happened so far</h3>
         <ol class="log-list" id="b-log"></ol>
       </div>
     </div>
   </div>
 </section>
+</main>
 
 
 <div class="arcade" id="room" hidden>
@@ -702,44 +599,23 @@
   <button type="button" class="lchat-open" id="lchat-open" aria-expanded="false" aria-controls="lchat-panel"><span class="lchat-heart"><svg viewBox="0 0 19 18" shape-rendering="crispEdges" aria-hidden="true"><path fill="#FF2E88" d="M2 0h6v1h-6zM10 0h6v1h-6zM1 1h16v1h-16zM1 2h1v1h-1zM6 2h11v1h-11zM0 3h2v1h-2zM6 3h12v1h-12zM0 4h2v1h-2zM6 4h12v1h-12zM1 5h2v1h-2zM7 5h12v1h-12zM0 6h17v1h-17zM0 7h18v1h-18zM1 8h16v1h-16zM1 9h16v1h-16zM1 10h16v1h-16zM2 11h14v1h-14zM3 12h12v1h-12zM4 13h12v1h-12zM4 14h10v1h-10zM6 15h6v1h-6zM7 16h4v1h-4zM8 17h2v1h-2z"/><path fill="#FF96C8" d="M2 2h4v1h-4zM2 3h4v1h-4zM2 4h4v1h-4zM3 5h4v1h-4z"/></svg></span>Talk to leva</button>
 </div>
 
-<footer>
-  <div class="footer-inner">
-    <div class="footer-brand">
-      <a class="footer-logo" href="index.html">leva <svg class="navheart" viewBox="0 0 114 108" shape-rendering="crispEdges" aria-hidden="true"><rect x="12" y="0" width="6" height="6" fill="#FF2E88"/><rect x="18" y="0" width="6" height="6" fill="#FF2E88"/><rect x="24" y="0" width="6" height="6" fill="#FF2E88"/><rect x="30" y="0" width="6" height="6" fill="#FF2E88"/><rect x="36" y="0" width="6" height="6" fill="#FF2E88"/><rect x="42" y="0" width="6" height="6" fill="#FF2E88"/><rect x="60" y="0" width="6" height="6" fill="#FF2E88"/><rect x="66" y="0" width="6" height="6" fill="#FF2E88"/><rect x="72" y="0" width="6" height="6" fill="#FF2E88"/><rect x="78" y="0" width="6" height="6" fill="#FF2E88"/><rect x="84" y="0" width="6" height="6" fill="#FF2E88"/><rect x="90" y="0" width="6" height="6" fill="#FF2E88"/><rect x="6" y="6" width="6" height="6" fill="#FF2E88"/><rect x="12" y="6" width="6" height="6" fill="#FF2E88"/><rect x="18" y="6" width="6" height="6" fill="#FF2E88"/><rect x="24" y="6" width="6" height="6" fill="#FF2E88"/><rect x="30" y="6" width="6" height="6" fill="#FF2E88"/><rect x="36" y="6" width="6" height="6" fill="#FF2E88"/><rect x="42" y="6" width="6" height="6" fill="#FF2E88"/><rect x="48" y="6" width="6" height="6" fill="#FF2E88"/><rect x="54" y="6" width="6" height="6" fill="#FF2E88"/><rect x="60" y="6" width="6" height="6" fill="#FF2E88"/><rect x="66" y="6" width="6" height="6" fill="#FF2E88"/><rect x="72" y="6" width="6" height="6" fill="#FF2E88"/><rect x="78" y="6" width="6" height="6" fill="#FF2E88"/><rect x="84" y="6" width="6" height="6" fill="#FF2E88"/><rect x="90" y="6" width="6" height="6" fill="#FF2E88"/><rect x="96" y="6" width="6" height="6" fill="#FF2E88"/><rect x="6" y="12" width="6" height="6" fill="#FF2E88"/><rect x="12" y="12" width="6" height="6" fill="#FF96C8"/><rect x="18" y="12" width="6" height="6" fill="#FF96C8"/><rect x="24" y="12" width="6" height="6" fill="#FF96C8"/><rect x="30" y="12" width="6" height="6" fill="#FF96C8"/><rect x="36" y="12" width="6" height="6" fill="#FF2E88"/><rect x="42" y="12" width="6" height="6" fill="#FF2E88"/><rect x="48" y="12" width="6" height="6" fill="#FF2E88"/><rect x="54" y="12" width="6" height="6" fill="#FF2E88"/><rect x="60" y="12" width="6" height="6" fill="#FF2E88"/><rect x="66" y="12" width="6" height="6" fill="#FF2E88"/><rect x="72" y="12" width="6" height="6" fill="#FF2E88"/><rect x="78" y="12" width="6" height="6" fill="#FF2E88"/><rect x="84" y="12" width="6" height="6" fill="#FF2E88"/><rect x="90" y="12" width="6" height="6" fill="#FF2E88"/><rect x="96" y="12" width="6" height="6" fill="#FF2E88"/><rect x="0" y="18" width="6" height="6" fill="#FF2E88"/><rect x="6" y="18" width="6" height="6" fill="#FF2E88"/><rect x="12" y="18" width="6" height="6" fill="#FF96C8"/><rect x="18" y="18" width="6" height="6" fill="#FF96C8"/><rect x="24" y="18" width="6" height="6" fill="#FF96C8"/><rect x="30" y="18" width="6" height="6" fill="#FF96C8"/><rect x="36" y="18" width="6" height="6" fill="#FF2E88"/><rect x="42" y="18" width="6" height="6" fill="#FF2E88"/><rect x="48" y="18" width="6" height="6" fill="#FF2E88"/><rect x="54" y="18" width="6" height="6" fill="#FF2E88"/><rect x="60" y="18" width="6" height="6" fill="#FF2E88"/><rect x="66" y="18" width="6" height="6" fill="#FF2E88"/><rect x="72" y="18" width="6" height="6" fill="#FF2E88"/><rect x="78" y="18" width="6" height="6" fill="#FF2E88"/><rect x="84" y="18" width="6" height="6" fill="#FF2E88"/><rect x="90" y="18" width="6" height="6" fill="#FF2E88"/><rect x="96" y="18" width="6" height="6" fill="#FF2E88"/><rect x="102" y="18" width="6" height="6" fill="#FF2E88"/><rect x="0" y="24" width="6" height="6" fill="#FF2E88"/><rect x="6" y="24" width="6" height="6" fill="#FF2E88"/><rect x="12" y="24" width="6" height="6" fill="#FF96C8"/><rect x="18" y="24" width="6" height="6" fill="#FF96C8"/><rect x="24" y="24" width="6" height="6" fill="#FF96C8"/><rect x="30" y="24" width="6" height="6" fill="#FF96C8"/><rect x="36" y="24" width="6" height="6" fill="#FF2E88"/><rect x="42" y="24" width="6" height="6" fill="#FF2E88"/><rect x="48" y="24" width="6" height="6" fill="#FF2E88"/><rect x="54" y="24" width="6" height="6" fill="#FF2E88"/><rect x="60" y="24" width="6" height="6" fill="#FF2E88"/><rect x="66" y="24" width="6" height="6" fill="#FF2E88"/><rect x="72" y="24" width="6" height="6" fill="#FF2E88"/><rect x="78" y="24" width="6" height="6" fill="#FF2E88"/><rect x="84" y="24" width="6" height="6" fill="#FF2E88"/><rect x="90" y="24" width="6" height="6" fill="#FF2E88"/><rect x="96" y="24" width="6" height="6" fill="#FF2E88"/><rect x="102" y="24" width="6" height="6" fill="#FF2E88"/><rect x="6" y="30" width="6" height="6" fill="#FF2E88"/><rect x="12" y="30" width="6" height="6" fill="#FF2E88"/><rect x="18" y="30" width="6" height="6" fill="#FF96C8"/><rect x="24" y="30" width="6" height="6" fill="#FF96C8"/><rect x="30" y="30" width="6" height="6" fill="#FF96C8"/><rect x="36" y="30" width="6" height="6" fill="#FF96C8"/><rect x="42" y="30" width="6" height="6" fill="#FF2E88"/><rect x="48" y="30" width="6" height="6" fill="#FF2E88"/><rect x="54" y="30" width="6" height="6" fill="#FF2E88"/><rect x="60" y="30" width="6" height="6" fill="#FF2E88"/><rect x="66" y="30" width="6" height="6" fill="#FF2E88"/><rect x="72" y="30" width="6" height="6" fill="#FF2E88"/><rect x="78" y="30" width="6" height="6" fill="#FF2E88"/><rect x="84" y="30" width="6" height="6" fill="#FF2E88"/><rect x="90" y="30" width="6" height="6" fill="#FF2E88"/><rect x="96" y="30" width="6" height="6" fill="#FF2E88"/><rect x="102" y="30" width="6" height="6" fill="#FF2E88"/><rect x="108" y="30" width="6" height="6" fill="#FF2E88"/><rect x="-6" y="36" width="6" height="6" fill="#FF2E88"/><rect x="0" y="36" width="6" height="6" fill="#FF2E88"/><rect x="6" y="36" width="6" height="6" fill="#FF2E88"/><rect x="12" y="36" width="6" height="6" fill="#FF2E88"/><rect x="18" y="36" width="6" height="6" fill="#FF2E88"/><rect x="24" y="36" width="6" height="6" fill="#FF2E88"/><rect x="30" y="36" width="6" height="6" fill="#FF2E88"/><rect x="36" y="36" width="6" height="6" fill="#FF2E88"/><rect x="42" y="36" width="6" height="6" fill="#FF2E88"/><rect x="48" y="36" width="6" height="6" fill="#FF2E88"/><rect x="54" y="36" width="6" height="6" fill="#FF2E88"/><rect x="60" y="36" width="6" height="6" fill="#FF2E88"/><rect x="66" y="36" width="6" height="6" fill="#FF2E88"/><rect x="72" y="36" width="6" height="6" fill="#FF2E88"/><rect x="78" y="36" width="6" height="6" fill="#FF2E88"/><rect x="84" y="36" width="6" height="6" fill="#FF2E88"/><rect x="90" y="36" width="6" height="6" fill="#FF2E88"/><rect x="96" y="36" width="6" height="6" fill="#FF2E88"/><rect x="0" y="42" width="6" height="6" fill="#FF2E88"/><rect x="6" y="42" width="6" height="6" fill="#FF2E88"/><rect x="12" y="42" width="6" height="6" fill="#FF2E88"/><rect x="18" y="42" width="6" height="6" fill="#FF2E88"/><rect x="24" y="42" width="6" height="6" fill="#FF2E88"/><rect x="30" y="42" width="6" height="6" fill="#FF2E88"/><rect x="36" y="42" width="6" height="6" fill="#FF2E88"/><rect x="42" y="42" width="6" height="6" fill="#FF2E88"/><rect x="48" y="42" width="6" height="6" fill="#FF2E88"/><rect x="54" y="42" width="6" height="6" fill="#FF2E88"/><rect x="60" y="42" width="6" height="6" fill="#FF2E88"/><rect x="66" y="42" width="6" height="6" fill="#FF2E88"/><rect x="72" y="42" width="6" height="6" fill="#FF2E88"/><rect x="78" y="42" width="6" height="6" fill="#FF2E88"/><rect x="84" y="42" width="6" height="6" fill="#FF2E88"/><rect x="90" y="42" width="6" height="6" fill="#FF2E88"/><rect x="96" y="42" width="6" height="6" fill="#FF2E88"/><rect x="102" y="42" width="6" height="6" fill="#FF2E88"/><rect x="6" y="48" width="6" height="6" fill="#FF2E88"/><rect x="12" y="48" width="6" height="6" fill="#FF2E88"/><rect x="18" y="48" width="6" height="6" fill="#FF2E88"/><rect x="24" y="48" width="6" height="6" fill="#FF2E88"/><rect x="30" y="48" width="6" height="6" fill="#FF2E88"/><rect x="36" y="48" width="6" height="6" fill="#FF2E88"/><rect x="42" y="48" width="6" height="6" fill="#FF2E88"/><rect x="48" y="48" width="6" height="6" fill="#FF2E88"/><rect x="54" y="48" width="6" height="6" fill="#FF2E88"/><rect x="60" y="48" width="6" height="6" fill="#FF2E88"/><rect x="66" y="48" width="6" height="6" fill="#FF2E88"/><rect x="72" y="48" width="6" height="6" fill="#FF2E88"/><rect x="78" y="48" width="6" height="6" fill="#FF2E88"/><rect x="84" y="48" width="6" height="6" fill="#FF2E88"/><rect x="90" y="48" width="6" height="6" fill="#FF2E88"/><rect x="96" y="48" width="6" height="6" fill="#FF2E88"/><rect x="6" y="54" width="6" height="6" fill="#FF2E88"/><rect x="12" y="54" width="6" height="6" fill="#FF2E88"/><rect x="18" y="54" width="6" height="6" fill="#FF2E88"/><rect x="24" y="54" width="6" height="6" fill="#FF2E88"/><rect x="30" y="54" width="6" height="6" fill="#FF2E88"/><rect x="36" y="54" width="6" height="6" fill="#FF2E88"/><rect x="42" y="54" width="6" height="6" fill="#FF2E88"/><rect x="48" y="54" width="6" height="6" fill="#FF2E88"/><rect x="54" y="54" width="6" height="6" fill="#FF2E88"/><rect x="60" y="54" width="6" height="6" fill="#FF2E88"/><rect x="66" y="54" width="6" height="6" fill="#FF2E88"/><rect x="72" y="54" width="6" height="6" fill="#FF2E88"/><rect x="78" y="54" width="6" height="6" fill="#FF2E88"/><rect x="84" y="54" width="6" height="6" fill="#FF2E88"/><rect x="90" y="54" width="6" height="6" fill="#FF2E88"/><rect x="96" y="54" width="6" height="6" fill="#FF2E88"/><rect x="6" y="60" width="6" height="6" fill="#FF2E88"/><rect x="12" y="60" width="6" height="6" fill="#FF2E88"/><rect x="18" y="60" width="6" height="6" fill="#FF2E88"/><rect x="24" y="60" width="6" height="6" fill="#FF2E88"/><rect x="30" y="60" width="6" height="6" fill="#FF2E88"/><rect x="36" y="60" width="6" height="6" fill="#FF2E88"/><rect x="42" y="60" width="6" height="6" fill="#FF2E88"/><rect x="48" y="60" width="6" height="6" fill="#FF2E88"/><rect x="54" y="60" width="6" height="6" fill="#FF2E88"/><rect x="60" y="60" width="6" height="6" fill="#FF2E88"/><rect x="66" y="60" width="6" height="6" fill="#FF2E88"/><rect x="72" y="60" width="6" height="6" fill="#FF2E88"/><rect x="78" y="60" width="6" height="6" fill="#FF2E88"/><rect x="84" y="60" width="6" height="6" fill="#FF2E88"/><rect x="90" y="60" width="6" height="6" fill="#FF2E88"/><rect x="96" y="60" width="6" height="6" fill="#FF2E88"/><rect x="12" y="66" width="6" height="6" fill="#FF2E88"/><rect x="18" y="66" width="6" height="6" fill="#FF2E88"/><rect x="24" y="66" width="6" height="6" fill="#FF2E88"/><rect x="30" y="66" width="6" height="6" fill="#FF2E88"/><rect x="36" y="66" width="6" height="6" fill="#FF2E88"/><rect x="42" y="66" width="6" height="6" fill="#FF2E88"/><rect x="48" y="66" width="6" height="6" fill="#FF2E88"/><rect x="54" y="66" width="6" height="6" fill="#FF2E88"/><rect x="60" y="66" width="6" height="6" fill="#FF2E88"/><rect x="66" y="66" width="6" height="6" fill="#FF2E88"/><rect x="72" y="66" width="6" height="6" fill="#FF2E88"/><rect x="78" y="66" width="6" height="6" fill="#FF2E88"/><rect x="84" y="66" width="6" height="6" fill="#FF2E88"/><rect x="90" y="66" width="6" height="6" fill="#FF2E88"/><rect x="18" y="72" width="6" height="6" fill="#FF2E88"/><rect x="24" y="72" width="6" height="6" fill="#FF2E88"/><rect x="30" y="72" width="6" height="6" fill="#FF2E88"/><rect x="36" y="72" width="6" height="6" fill="#FF2E88"/><rect x="42" y="72" width="6" height="6" fill="#FF2E88"/><rect x="48" y="72" width="6" height="6" fill="#FF2E88"/><rect x="54" y="72" width="6" height="6" fill="#FF2E88"/><rect x="60" y="72" width="6" height="6" fill="#FF2E88"/><rect x="66" y="72" width="6" height="6" fill="#FF2E88"/><rect x="72" y="72" width="6" height="6" fill="#FF2E88"/><rect x="78" y="72" width="6" height="6" fill="#FF2E88"/><rect x="84" y="72" width="6" height="6" fill="#FF2E88"/><rect x="24" y="78" width="6" height="6" fill="#FF2E88"/><rect x="30" y="78" width="6" height="6" fill="#FF2E88"/><rect x="36" y="78" width="6" height="6" fill="#FF2E88"/><rect x="42" y="78" width="6" height="6" fill="#FF2E88"/><rect x="48" y="78" width="6" height="6" fill="#FF2E88"/><rect x="54" y="78" width="6" height="6" fill="#FF2E88"/><rect x="60" y="78" width="6" height="6" fill="#FF2E88"/><rect x="66" y="78" width="6" height="6" fill="#FF2E88"/><rect x="72" y="78" width="6" height="6" fill="#FF2E88"/><rect x="78" y="78" width="6" height="6" fill="#FF2E88"/><rect x="84" y="78" width="6" height="6" fill="#FF2E88"/><rect x="90" y="78" width="6" height="6" fill="#FF2E88"/><rect x="24" y="84" width="6" height="6" fill="#FF2E88"/><rect x="30" y="84" width="6" height="6" fill="#FF2E88"/><rect x="36" y="84" width="6" height="6" fill="#FF2E88"/><rect x="42" y="84" width="6" height="6" fill="#FF2E88"/><rect x="48" y="84" width="6" height="6" fill="#FF2E88"/><rect x="54" y="84" width="6" height="6" fill="#FF2E88"/><rect x="60" y="84" width="6" height="6" fill="#FF2E88"/><rect x="66" y="84" width="6" height="6" fill="#FF2E88"/><rect x="72" y="84" width="6" height="6" fill="#FF2E88"/><rect x="78" y="84" width="6" height="6" fill="#FF2E88"/><rect x="36" y="90" width="6" height="6" fill="#FF2E88"/><rect x="42" y="90" width="6" height="6" fill="#FF2E88"/><rect x="48" y="90" width="6" height="6" fill="#FF2E88"/><rect x="54" y="90" width="6" height="6" fill="#FF2E88"/><rect x="60" y="90" width="6" height="6" fill="#FF2E88"/><rect x="66" y="90" width="6" height="6" fill="#FF2E88"/><rect x="42" y="96" width="6" height="6" fill="#FF2E88"/><rect x="48" y="96" width="6" height="6" fill="#FF2E88"/><rect x="54" y="96" width="6" height="6" fill="#FF2E88"/><rect x="60" y="96" width="6" height="6" fill="#FF2E88"/><rect x="48" y="102" width="6" height="6" fill="#FF2E88"/><rect x="54" y="102" width="6" height="6" fill="#FF2E88"/><rect x="-6" y="37.8" width="48" height="2.4" fill="#00F0FF"/><rect x="24" y="85.8" width="24" height="2.4" fill="#00F0FF"/></svg></a>
-      <p class="footer-tagline">A good AI. Honest by design.</p>
+<footer class="deep">
+  <div class="deep-pic" data-dir="pool/foot/"><picture><source media="(max-width: 680px)" srcset="pool/foot/day-m.webp"><img src="pool/foot/day.webp" width="1600" height="840" alt="The diving well, half in and half out of the water: up top the diving boards, the trees and leva working on the deck, and down below, Em swimming along the bottom after the rings" loading="lazy" decoding="async"></picture><video muted loop playsinline preload="none" aria-hidden="true" tabindex="-1"></video><button class="deep-stop" type="button" hidden>Pause</button></div>
+  <div class="deep-in">
+    <div class="deep-go"><p>Jump in</p><a class="deep-btn" href="park3d.html">Play free</a></div>
+    <div class="deep-cols">
+      <div class="deep-me"><a class="deep-logo" href="index.html" aria-label="leva, home">leva<svg viewBox="0 0 19 18" shape-rendering="crispEdges" aria-hidden="true"><path fill="#FF2E88" d="M2 0h6v1h-6zM10 0h6v1h-6zM1 1h16v1h-16zM1 2h1v1h-1zM6 2h11v1h-11zM0 3h2v1h-2zM6 3h12v1h-12zM0 4h2v1h-2zM6 4h12v1h-12zM1 5h2v1h-2zM7 5h12v1h-12zM0 6h17v1h-17zM0 7h18v1h-18zM1 8h16v1h-16zM1 9h16v1h-16zM1 10h16v1h-16zM2 11h14v1h-14zM3 12h12v1h-12zM4 13h12v1h-12zM4 14h10v1h-10zM6 15h6v1h-6zM7 16h4v1h-4zM8 17h2v1h-2z"/><path fill="#FF96C8" d="M2 2h4v1h-4zM2 3h4v1h-4zM2 4h4v1h-4zM3 5h4v1h-4z"/></svg></a><p>A good AI. Honest by design. He lives at Levagood Pool, a real place in Dearborn, Michigan, and he'd love the company.</p></div>
+      <div><b>Play</b><ul><li><a href="park3d.html">Play free</a></li><li><a href="game.html#new">What's new</a></li><li><a href="park3d.html?at=dive">The high dive</a></li><li><a href="park3d.html?at=soccer">Soccer</a></li><li><a href="park3d.html?at=football">Flag football</a></li><li><a href="park3d.html?at=hockey">Roller hockey</a></li><li><a href="park3d.html?at=tennis">Tennis</a></li></ul></div><div><b>The pool</b><ul><li><a href="pool.html" aria-current="page">How it started</a></li><li><a href="pool.html#map">The old pixel map</a></li><li><a href="pool.html#crew">Your crew card</a></li><li><a href="world.html">The crew</a></li><li><a href="game.html">All about the game</a></li><li><a href="index.html?play=1">Invaders</a></li></ul></div><div><b>leva</b><ul><li><a href="index.html#what">What leva is</a></li><li><a href="index.html#guides">What guides leva</a></li><li><a href="work.html">leva at work</a></li><li><a href="about.html">Our story</a></li></ul></div><div><b>Help</b><ul><li><a href="mailto:ai@levagood.com">ai@levagood.com</a></li><li><a href="account.html">Sign in</a></li><li><a href="terms.html">Terms</a></li><li><a href="privacy.html">Privacy</a></li></ul></div>
     </div>
-    <div class="footer-links">
-      <div class="footer-col">
-        <div class="footer-col-head">Product</div>
-        <a href="index.html#what">What leva is</a>
-        <a href="index.html#guides">What guides leva</a>
-        <a href="about.html">About</a>
-      </div>
-      <div class="footer-col">
-        <div class="footer-col-head">Company</div>
-        <a href="about.html">Our story</a>
-        <a href="pool.html">The pool</a>
-        <a href="game.html">Levagood Park, the game</a>
-        <a href="park3d.html">Play the park in 3D</a>
-        <a href="mailto:ai@levagood.com">ai@levagood.com</a>
-      </div>
-      <div class="footer-col">
-        <div class="footer-col-head">Legal</div>
-        <a href="terms.html">Terms of Service</a>
-        <a href="privacy.html">Privacy Policy</a>
-      </div>
-    </div>
-  </div>
-  <div class="footer-bottom">
-    <div class="wrap">&copy; 2026 levagood, Inc. All rights reserved.</div>
+    <div class="deep-end"><span>&copy; 2026 levagood, Inc.</span><span>Every picture of the park came out of the game.</span></div>
   </div>
 </footer>
 
 <script src="pool-gate.js?v=3"></script>
 <script src="pool-weather.js?v=1"></script>
 <script src="pool-radio.js?v=2"></script>
-<script src="pool/leva-card.js?v=8"></script>
-<script src="pool-life.js?v=18"></script>
+<script src="pool/leva-card.js?v=9"></script>
+<script src="pool-life.js?v=19"></script>
 <script>
 (function(){
   // scale the 1440 x 840 stage to the page width
@@ -1700,6 +1576,8 @@
 })();
 </script>
 <script src="pool-roofball.js?v=1"></script>
+<script src="pool/page/pool.js?v=1"></script>
 <script src="leva-chat.js?v=15"></script>
+<script src="pool/foot/foot.js?v=1" defer></script>
 </body>
 </html>

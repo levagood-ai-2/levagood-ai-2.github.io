@@ -49,8 +49,8 @@ export function createCard(o){
     tube: {g: 'a', text: 'Climb on the tube in the pool.', need: 1},
     laps: {g: 'a', text: 'Swim 2 laps, wall to wall and back.', need: 2},
     rings: {g: 'a', text: 'Go under and get a ring off the bottom.', need: 1},
-    glenn: {g: 'b', text: 'Ask Ranger Glenn about Dearborn.', need: 1},
-    tour: {g: 'c', text: 'Ride around the park with Ranger Glenn.', need: 1},
+    glenn: {g: 'b', text: 'Ask Ranger Glenn about Dearborn.', need: 1, quiet: 1},
+    tour: {g: 'c', text: 'Ride around the park with Ranger Glenn.', need: 1, quiet: 1},      // they still count if you do them, but nobody gets sent
     litter: {g: 'c', text: 'Pick up 3 pieces of trash.', need: 3},
     hug: {g: 'b', text: 'Give somebody a hug.', need: 1},
     order: {g: 'b', text: 'Ask somebody to do something for you.', need: 1},
@@ -63,10 +63,11 @@ export function createCard(o){
     football: {g: 'c', text: 'Play a game of flag football.', need: 1},
     recess: {g: 'c', text: 'Play on 3 things at a playground.', need: 3},
     bars: {g: 'c', text: 'Make it all the way across the monkey bars.', need: 1},
-    swing: {g: 'a', text: 'Jump off a swing.', need: 1}
+    swing: {g: 'a', text: 'Jump off a swing.', need: 1},
+    flipoff: {g: 'b', text: 'Do a flip off a swing.', need: 1}
   };
   function newList(){ const rnd = LC.seeded('park list ' + LC.today());
-    const ids = ['a', 'b', 'c'].map(g => { const all = Object.keys(JOBS).filter(id => JOBS[id].g === g), pickFrom = all.filter(id => !JOBS[id].ok || JOBS[id].ok()), first = all[Math.floor(rnd() * all.length)]; return pickFrom.includes(first) ? first : pickFrom[0]; });
+    const ids = ['a', 'b', 'c'].map(g => { const all = Object.keys(JOBS).filter(id => JOBS[id].g === g && !JOBS[id].quiet), pickFrom = all.filter(id => !JOBS[id].ok || JOBS[id].ok()), first = all[Math.floor(rnd() * all.length)]; return pickFrom.includes(first) ? first : pickFrom[0]; });
     save.list = {day: LC.today(), jobs: ids.map(id => ({id, n: 0})), done: false}; store(); }
   function listNow(){ if (!save.list || save.list.day !== LC.today() || !save.list.jobs.every(j => JOBS[j.id])) newList(); return save.list; }
   function job(id, n = 1){ if (!ready) return; const L = listNow(); let changed = false;
@@ -99,7 +100,7 @@ export function createCard(o){
     else if (kind === 'order'){ if (v !== 'asked'){ save.n.orders++; award(capped('social', W.talk)); if (save.n.orders >= 5) badge('boss'); } job('order'); }
     else if (kind === 'tube'){ job('tube'); if (v && v.far) badge('captain'); }
     else if (kind === 'suit') job('suit');
-    else if (kind === 'play'){ d.toys = d.toys || {}; if (!d.toys[v]){ d.toys[v] = 1; award(capped('play', W.play)); job('recess'); } if (v === 'bars') job('bars'); if (v === 'jumpoff') job('swing'); }
+    else if (kind === 'play'){ d.toys = d.toys || {}; if (!d.toys[v]){ d.toys[v] = 1; award(capped('play', W.play)); job('recess'); } if (v === 'bars') job('bars'); if (v === 'jumpoff') job('swing'); if (v === 'flip') job('flipoff'); }
     else if (kind === 'recess') badge('recess');
     else if (kind === 'hockey' && v){ if (v.kind === 'game'){ job('hockey'); const p = capped('play', v.won ? W.roofWon : W.roofPlayed); if (p){ note({kind: 'Roller hockey', title: v.won ? `You won, ${v.you} to ${v.them}` : `Good game, ${v.you} to ${v.them}`, pts: p, icon: 'puck'}); award(p); } if (v.won){ badge('hockey'); if (v.group === 'really') badge('travel'); } if (v.goals >= 3) badge('hattrick'); } }
     else if (kind === 'soccer' && v){ if (v.kind === 'game'){ job('soccer'); const p = capped('play', v.won ? W.roofWon : W.roofPlayed); if (p){ note({kind: 'Soccer', title: v.won ? `You won, ${v.you} to ${v.them}` : `Good game, ${v.you} to ${v.them}`, pts: p, icon: 'sball'}); award(p); } if (v.won){ badge('soccer'); if (v.group === 'really') badge('academy'); } if (v.goals >= 3) badge('hattrick'); if (v.helps >= 3) badge('assist'); } }

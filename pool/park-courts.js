@@ -2,7 +2,7 @@
 // and outside the gate a sign, a rack of rackets and a shelf of sneakers. The rules are in park-tennisrules.js, the game in park-tennis.js.
 import * as THREE from 'three';
 import {mergeGeometries} from 'three/addons/utils/BufferGeometryUtils.js';
-import {SHOES, pieces, racket} from './park-gear.js?v=3';
+import {SHOES, pieces, racket} from './park-gear.js?v=4';
 const PI = Math.PI, S = Math.sin, C = Math.cos;
 const at = (g, x = 0, y = 0, z = 0, rx = 0, ry = 0, rz = 0) => { if (rx) g.rotateX(rx); if (rz) g.rotateZ(rz); if (ry) g.rotateY(ry); g.translate(x, y, z); return g; }, box = (w, h, d, x = 0, y = 0, z = 0, rx = 0, ry = 0, rz = 0) => at(new THREE.BoxGeometry(w, h, d), x, y, z, rx, ry, rz), rod = (r, h, x, y, z, rx = 0, ry = 0, rz = 0, n = 12) => at(new THREE.CylinderGeometry(r, r, h, n), x, y, z, rx, ry, rz);
 const merge = l => mergeGeometries(l.map(g => { const q = g.index ? g.toNonIndexed() : g; for (const k of Object.keys(q.attributes)) if (!['position', 'normal', 'uv'].includes(k)) q.deleteAttribute(k); return q; }), false);

@@ -2987,6 +2987,7 @@
   }
   function showToast(kind, name, pts, icon){
     var box = document.getElementById('toasts'); if (!box) return;
+    if (document.body.classList.contains('attop')){ setTimeout(function(){ showToast(kind, name, pts, icon); }, 700); return; }   // not on top of the picture
     var max = window.matchMedia && window.matchMedia('(max-width: 560px)').matches ? 2 : 3;
     while (box.children.length >= max) box.removeChild(box.firstChild);
     var t = document.createElement('div'); t.className = 'toast';

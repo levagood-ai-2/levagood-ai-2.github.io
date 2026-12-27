@@ -2,7 +2,7 @@
 // The rules are in park-flagrules.js, the field and the ball in park-fields.js, how people throw and reach in park-fieldmoves.js. This puts them together.
 import * as THREE from 'three';
 import {GRID, YD, LEVELS, PALS, QBI, CLOCK, mkRunner, flagRules, rating} from './park-flagrules.js?v=1';
-import {SHOES, suitUp, hairUp} from './park-gear.js?v=3';
+import {SHOES, suitUp, hairUp} from './park-gear.js?v=4';
 import {football} from './park-fields.js?v=1';
 import {tuck, armUp} from './park-fieldmoves.js?v=1';
 import {NAMES, face} from './park-court.js?v=5';

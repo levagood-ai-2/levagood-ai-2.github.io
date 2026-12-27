@@ -1,0 +1,24 @@
+/* The bottom of every page is the deep end: half in the water, half out of it. The picture and the film both came out of the game. */
+footer.deep{--fd:"Barlow Condensed","Arial Narrow","Roboto Condensed",system-ui,sans-serif;--fb:"Nunito","Inter Tight",system-ui,-apple-system,sans-serif;position:relative;isolation:isolate;overflow:hidden;margin:0;padding:0;border:0;background:#05263c;color:#fff;text-align:left;font:600 17px/1.5 var(--fb);letter-spacing:0;-webkit-font-smoothing:antialiased}
+footer.deep *,footer.deep ::before,footer.deep ::after{box-sizing:border-box}
+.deep-pic{position:relative;z-index:-1;height:clamp(430px,51vw,940px);-webkit-mask:linear-gradient(#000 74%,transparent);mask:linear-gradient(#000 74%,transparent)}
+.deep-pic img,.deep-pic video{position:absolute;inset:0;width:100%;height:100%;max-width:none;object-fit:cover;object-position:50% 0;border-radius:0}
+.deep-pic video{opacity:0;transition:opacity .5s}.deep-pic video.up{opacity:1}
+.deep-pic::after{content:"";position:absolute;inset:0;background:linear-gradient(rgba(5,38,60,0) 50%,rgba(5,38,60,.30) 62%,rgba(5,38,60,.80) 84%,#05263c)}
+.deep-in{max-width:1500px;margin:calc(-1*clamp(118px,15.6vw,292px)) auto 0;padding:0 clamp(20px,4.6vw,76px) clamp(26px,2.6vw,40px)}
+.deep-go{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:14px 40px;margin-bottom:clamp(30px,3.8vw,62px)}
+.deep-go p{margin:0;font:800 clamp(76px,12.4vw,204px)/.78 var(--fd);letter-spacing:-.02em;color:#fff;text-shadow:0 .03em .18em rgba(2,24,40,.42)}
+footer.deep a{text-decoration:none;margin:0}
+.deep-btn{display:inline-flex;align-items:center;justify-content:center;min-height:64px;padding:0 38px;border-radius:15px;background:#ff2e88;color:#fff;font:800 31px/1 var(--fd);letter-spacing:.01em;box-shadow:0 8px 24px rgba(2,12,20,.32);transition:background .16s}.deep-btn:hover{background:#e0146c;color:#fff}
+.deep-cols{display:grid;grid-template-columns:minmax(0,1.5fr) repeat(4,minmax(0,1fr));gap:34px clamp(20px,2.8vw,52px)}
+.deep-me .deep-logo{display:inline-flex;align-items:baseline;gap:.14em;font:900 31px/1 "Inter Tight",system-ui,sans-serif;letter-spacing:-.04em;color:#fff}.deep-logo svg{height:.78em;width:auto}
+.deep-me p{margin:13px 0 0;max-width:23em;font:600 17px/1.5 var(--fb);color:#c4dcea}
+.deep-cols ul{list-style:none;margin:0;padding:0}.deep-cols li{margin:0;padding:0}
+.deep-cols b{display:block;margin:0 0 7px;font:800 24px/1 var(--fd);letter-spacing:0;color:#8fdcf7}
+.deep-cols li a{display:inline-block;padding:7px 0;font:700 21px/1.05 var(--fd);letter-spacing:.005em;color:#fff}.deep-cols li a:hover{color:#ff9cc6}
+.deep a:focus-visible,.deep button:focus-visible{outline:3px solid #22d3ee;outline-offset:3px;border-radius:6px}
+.deep-end{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px 30px;margin-top:clamp(28px,3vw,46px);padding-top:18px;border-top:1px solid rgba(255,255,255,.18);font:600 15px/1.5 var(--fb);color:#a9c9dc}
+.deep-stop{position:absolute;z-index:2;right:clamp(14px,1.6vw,26px);top:clamp(14px,1.6vw,26px);min-height:40px;padding:0 15px;border:0;border-radius:10px;background:rgba(7,24,36,.55);color:#fff;font:700 18px/1 var(--fd);cursor:pointer}.deep-stop:hover{background:rgba(7,24,36,.85)}.deep-stop[hidden]{display:none}
+@media (max-width:1020px){.deep-cols{grid-template-columns:repeat(4,minmax(0,1fr))}.deep-me{grid-column:1/-1}}
+@media (max-width:680px){.deep-go p{padding-bottom:.13em}.deep-pic{height:470px}.deep-in{margin-top:-150px}.deep-cols{grid-template-columns:repeat(2,minmax(0,1fr));gap:28px 20px}.deep-cols li a{padding:9px 0}.deep-go{align-items:center}}
+@media (prefers-reduced-motion:reduce){.deep-pic video{display:none}}

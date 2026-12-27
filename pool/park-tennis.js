@@ -2,8 +2,8 @@
 // Play one of the kids, or somebody in the family: whoever you ask says yes. The rules are in park-tennisrules.js, the courts in park-courts.js, the sneakers and rackets in park-gear.js, how people swing in park-tennismoves.js.
 import * as THREE from 'three';
 import {tennisRules, mkRacket, LEVELS, G as GRAV} from './park-tennisrules.js?v=1';
-import {SHOES, racket, junk, suitUp, hairUp} from './park-gear.js?v=3';
-import {RACKETS, PAD, STAND} from './park-courts.js?v=3';
+import {SHOES, racket, junk, suitUp, hairUp} from './park-gear.js?v=4';
+import {RACKETS, PAD, STAND} from './park-courts.js?v=4';
 import {racketArm} from './park-tennismoves.js?v=1';
 import {NAMES, face} from './park-court.js?v=5';
 const R = Math.random, hyp = Math.hypot, PI = Math.PI, TAU = PI * 2, cl = (v, a, b) => v < a ? a : v > b ? b : v, lerp = (a, b, t) => a + (b - a) * t, one = a => a[(R() * a.length) | 0], FL = 0.047;
