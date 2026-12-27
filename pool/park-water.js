@@ -1,7 +1,7 @@
 // The water. Four things make it look like water: the ripples (a patch of real wave math, repeated), the light those ripples bend onto the floor (worked out from the same ripples, so they agree),
 // the rings and wakes people make (a small simulation that follows you around), and what light does going down and coming back up (it bends, and it loses its red first).
 import * as THREE from 'three';
-import {drawPass, fsMat, SKY_GLSL} from './park-look.js?v=2';
+import {drawPass, fsMat, SKY_GLSL} from './park-look.js?v=3';
 const V2 = THREE.Vector2, V3 = THREE.Vector3, V4 = THREE.Vector4, M4 = THREE.Matrix4;
 export const TILE = 5.12, WATER_Y = 0.02;
 const NW = 26;
@@ -102,7 +102,7 @@ export function createWater(scene, tier, sky, renderer){
     renderer.setClearColor(cl, ca); renderer.autoClear = auto; renderer.setRenderTarget(c); }
   // the mirror: the park drawn once more from under the water line, at half size
   let rtM = null; const vcam = new THREE.PerspectiveCamera(), plane = new THREE.Plane(), nrm = new V3(0, 1, 0), at = new V3(), camP = new V3(), view = new V3(), rot = new M4(), look = new V3(), tgt = new V3(), clip = new V4(), q = new V4(), pm = new M4(), fr = new THREE.Frustum(); vcam.layers.set(0); vcam.userData.mirror = true; let tM = 0;
-  function mirror(camera, hide){ U.uPlanar.value = 0; if (!tier.reflect) return; camP.setFromMatrixPosition(camera.matrixWorld); pm.multiplyMatrices(camera.projectionMatrix, camera.matrixWorldInverse); fr.setFromProjectionMatrix(pm); if (camP.y < WATER_Y + 0.05 || !fr.intersectsBox(bounds) || bounds.distanceToPoint(camP) > 110) return;
+  function mirror(camera, hide){ U.uPlanar.value = 0; if (!tier.reflect) return; camP.setFromMatrixPosition(camera.matrixWorld); pm.multiplyMatrices(camera.projectionMatrix, camera.matrixWorldInverse); fr.setFromProjectionMatrix(pm); if (camP.y < WATER_Y + 0.05 || !fr.intersectsBox(bounds) || bounds.distanceToPoint(camP) > (camP.y > 6 ? 110 : 34)) return;      // from out in the park, over the fence, the sky is all you'd see in it
     { const now = performance.now(); if (rtM && now - tM < 24){ U.uPlanar.value = 1; return; } tM = now; }   // the water moves; a mirror one frame old looks the same
     if (!rtM){ const sz = renderer.getDrawingBufferSize(new V2()); rtM = new THREE.WebGLRenderTarget(Math.max(256, Math.round(Math.min(sz.x * 0.5, 1280))), Math.max(256, Math.round(Math.min(sz.x * 0.5, 1280) * sz.y / sz.x)), {type: THREE.HalfFloatType}); U.tRefl.value = rtM.texture; }
     at.set(camP.x, WATER_Y, camP.z); view.subVectors(at, camP).reflect(nrm).negate().add(at); rot.extractRotation(camera.matrixWorld); look.set(0, 0, -1).applyMatrix4(rot).add(camP); tgt.subVectors(at, look).reflect(nrm).negate().add(at); vcam.position.copy(view); vcam.up.set(0, 1, 0).applyMatrix4(rot).reflect(nrm); vcam.lookAt(tgt); vcam.near = camera.near; vcam.far = camera.far; vcam.updateMatrixWorld(); vcam.projectionMatrix.copy(camera.projectionMatrix); vcam.matrixWorldInverse.copy(vcam.matrixWorld).invert();

@@ -49,7 +49,9 @@ export function stalls(pitch = 2.75, deep = 5.2){ let seed = 77; const rnd = () 
 const H = Math.SQRT1_2;
 // the open field up by Wilson, past the woods: five little hills, for sledding in January and for the Ranger Mobile the rest of the year. [x, z, how wide, how high]
 export const HILLS = [[72, -152, 5.4, 1.00], [87, -161, 5.8, 1.25], [103, -152, 5.4, 1.00], [95, -137, 5.0, 0.90], [118, -141, 5.4, 1.05]];
-export const hill = (x, z) => { let h = 0; for (const [hx, hz, r, H] of HILLS){ const d = Math.hypot(x - hx, z - hz); if (d < r) h = Math.max(h, H * (0.5 + 0.5 * Math.cos(Math.PI * d / r))); } return h; };
+const MOUND = [[0, 0.26], [0.45, 0.26], [1.0, 0.215], [1.8, 0.10], [2.4, 0.035], [2.85, 0]];      // how a pitcher's mound falls away from the middle (the same numbers it's built from in park-yard.js)
+/** the ground where it isn't flat: the hills, and the four pitcher's mounds */
+export const hill = (x, z) => { let h = 0; for (const [hx, hz, r, H] of HILLS){ const d = Math.hypot(x - hx, z - hz); if (d < r) h = Math.max(h, H * (0.5 + 0.5 * Math.cos(Math.PI * d / r))); } for (const q of DIAMONDS){ const dx = x - q.home[0] - q.dir[0] * 14.2, dz = z - q.home[1] - q.dir[1] * 14.2; if (dx > 2.85 || dx < -2.85 || dz > 2.85 || dz < -2.85) continue; const d = Math.hypot(dx, dz); for (let i = 1; i < 6; i++) if (d < MOUND[i][0]){ const a = MOUND[i - 1], b = MOUND[i]; h = Math.max(h, a[1] + (b[1] - a[1]) * (d - a[0]) / (b[0] - a[0])); break; } } return h; };
 export const DIAMONDS = [      // in the order the park's own data lists them, so the stars you found stay found
   {n: 3, home: [-155.3, 126.0], dir: [H, -H], dirt: [-131.2, 98.8, 26.5], path: [[-164.4, 19.4], [-103.8, 19.4], [-90, 22.6], [-76.8, 30.6], [-66.5, 40.9], [-57.6, 54.1], [-53.2, 68.8], [-51.5, 85], [-51.8, 127.9], [-109.1, 127.9]], close: [[-159.5, 130]]},
   {n: 1, home: [12.0, -59.6], dir: [-H, H], dirt: [-10.0, -37.1, 25.6], path: [[-26.8, -59.7], [-86.5, -55.9], [-85.6, -44.4], [-81.2, -25.3], [-72.4, -7.6], [-60.6, 8.5], [-45.9, 23.2], [-29.7, 34.4], [-12.1, 39.7], [10.6, 41.8], [12.1, -9.1]], close: [[16, -63.5]]},

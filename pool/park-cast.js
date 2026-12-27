@@ -3,7 +3,9 @@
 // loadCast() fetches the pack once; person() makes one of them; Poser drives the skeleton from motion capture, from the park's own poses, or a mix.
 import * as THREE from 'three';
 import { suitPatch, suitUniforms, dress, skirt } from './park-suits.js?v=2';
-import { kitPatch, kitUniforms, dressKit } from './park-kit.js?v=2';
+import { kitPatch, kitUniforms, dressKit } from './park-kit.js?v=3';
+import {plant} from './park-feet.js?v=1';
+import {createPony} from './park-pony.js?v=1';
 
 const V3 = THREE.Vector3, Q4 = THREE.Quaternion, DOWN = new V3(0, -1, 0);
 const TYPES = {i16: Int16Array, i8: Int8Array, u16: Uint16Array, u8: Uint8Array, f32: Float32Array};
@@ -99,7 +101,13 @@ function hairPatch(m, U){
       .replace('#include <alphatest_fragment>', '#ifdef USE_ALPHATEST\n diffuseColor.a = smoothstep(alphaTest, alphaTest + max(fwidth(diffuseColor.a), 0.02) * 1.6, diffuseColor.a); if (diffuseColor.a <= 0.02) discard;\n#endif')
       .replace('#include <lights_fragment_end>', `#include <lights_fragment_end>
         #if NUM_DIR_LIGHTS > 0
-        { vec3 px = dFdx(-vViewPosition), py = dFdy(-vViewPosition); vec2 ux = dFdx(vMapUv), uy = dFdy(vMapUv); vec3 T = normalize(py * ux.x - px * uy.x + vec3(1e-6)); T = normalize(T - normal * dot(T, normal));
+        { vec3 px = dFdx(-vViewPosition), py = dFdy(-vViewPosition);
+          #ifdef USE_MAP
+            vec2 ux = dFdx(vMapUv), uy = dFdy(vMapUv);
+          #else
+            vec2 ux = vec2(0.0, 1.0), uy = vec2(1.0, 0.0);
+          #endif
+          vec3 T = normalize(py * ux.x - px * uy.x + vec3(1e-6)); T = normalize(T - normal * dot(T, normal));
           vec3 Ls = directionalLights[ 0 ].direction, Vs = normalize(vViewPosition), Hs = normalize(Ls + Vs); float lit = sunAt(), wl = saturate(dot(normal, Ls) * 0.6 + 0.4), g = dot(diffuseColor.rgb, vec3(0.33)) * 6.0;
           float t1 = dot(normalize(T + normal * (0.12 + (g - 0.5) * 0.10)), Hs), t2 = dot(normalize(T - normal * (0.10 - (g - 0.5) * 0.12)), Hs), s1 = pow(max(0.0, 1.0 - t1 * t1), mix(46.0, 90.0, uWet)), s2 = pow(max(0.0, 1.0 - t2 * t2), 14.0);
           reflectedLight.directSpecular *= 0.38; reflectedLight.indirectSpecular *= 0.6;       // hair shines in bands, not all over
@@ -132,6 +140,8 @@ export async function loadCast(base = 'pool/cast/', {tier = {name: 'high'}, ver 
 const WHITE1 = (() => { let t = null; return () => { if (!t){ t = new THREE.DataTexture(new Uint8Array([90, 0, 0, 255]), 1, 1); t.needsUpdate = true; } return t; }; })();
 const FLAT = {}, flat = (k, c) => FLAT[k] || (FLAT[k] = (() => { const t = new THREE.DataTexture(new Uint8Array(c), 1, 1); t.colorSpace = THREE.SRGBColorSpace; t.needsUpdate = true; return t; })());      // one plain color, for a skirt, or for a picture that never arrived
 const HEADISH = {head: 1, shell: 1, hair: 1}, HIP0 = {F: 0.9233, M: 0.8952, K: 0.7073};
+/** the same shape without the part that's inside something */
+function bare(g, inside){ const p = g.attributes.position, I = g.index.array, H = new Uint8Array(p.count), out = []; for (let i = 0; i < p.count; i++) H[i] = inside(p.getX(i), p.getY(i), p.getZ(i)) ? 1 : 0; for (let i = 0; i < I.length; i += 3) if (!(H[I[i]] && H[I[i + 1]] && H[I[i + 2]])) out.push(I[i], I[i + 1], I[i + 2]); const q = new THREE.BufferGeometry(); for (const k in g.attributes) q.setAttribute(k, g.attributes[k]); q.setIndex(new THREE.BufferAttribute(new Uint16Array(out), 1)); if (g.morphAttributes.position){ q.morphAttributes.position = g.morphAttributes.position; q.morphTargetsRelative = true; } q.boundingSphere = g.boundingSphere; return q; }
 /** One of the cast. o: {cloth: tint, skin: tint, hair: tint}. Returns the group, the bones by name, and the handles the game uses. */
 function makePerson(C, id, o){
   const E = C.man.people[id], names = E.bones, par = E.parent, info = Object.assign({}, E.info), n = names.length, jp = C.arr(E.pack, 'f32', E.jp), jq = C.arr(E.pack, 'f32', E.jq), root = new THREE.Group(), bones = [], B = {}, Wp = [], Wq = [];
@@ -155,15 +165,22 @@ function makePerson(C, id, o){
     shape(m, v){ const l = morphs[m]; if (l) for (const [q, i] of l) q.morphTargetInfluences[i] = v; },
     wet(w){ U0.uWet.value = w; }, fade(a){ U0.uFade.value = a; }, wears(o = root){ fadeWith(o, U0); },
     lod(l){ if (l === P.lodNow) return; P.lodNow = l; for (const k in meshes){ const m = meshes[k]; m.geometry = m.userData.L[l]; m.castShadow = !(k === 'hair' && (l === 2 || info.comb)); } },
+    /** a shoe or a skate hides the foot that's in it, so a toe never comes through. key: which kind it is, inside(x, y, z): is that spot in there? (x and z from the ankle, y up from the floor). Nothing: their own feet back */
+    shod(key, inside){ if ((key || '') === P.shoeOn) return; P.shoeOn = key || ''; const ft = Wp[P.idx.footL]; if (!ft) return; for (const k of ['body', 'gear']){ const m = meshes[k]; if (!m) continue; const G = C.geometry(id, k), S = G.shod || (G.shod = {}); m.userData.L = key ? S[key] || (S[key] = G.L.map(g => bare(g, (x, y, z) => inside(Math.abs(x) - Math.abs(ft.x), y, z - ft.z)))) : G.L; m.geometry = m.userData.L[P.lodNow]; } }, shoeOn: '',
     joint(name){ return Wp[P.idx[name]].clone(); }, suitKind: SK, suit: null, kitOn: false, tucked: false,
     /** tuck the hair in under a helmet that's {w, d, top, z} big. Nothing: let it back out */
     tuck(h){ if (h){ const j = P.joint('head'); U0.uCap.value.set(j.x, j.y, j.z, 0.88); U0.uCapS.value.set(h.w, h.top, h.d, h.z || 0); } if (!!h === P.tucked) return; P.tucked = !!h; for (const k of ['hair', 'shell']){ const m = meshes[k] && meshes[k].material; if (!m) continue; m.defines = m.defines || {}; if (h) m.defines.CAP = ''; else delete m.defines.CAP; m.needsUpdate = true; } },
+    /** hair up in a ponytail for a game: 'high', or 'low' to come out from under a helmet. Nothing: let it down again. Only long hair goes up (park-pony.js) */
+    pony(how){ const H = meshes.hair, Z = meshes.shell; if (!info.comb || !H || !Z) return false; P.ponyWant = how || ''; if (!P.tail){ if (!how) return false; const frame = b => { const q = new THREE.Object3D(); q.quaternion.copy(Wq[P.idx[b]]).invert(); B[b].add(q); return q; }, stuff = (cut, src) => { const m = new THREE.MeshStandardMaterial({color: '#ffffff', roughness: 0.62, metalness: 0, envMapIntensity: 1}); m.alphaTest = cut; m.alphaToCoverage = true; m.side = THREE.DoubleSide; m.vertexColors = true; return hairPatch(m, Object.assign({}, U0, {tMask: {value: WHITE1()}, uSkin: {value: new V3(1, 1, 1)}, uIn: {value: 0.46}})); };
+      P.tail = createPony({id, meshes, at: frame('head'), body: frame('spine2'), joint: Wp[P.idx.head], neck: Wp[P.idx.neck], tone: info.tone, donor: () => C.made.em, skull: (map, from) => { const m = new THREE.MeshStandardMaterial({color: '#ffffff', roughness: 1, metalness: 0, envMapIntensity: 1}); m.map = map; m.normalMap = from.material.normalMap; m.normalScale.copy(from.material.normalScale); skinPatch(m, Object.assign({}, U0, {tMask: from.userData.U.tMask, uSkin: {value: new V3(1, 1, 1)}}), 'head', '', null); return m; }, strand: () => stuff(0.34), solid: () => stuff(0.4), wears: m => fadeWith(m, U0), skin: geometry => { const m = new THREE.SkinnedMesh(geometry, meshes.body.material); m.name = id + ':yoke'; m.receiveShadow = m.castShadow = true; m.frustumCulled = false; m.layers.mask = meshes.body.layers.mask; root.add(m); m.bind(skel, new THREE.Matrix4()); return m; }}); if (!P.tail) return false; P.tail.G.traverse(q => { q.layers.mask = meshes.body.layers.mask; }); }
+      P.tail.show(how || ''); for (const m of [H, Z]){ m.userData.off = !!how; m.visible = !how && !!m.userData.on; } return true; },
     /** put a hockey jersey and shorts on over whatever they're wearing: {a, b, c, name, num, crest}. Nothing: take it off */
     kit(s){ const m = meshes.body && meshes.body.material; if (!m || !UK) return false; if (s) dressKit(UK, s); if (!!s !== P.kitOn){ P.kitOn = !!s; m.defines = m.defines || {}; if (s) m.defines.KIT = ''; else delete m.defines.KIT; m.needsUpdate = true; if (meshes.skirt) meshes.skirt.visible = !s && !!P.suit && P.suit.style === 'dress'; } return true; },
     /** what they have on to swim: {style, pattern, a, b, words}. See park-suits.js */
     dress(s){ if (!SK || !s) return; P.suit = s; const own = s.style === 'own' && SK === 'K', bm = meshes.body && meshes.body.material;
       const go = () => { dress(SK, US, s); const want = s.style === 'dress' && SK === 'F'; if (want && !meshes.skirt){ const mm = new THREE.MeshStandardMaterial({color: '#ffffff', roughness: 1, metalness: 0, side: THREE.DoubleSide}), UU = Object.assign({}, U0, US, {tMask: {value: WHITE1()}, uSkin: {value: new V3(1, 1, 1)}, uAll: {value: 1}, uDe: {value: new THREE.Vector4(0, 0, 0, 0.7233)}}); mm.map = flat('cloth', [143, 143, 143, 255]); skinPatch(mm, UU, 'body', SK); const sk = skirt({names, wide: info.wide || 1}, SZ, mm); sk.userData.L = [sk.geometry, sk.geometry, sk.geometry]; sk.userData.U = UU; sk.layers.mask = meshes.body.layers.mask; root.add(sk); sk.bind(skel, new THREE.Matrix4()); meshes.skirt = sk; if (P.onMesh) P.onMesh(sk); } if (meshes.skirt) meshes.skirt.visible = want; };
       if (!info.alt || !bm) return go(); if (!P.ownMap) P.ownMap = C.tex(E.parts.body.tex + '.webp', true); return (own ? P.ownMap : C.tex(info.alt + '.webp', true)).then(t => { if (P.suit !== s) return; if (t){ const first = !bm.map; bm.map = t; if (first) bm.needsUpdate = true; } go(); }); }};
+  (C.made || (C.made = {}))[id] = P;
   if (o.suit) P.dress(o.suit); else if (SK) P.dress({style: SK === 'K' && info.alt ? 'own' : SK === 'M' ? 'trunks' : SK === 'K' ? 'tee' : 'one', pattern: 0, a: '#1c2750', b: '#f4f3ee'});
   // the eyes and lids turn about the head's own axes
   { const h = P.idx.head, qh = h === undefined ? null : Wq[h], hi = qh && qh.clone().invert(), q = new Q4(), e = new THREE.Euler();
@@ -190,7 +207,7 @@ export class Poser {
   constructor(C, p, o = {}){
     this.C = C; this.p = p; const nb = C.bones.length; this.nb = nb; this.set = Object.assign({}, CLIPSETS[o.set || 'f'], o.clips || {}); this.ratio = p.hip / (this.set.hip0 || 0.9); this.map = C.bones.map(b => p.idx[b]); this.robot = !!o.robot;
     this.qa = new Float32Array(nb * 4); this.qb = new Float32Array(nb * 4); this.qg = new Float32Array(nb * 4); this.qp = new Float32Array(nb * 4); this.out = new Float32Array(nb * 4); this.pa = [0, 0, 0]; this.pb = [0, 0, 0];
-    this.cur = {c: C.clips[this.set.idle[0]], t: Math.random() * 6}; this.prev = null; this.fade = 1; this.fadeT = 0.3; this.kind = 'idle'; this.wp = 0; this.s = {}; this.gw = 0; this.look = [0, 0]; this.lean = [0, 0]; this.upper = C.bones.map(b => UPPER.test(b)); this.armB = C.bones.map(b => /^(clav|arm|fore|hand|f\d)/.test(b)); this.hipY = p.hip;
+    this.cur = {c: C.clips[this.set.idle[0]], t: Math.random() * 6}; this.prev = null; this.fade = 1; this.fadeT = 0.3; this.kind = 'idle'; this.wp = 0; this.s = {}; this.gw = 0; this.look = [0, 0]; this.lean = [0, 0]; this.upper = C.bones.map(b => UPPER.test(b)); this.armB = C.bones.map(b => /^(clav|arm|fore|hand|f\d)/.test(b)); this.armS = C.bones.map(b => b.slice(-1)); this.hipY = p.hip;
     // the neutral stance: arms straight down, legs straight down, everything else the way it was built
     const N = this.N = new Float32Array(nb * 4), I = C.CI, wp = b => p.Wp[p.idx[b]], wq = b => p.Wq[p.idx[b]], put = (b, q) => q.toArray(N, I[b] * 4), dn = DOWN, d = new V3(), q = new Q4(), q2 = new Q4(), ONE = new Q4();
     C.bones.forEach(b => put(b, wq(b)));
@@ -202,6 +219,8 @@ export class Poser {
     this.fing = []; for (const s of ['L', 'R']) for (let f = 0; f < 5; f++) for (let k = 0; k < 3; k++){ const b = 'f' + f + k + s, pi = this.par[I[b]], pq = new Q4().fromArray(N, pi * 4).invert(), loc = pq.clone().multiply(new Q4().fromArray(N, I[b] * 4)), ax = (f === 0 ? new V3(0.75, s === 'L' ? 0.4 : -0.4, s === 'L' ? -0.5 : 0.5) : new V3(0, 0, s === 'L' ? -1 : 1)).normalize().applyQuaternion(pq); this.fing.push({i: I[b], f, k, s, loc, ax}); }
     this.G = new Float32Array(nb * 4);
     this.chains = ['hb', 'hl', 'hr', 'pt'].filter(c => p.B[c + '0']).map(c => { const a = p.Wp[p.idx[c + '0']], b = p.Wp[p.idx[c + '1']], L = a.distanceTo(b); return {b: [p.B[c + '0'], p.B[c + '1']], L, tip: L, rest: a.clone().sub(p.Wp[p.idx.head]), x: [new V3(), new V3()], v: [new V3(), new V3()], on: false, back: c === 'hb' || c === 'pt'}; });
+    // the shape of their back, shirt and all, and how the hair lies on it when they stand up straight. It never goes deeper than that, however they lean
+    if (p.B.spine2 && this.chains.length){ const c0 = p.Wp[p.idx.spine2], hy = p.Wp[p.idx.head].y - c0.y; this.chestBind = p.Wq[p.idx.spine2].clone().invert(); this.back = backLine(p, c0); const H = p.meshes.hair; for (const c of this.chains){ const m = p.Wp[p.idx.head].clone().add(c.rest), y0 = m.y - c0.y, z0 = m.z - c0.z; c.z = z0; c.high = Math.max(y0, hy); c.wide = 0.17 * p.top / 1.7; c.in_ = c.back && H ? [inner(H, c0, y0 - c.L * 0.5) - z0, inner(H, c0, y0 - c.L) - z0, inner(H, c0, y0 - c.L * 2) - z0] : null; } }
     this.headBind = p.idx.head !== undefined ? p.Wq[p.idx.head].clone().invert() : new Q4();
   }
   sample(c, t, q, pos, far){
@@ -236,7 +255,7 @@ export class Poser {
     const s = this.s; for (const key in P){ const v = P[key]; if (typeof v === 'number'){ const f = s[key]; s[key] = f === undefined ? v : f + (v - f) * k; } else if (v && v.length === 3){ const f = s[key] || (s[key] = [v[0], v[1], v[2]]); f[0] += ang(f[0], v[0]) * k; f[1] += ang(f[1], v[1]) * k; f[2] += ang(f[2], v[2]) * k; } }
     if (this.wp > 0 || this.gw > 0 || pet) this.park(r, s);
     // ---- together
-    const o = this.out; for (let i = 0; i < nb; i++){ const w = Math.max(this.wp, this.armB[i] ? (pet ? 0.75 : this.gw) : 0); if (w <= 0) for (let j = i * 4, e = j + 4; j < e; j++) o[j] = q[j]; else if (w >= 1) for (let j = i * 4, e = j + 4; j < e; j++) o[j] = this.qp[j]; else mix4(o, i * 4, q, i * 4, this.qp, i * 4, w); }
+    const o = this.out; for (let i = 0; i < nb; i++){ const w = Math.max(this.wp, this.armB[i] ? (pet ? 0.75 : r.holding && r.holdSide && this.armS[i] !== r.holdSide ? 0 : this.gw) : 0); if (w <= 0) for (let j = i * 4, e = j + 4; j < e; j++) o[j] = q[j]; else if (w >= 1) for (let j = i * 4, e = j + 4; j < e; j++) o[j] = this.qp[j]; else mix4(o, i * 4, q, i * 4, this.qp, i * 4, w); }
     const wp = this.wp, hy = pa[1] * (1 - wp) + (this.p.hip + (s.hipY || 0)) * wp, hx = pa[0] * (1 - wp) - (s.hipX || 0) * wp, hz = pa[2] * (1 - wp);
     // ---- the lean into a turn or a start, and the head: it looks where the eyes went
     const la = Math.min(1, dt * 7), L = this.look, H = s.head || [0, 0, 0], hk = cap ? (st === 'talk' || st === 'cheer' || st === 'sing' ? 0.45 : GAIT[st] ? 0.0 : 0.8) : 0, yw = (r.face && r.face.headYaw) || 0, pt = (r.face && r.face.headPitch) || 0;
@@ -245,9 +264,11 @@ export class Poser {
       if (Math.abs(this.lean[0]) + Math.abs(this.lean[1]) > 0.002){ eul(T, 0, this.lean[0] * 0.6, 0, this.lean[1] * 0.75); mul(T, 4, T, 0, o, I.pelvis * 4); for (let i = 0; i < 4; i++) o[I.pelvis * 4 + i] = T[4 + i]; }
       if (Math.abs(L[0]) + Math.abs(L[1]) > 0.004){ const G = this.G; let a = I.pelvis * 4; for (let i = 0; i < 4; i++) G[i] = o[a + i]; for (const b of ['spine', 'spine1', 'spine2']){ mul(T, 0, G, 0, o, I[b] * 4); for (let i = 0; i < 4; i++) G[i] = T[i]; }
         for (const [b, w] of [['neck', 0.4], ['head', 0.6]]){ const j = I[b] * 4; eul(T, 8, L[1] * w, L[0] * w, 0); mul(T, 0, G, 0, o, j); mul(T, 4, T, 8, T, 0); cmul(o, j, G, 0, T, 4); for (let i = 0; i < 4; i++) G[i] = T[4 + i]; } } }
+    // ---- the feet stay where they're put down (park-feet.js)
+    let fx = hx, fy = hy, fz = hz; if (r.stand && !far && !seated && st !== 'sit' && st !== 'pet' && Math.abs(r.g.rotation.x) + Math.abs(r.g.rotation.z) < 0.02){ const h = this.h3 || (this.h3 = [0, 0, 0]), g3 = r.g.position, at = this.at3 || (this.at3 = {}); h[0] = hx; h[1] = hy; h[2] = hz; at.x = g3.x; at.y = g3.y; at.z = g3.z; at.yaw = r.g.rotation.y; at.k = r.g.scale.x; at.up = this.p.root.position.y; at.fresh = false; plant(this, at, o, h, dt, 1 - wp, !!GAIT[st] && (r.vel || 0) > 0.12, wp >= 0.97 || !this.cur.c); fx = h[0]; fy = h[1]; fz = h[2]; } else if (this.fs) this.fs = null;
     // ---- onto the bones
     const Bn = this.p.bones, mp = this.map; for (let i = 0; i < nb; i++){ const b = Bn[mp[i]].quaternion, j = i * 4; b._x = o[j]; b._y = o[j + 1]; b._z = o[j + 2]; b._w = o[j + 3]; }
-    Bn[mp[I.pelvis]].position.set(hx, hy, hz); this.hipY = hy;
+    Bn[mp[I.pelvis]].position.set(fx, fy, fz); this.hipY = fy;
   }
   park(r, s){
     const T = TMP, N = this.N, I = this.C.CI, q = this.qp, Z = [0, 0, 0], e = (o, a, f = 1) => eul(T, o, a[0] * f, -a[1] * f, -a[2] * f), loc = (b, W, Gp) => { const j = I[b] * 4; mul(T, 56, T, W, N, j); if (Gp < 0) for (let i = 0; i < 4; i++) q[j + i] = T[56 + i]; else cmul(q, j, T, Gp, T, 56); };
@@ -262,19 +283,27 @@ export class Poser {
   }
   // hair that hangs and swings: each lock is two beads on a string that would rather be where the hairdresser left them
   hair(r, dt, wet){
-    if (!this.chains.length) return; const head = this.p.B.head; head.updateWorldMatrix(true, false); head.matrixWorld.decompose(V1, Q1, V2); const under = r.g.position.y < -0.35 && r.state !== 'jump'; Q2.copy(Q1).multiply(this.headBind); dt = Math.min(dt, 0.033); if (dt <= 0) return;
+    if (this.p.tail && this.p.tail.how) return this.p.tail.step(dt, wet); if (this.p.ponyWant && (this.ponyT = (this.ponyT || 0) + dt) > 0.8){ this.ponyT = 0; this.p.pony(this.p.ponyWant); }      // asked for a ponytail before there was anything to make it from: try again
+    if (!this.chains.length) return; const head = this.p.B.head; head.updateWorldMatrix(true, false); head.matrixWorld.decompose(V1, Q1, V2); const under = r.g.position.y < -0.35 && r.state !== 'jump'; Q2.copy(Q1).multiply(this.headBind); dt = Math.min(dt, 0.033); if (dt <= 0) return; const body = this.chestBind ? this.p.B.spine2 : null; if (body){ body.matrixWorld.decompose(CP, CQ, V2); CQ.multiply(this.chestBind); CX.set(1, 0, 0).applyQuaternion(CQ); CY.set(0, 1, 0).applyQuaternion(CQ); CZ.set(0, 0, 1).applyQuaternion(CQ); }
     for (const c of this.chains){ V4.copy(c.rest).applyQuaternion(Q2).add(V1); const a0 = V4; let px = a0.x, py = a0.y, pz = a0.z; V5.set(0, -1, c.back ? -0.10 : 0.02).normalize().applyQuaternion(Q2);       // where it wants to hang
       if (!c.on || Math.abs(c.x[0].x - px) + Math.abs(c.x[0].z - pz) > 1.5){ c.on = true; c.x[0].set(px, py, pz).addScaledVector(V5, c.L); c.x[1].copy(c.x[0]).addScaledVector(V5, c.tip); c.v[0].set(0, 0, 0); c.v[1].set(0, 0, 0); }
       for (let i = 0; i < 2; i++){ const x = c.x[i], v = c.v[i], L = i ? c.tip : c.L, stiff = (i ? 26 : 60) * (1 + wet * 0.6), damp = under ? 5.5 : 6.5 + wet * 4; V6.set(px, py, pz).addScaledVector(V5, L); v.x += ((V6.x - x.x) * stiff - v.x * damp) * dt; v.y += ((V6.y - x.y) * stiff - v.y * damp + (under ? 2.4 : -5.2)) * dt; v.z += ((V6.z - x.z) * stiff - v.z * damp) * dt; x.addScaledVector(v, dt);
         if (r.lg && r.lg.b > 0.02){ const q = r.lg.wall; if (q){ const in_ = 0.030 * r.lg.b - ((x.x - q[0]) * q[3] + (x.y - q[1]) * q[4] + (x.z - q[2]) * q[5]); if (in_ > 0){ x.x += q[3] * in_; x.y += q[4] * in_; x.z += q[5] * in_; v.multiplyScalar(0.9); } } }      // lying back in a chair, it rests on the chair
         // it can't pass through the neck and shoulders
         const dx = x.x - V1.x, dz = x.z - V1.z, dy = x.y - V1.y, rr = 0.075 * (this.p.top / 1.7), d = Math.hypot(dx, dz); if (dy < 0.05 && d < rr && d > 1e-4){ x.x = V1.x + dx / d * rr; x.z = V1.z + dz / d * rr; }
+        // or through their back, shirt and all: the end of this piece, and the middle of it
+        if (body && !(r.lg && r.lg.b > 0.02)){ V6.copy(x).sub(CP); const b = V6.dot(CZ), y = V6.dot(CY); let over = 0; if (Math.abs(V6.dot(CX)) < c.wide && y < c.high){ if (c.in_){ over = b - (lineAt(this.back, y) - c.in_[i + 1] - 0.005); if (i === 0){ const yr = (px - CP.x) * CY.x + (py - CP.y) * CY.y + (pz - CP.z) * CY.z, zr = (px - CP.x) * CZ.x + (py - CP.y) * CZ.y + (pz - CP.z) * CZ.z; over = Math.max(over, 2 * ((b + zr) / 2 - (lineAt(this.back, (y + yr) / 2) - c.in_[0] - 0.005))); } } else if (!c.back) over = c.z - 0.01 - b; } if (over > 0 && over < 0.34){ x.addScaledVector(CZ, c.back ? -over : over); const vn = v.dot(CZ); if (c.back ? vn > 0 : vn < 0) v.addScaledVector(CZ, -vn); } }
         V6.set(x.x - px, x.y - py, x.z - pz); const l = V6.length() || 1; V6.multiplyScalar(1 / l); x.set(px, py, pz).addScaledVector(V6, L);
         V2.copy(DOWN).applyQuaternion(Q2); Q3.setFromUnitVectors(V2, V6).multiply(Q2); if (i === 0){ Q6.copy(Q3); c.b[0].quaternion.copy(Q8.copy(Q1).invert().multiply(Q3)); } else c.b[1].quaternion.copy(Q8.copy(Q6).invert().multiply(Q3));      // turned from where it would hang to where it is
         px = x.x; py = x.y; pz = x.z; } }
   }
 }
-const Q1 = new Q4(), Q2 = new Q4(), Q3 = new Q4(), Q6 = new Q4(), Q8 = new Q4(), V1 = new V3(), V2 = new V3(), V4 = new V3(), V5 = new V3(), V6 = new V3();
+/** how far back their back goes, shirt included, every 4 cm from the waist to the nape. c0: the chest joint */
+function backLine(p, c0){ if (p.backL) return p.backL; const B = new Array(14).fill(0); for (const k of ['body', 'shell']){ const m = p.meshes[k]; if (!m) continue; const a = (m.userData.L ? m.userData.L[0] : m.geometry).attributes.position; for (let i = 0; i < a.count; i++){ const x = a.getX(i) - c0.x, y = a.getY(i) - c0.y, z = a.getZ(i) - c0.z; if (z > 0 || Math.abs(x) > 0.06) continue; const b = Math.round((y + 0.28) / 0.04); if (b >= 0 && b < 14 && z < B[b]) B[b] = z; } } for (let i = 1; i < 14; i++) if (!B[i]) B[i] = B[i - 1]; for (let i = 12; i >= 0; i--) if (!B[i]) B[i] = B[i + 1]; return (p.backL = B); }
+const lineAt = (B, y) => { const f = Math.max(0, Math.min(12.999, (y + 0.28) / 0.04)), i = f | 0; return B[i] + (B[i + 1] - B[i]) * (f - i); };
+/** the side of the hair that lies on them, at a height */
+function inner(H, c0, y0){ const a = (H.userData.L ? H.userData.L[0] : H.geometry).attributes.position; let m = -9; for (let i = 0; i < a.count; i++){ if (Math.abs(a.getY(i) - c0.y - y0) > 0.03 || Math.abs(a.getX(i) - c0.x) > 0.05) continue; const z = a.getZ(i) - c0.z; if (z < -0.02 && z > m) m = z; } return m < -8 ? -0.09 : m; }
+const Q1 = new Q4(), Q2 = new Q4(), Q3 = new Q4(), Q6 = new Q4(), Q8 = new Q4(), V1 = new V3(), V2 = new V3(), V4 = new V3(), V5 = new V3(), V6 = new V3(), CP = new V3(), CX = new V3(), CY = new V3(), CZ = new V3(), CQ = new Q4();
 /** Put a hand where it has to be: around somebody, on a steering wheel, on a pole. The arm is a triangle, solved from where the hand goes.
  *  at: the spot, in the world. pole: which way the elbow points, in the world. w: how much of the way there, 0 to 1. */
 const RA = new Q4(), RB = new Q4(), RC = new Q4(), RD = new Q4(), P0 = new V3(), P1 = new V3(), P2 = new V3(), P3 = new V3(), P4 = new V3(), P5 = new V3(), P6 = new V3();
@@ -282,6 +311,9 @@ const RA = new Q4(), RB = new Q4(), RC = new Q4(), RD = new Q4(), P0 = new V3(),
 const N0 = new V3(), N1 = new V3(), N2 = new V3(), N3 = new V3();
 function rollTo(p, sd, to){ const a = p.B['f10' + sd], b = p.B['f40' + sd], c = p.B['f20' + sd], h = p.B['hand' + sd]; if (!a || !b || !c) return 0; h.updateWorldMatrix(true, false); a.updateWorldMatrix(true, false); b.updateWorldMatrix(true, false); c.updateWorldMatrix(true, false);
   N0.setFromMatrixPosition(c.matrixWorld).sub(N3.setFromMatrixPosition(h.matrixWorld)).normalize(); N1.setFromMatrixPosition(a.matrixWorld).sub(N3.setFromMatrixPosition(b.matrixWorld)); N2.crossVectors(N0, N1).multiplyScalar(sd === 'L' ? 1 : -1); N2.addScaledVector(N0, -N2.dot(N0)); N3.copy(to).addScaledVector(N0, -N0.dot(to)); if (N2.lengthSq() < 1e-8 || N3.lengthSq() < 1e-4) return 0; N2.normalize(); N3.normalize(); return Math.atan2(N1.crossVectors(N2, N3).dot(N0), N2.dot(N3)); }
+/** Taking hold and letting go. When an arm or a leg is told to be somewhere else all at once, start from where it was and let the difference run out, over about a fifth of a second. Only for the playground, where hands and feet go from hold to hold */
+const LIMBS = ['armL', 'foreL', 'handL', 'armR', 'foreR', 'handR', 'thighL', 'calfL', 'footL', 'thighR', 'calfR', 'footR'], SA = new THREE.Quaternion(), SB = new THREE.Quaternion();
+export function easeLimbs(r, dt){ const p = r.cast, A = r.settled || (r.settled = {n: 0}); if (dt > 0.12) A.n = 0; const lim = 0.10 + 10 * dt, k = Math.exp(-dt * 13); for (const n of LIMBS){ const b = p.B[n]; if (!b) continue; const s = A[n] || (A[n] = {to: new THREE.Quaternion(), was: new THREE.Quaternion(), off: new THREE.Quaternion(), on: false}), q = b.quaternion; if (A.n){ if (s.to.angleTo(q) > lim){ s.off.copy(s.was).multiply(SA.copy(q).invert()); s.on = true; } else if (s.on){ SB.identity().slerp(s.off, k); s.off.copy(SB); if (Math.abs(s.off.w) > 0.99998) s.on = false; } } else s.on = false; s.to.copy(q); if (s.on) q.copy(SB.copy(s.off).multiply(q)); s.was.copy(q); } A.n++; }
 export function reachTo(p, sd, at, pole, w = 1, aim = null, face = null){
   const arm = p.B['arm' + sd], fore = p.B['fore' + sd], hand = p.B['hand' + sd]; if (!arm || !fore || !hand || w < 0.004) return;
   arm.updateWorldMatrix(true, false); fore.updateWorldMatrix(false, false); hand.updateWorldMatrix(false, false);

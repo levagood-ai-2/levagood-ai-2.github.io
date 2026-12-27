@@ -3,7 +3,8 @@
 // You have the whole court: you run, you aim, and how well you catch it is how well it comes off. The rules and the ball are in park-ballrules.js; the look and the keys are shared in park-court.js.
 import * as THREE from 'three';
 import {roofWorld, roofRules, FOES, mkP, windUp, GY, R, cl, hyp} from './park-ballrules.js?v=2';
-import {NAMES, face} from './park-court.js?v=4';
+import {NAMES, face} from './park-court.js?v=5';
+import {hairUp} from './park-gear.js?v=3';
 
 const LINES = {
   mel: {about: 'Lobs it up there and hopes.', mine: ['I got one!', 'Ha!', 'Did you see that?'], yours: ['Wait, really? Nice.', 'Good one!', 'No fair, that was good.'], fault: ['Oops. Too much roof.', 'I meant to do that.'], win: ['I won? I won!'], lose: ['Good game! Again?'], long: ['Keep it going!']},
@@ -63,16 +64,16 @@ export function createRoofBall(o){ const {X, Z, scene, kit, save, store} = o;
       store(); result = {title, sub}; const g = S; setTimeout(() => { if (S === g){ if (king) kit.gold(true); pick(); } }, 3300); }
   };
   // ---- starting and stopping ----
-  function seat(n){ n.rb = true; n.busy = true; n.inWater = false; n.moving = false; n.plan = null; n.wps = null; n.y = 0; n.flip = 0; n.a.g.rotation.x = n.a.g.rotation.z = 0; if (n.tag) n.tag.visible = false; if (n.a.cast) n.a.cast.wet(0); }
-  function unseat(n, p){ n.rb = false; n.busy = false; n.x = p.x; n.z = p.z; n.y = 0; n.a.g.position.set(n.x, 0, n.z); n.plan = null; n.wps = null; n.arrived = false; n.hold = 0; if (n.a.set) n.a.set('idle'); if (n.a.face) n.a.face.target = null; }
+  function seat(n){ if (o.free) o.free(n); n.rb = true; n.busy = true; n.inWater = false; n.moving = false; n.plan = null; n.wps = null; n.y = 0; n.flip = 0; n.a.g.rotation.x = n.a.g.rotation.z = 0; if (n.tag) n.tag.visible = false; if (n.a.cast) n.a.cast.wet(0); hairUp(n.a, 'high'); }
+  function unseat(n, p){ hairUp(n.a, ''); n.rb = false; n.busy = false; n.x = p.x; n.z = p.z; n.y = 0; n.a.g.position.set(n.x, 0, n.z); n.plan = null; n.wps = null; n.arrived = false; n.hold = 0; if (n.a.set) n.a.set('idle'); if (n.a.face) n.a.face.target = null; }
   function release(){ if (saved) saved.npc.forEach((n, i) => unseat(n, S ? S.P[i + 1] : {x: XE - 5, z: ZC - 2 + i})); saved = null; }
-  function start(mode, ids){ dlg.classList.remove('on'); result = null; const fresh = !S; release(); const npc = ids.map(i => o.npc(i)).filter(Boolean); npc.forEach(seat); saved = {npc}; if (o.clear) o.clear(XE - 9.4, ZC - 7.4, XE + 0.3, ZC + 7.4); const me = o.player(), run = o.skill(); A = [me, ...npc.map(n => n.a)];
+  function start(mode, ids){ dlg.classList.remove('on'); result = null; const fresh = !S; release(); const npc = ids.map(i => o.npc(i)).filter(Boolean); npc.forEach(seat); hairUp(o.player(), 'high'); saved = {npc}; if (o.clear) o.clear(XE - 9.4, ZC - 7.4, XE + 0.3, ZC + 7.4); const me = o.player(), run = o.skill(); A = [me, ...npc.map(n => n.a)];
     const P = [mkP({id: o.who(), human: true, speed: 5.7 * run.run}), ...npc.map(n => mkP({id: n.id, sk: FOES[n.id] || FOES.guard, speed: (FOES[n.id] || FOES.guard).speed}))]; S = null; let g = null; g = roofRules(W, {players: P, to: lenTo, mode, first: 0, emit: (k, v) => { if (g && S === g && EV[k]) EV[k](v); }}); S = g; you = P[0]; freeze = 0; cheer = null; fin = 0; hero = 0; calledAt = 0; me.g.rotation.x = me.g.rotation.z = 0; me.g.scale.setScalar(me.size || 1); if (tag) tag.visible = false; if (o.enter) o.enter();
     kit.gold(!!save.roof.king && save.roof.king === NAMES[o.who()]); kit.begin({press: t => S.press(t), release: () => S.release(), cancel: () => { you.hold = null; you.charge = 0; }, quit: () => close(), view: () => { view = (view + 1) % 2; kit.cut(); }}, help()); if (o.shadow) o.shadow([XE - 1.5, ZC, 17]); if (fresh || true) kit.cut(); board(); chalk(); S.input.mx = S.input.mz = 0;
     const sp = []; for (let i = 0; i < 5; i++){ sp.push([XE - 1.9 - i * 1.25, ZC + (mode === 'world' ? 7.3 : 6.7) + (i % 2) * 0.55], [XE - 2.4 - i * 1.25, ZC - 6.8 - (i % 2) * 0.5]); } kit.crowd(sp, () => [S ? S.ball.x : XE, S ? S.ball.y : 2, S ? S.ball.z : ZC]);
     EV.serve({i: 0}); kit.msg(mode === 'world' ? "You're up first. Hit it, then get out of the way." : save.roof.told ? 'Your serve' : 'Hold to wind up. The ring climbs the roof. Let go.', save.roof.told ? 1.6 : 4.4); save.roof.told = 1; o.report('start', {opp: ids[0]}); }
   const help = () => `<div class="for-keys"><span><kbd>W</kbd><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd> run, and aim while you hold</span><span>Hold <kbd>Space</kbd> or the mouse, then let go</span><span><kbd>K</kbd> kick</span><span><kbd>V</kbd> view</span></div><div class="for-pad"><span>${o.tag('Left stick')} run, and aim while you hold</span><span>Hold ${o.tag('A')}, then let go</span><span>${o.tag('B')} kick</span><span>${o.tag('Y')} view</span><span>${o.tag('Menu')} leave</span></div>`;
-  function close(){ dlg.classList.remove('on'); result = null; if (!S && !saved) return; const p = you ? {x: Math.min(you.x, SPOT[0] - 1.2), z: you.z} : {x: XE - 6, z: ZC}, who = saved ? saved.npc[0] : null; release(); S = null; A = []; kit.hide(); kit.rest(...SPOT); kit.end(); chalk(); if (o.shadow) o.shadow(null); if (o.leave) o.leave(p.x, p.z, who); store(); }
+  function close(){ dlg.classList.remove('on'); result = null; if (!S && !saved) return; const p = you ? {x: Math.min(you.x, SPOT[0] - 1.2), z: you.z} : {x: XE - 6, z: ZC}, who = saved ? saved.npc[0] : null; release(); hairUp(o.player(), ''); S = null; A = []; kit.hide(); kit.rest(...SPOT); kit.end(); chalk(); if (o.shadow) o.shadow(null); if (o.leave) o.leave(p.x, p.z, who); store(); }
   // ---- every frame ----
   const T = {x: 0, y: 0, z: 0, vx: 0, vy: 0, vz: 0, bite: 0};
   function step(dt0){ if (!S) return; let dt = dt0; if (freeze > 0){ freeze -= dt0; dt = dt0 * 0.04; } const [ix, iy] = kit.dir(); S.input.mz = ix; S.input.mx = iy; if (!dlg.classList.contains('on')) S.step(dt); const b = S.ball, L = S.land, t = L ? S.time - L.at : 0; if (cheer && (cheer.t -= dt0) <= 0) cheer = null; if (fin > 0) fin -= dt0;

@@ -1,6 +1,6 @@
 // The look of the park: a sky with real scattering and real clouds, sunlight with soft-edged shadows near and far, air you can see through, and the finishing passes that make it feel filmed.
 import * as THREE from 'three';
-import {PASS} from './park-gfx.js?v=5';
+import {PASS} from './park-gfx.js?v=6';
 
 const V2 = THREE.Vector2, V3 = THREE.Vector3, M4 = THREE.Matrix4, C3 = THREE.Color, cl = (x, a, b) => x < a ? a : x > b ? b : x, sm = (a, b, x) => { const t = cl((x - a) / (b - a), 0, 1); return t * t * (3 - 2 * t); };
 const FS = 'varying vec2 vUv; void main(){ vUv = uv; gl_Position = vec4(position.xy, 0.0, 1.0); }';
@@ -93,18 +93,22 @@ export function createSky(scene, tier, renderer){
 // The edge of a shadow gets softer the farther it falls, the way the real sun does it: crisp under a sandal, soft under a maple.
 export const SHADOW = {soft: 1, taps: 16};
 export function installShadows(tier){
-  const N = tier.name === 'high' ? 16 : tier.name === 'medium' ? 9 : 5, PCSS = tier.name === 'high';
+  const N = tier.name === 'high' ? 16 : tier.name === 'medium' ? 9 : 5, PCSS = tier.name === 'high', EDGE = N > 5 ? N - 4 : 0;
+  // where to look, for n looks spread evenly over a circle; each dot on the screen turns the whole pattern its own way
+  const looks = n => `const vec2 LOOK${n}[${n}] = vec2[${n}](${Array.from({length: n}, (_, i) => { const r = Math.sqrt((i + 0.5) / n), t = i * 2.39996323; return `vec2(${(Math.cos(t) * r).toFixed(6)}, ${(Math.sin(t) * r).toFixed(6)})`; }).join(', ')});`;
   THREE.ShaderChunk.shadowmap_pars_fragment = THREE.ShaderChunk.shadowmap_pars_fragment.replace(/#endif\s*$/, `
     #if NUM_DIR_LIGHT_SHADOWS > 1
       float ignPark(vec2 p){ return fract(52.9829189 * fract(dot(p, vec2(0.06711056, 0.00583715)))); }
-      vec2 vogel(int i, float n, float a){ float r = sqrt((float(i) + 0.5) / n), t = float(i) * 2.39996323 + a; return vec2(cos(t), sin(t)) * r; }
-      float sunMap(sampler2D m, vec2 size, vec3 c, float bias, float pen, float maxR, float minR, float a, bool search){
-        float R = minR; ${PCSS ? `if (search){ float z = 0.0, n = 0.0; for (int i = 0; i < 12; i++){ float d = unpackRGBAToDepth(texture2D(m, c.xy + vogel(i, 12.0, a) * maxR * (i < 5 ? 0.35 : 1.0))); if (d < c.z - bias * 1.5){ z += d; n += 1.0; } } R = n < 0.5 ? minR * 1.6 : clamp((c.z - z / n) * pen, minR, maxR); }` : ''}
-        float s = 0.0; for (int i = 0; i < ${N}; i++) s += step(c.z - bias * (1.0 + R / minR * 0.35), unpackRGBAToDepth(texture2D(m, c.xy + vogel(i, ${N}.0, a) * R))); return s / ${N}.0; }
-      float sunShadow(){ float a = ignPark(gl_FragCoord.xy) * 6.2831853; vec3 c = vDirectionalShadowCoord[ 0 ].xyz / vDirectionalShadowCoord[ 0 ].w; vec2 e = abs(c.xy - 0.5); float k = smoothstep(0.44, 0.495, max(e.x, e.y)), s = 1.0;
+      ${looks(N)} ${PCSS ? looks(12) : ''}
+      float sunMap(sampler2D m, vec2 size, vec3 c, float bias, float pen, float maxR, float minR, mat2 q, bool search){
+        float R = minR; ${PCSS ? `if (search){ float z = 0.0, n = 0.0; for (int i = 0; i < 12; i++){ float d = unpackRGBAToDepth(texture2D(m, c.xy + q * LOOK12[i] * (maxR * (i < 5 ? 0.35 : 1.0)))); if (d < c.z - bias * 1.5){ z += d; n += 1.0; } } R = n < 0.5 ? minR * 1.6 : clamp((c.z - z / n) * pen, minR, maxR); }` : ''}
+        float s = 0.0, w = c.z - bias * (1.0 + R / minR * 0.35); q *= R;
+        ${EDGE ? `for (int i = ${EDGE}; i < ${N}; i++) s += step(w, unpackRGBAToDepth(texture2D(m, c.xy + q * LOOK${N}[i]))); if (s < 0.5 || s > 3.5) return s * 0.25;      // the four widest looks all say sun, or all say shade: that's settled` : ''}
+        for (int i = 0; i < ${EDGE || N}; i++) s += step(w, unpackRGBAToDepth(texture2D(m, c.xy + q * LOOK${N}[i]))); return s / ${N}.0; }
+      float sunShadow(){ float a = ignPark(gl_FragCoord.xy) * 6.2831853, ca = cos(a), sa = sin(a); mat2 a2 = mat2(ca, sa, -sa, ca); vec3 c = vDirectionalShadowCoord[ 0 ].xyz / vDirectionalShadowCoord[ 0 ].w; vec2 e = abs(c.xy - 0.5); float k = smoothstep(0.44, 0.495, max(e.x, e.y)), s = 1.0;
         DirectionalLightShadow A = directionalLightShadows[ 0 ], B = directionalLightShadows[ 1 ];
-        if (k < 1.0 && c.z < 1.0) s = sunMap(directionalShadowMap[ 0 ], A.shadowMapSize, c, -A.shadowBias, A.shadowRadius, 22.0 / A.shadowMapSize.x, 1.25 / A.shadowMapSize.x, a, true);
-        if (k > 0.0){ vec3 f = vDirectionalShadowCoord[ 1 ].xyz / vDirectionalShadowCoord[ 1 ].w; float q = 1.0; if (f.x > 0.0 && f.x < 1.0 && f.y > 0.0 && f.y < 1.0 && f.z < 1.0) q = sunMap(directionalShadowMap[ 1 ], B.shadowMapSize, f, -B.shadowBias, 0.0, 0.0, 1.5 / B.shadowMapSize.x, a, false); s = mix(s, q, k); } return s; }
+        if (k < 1.0 && c.z < 1.0) s = sunMap(directionalShadowMap[ 0 ], A.shadowMapSize, c, -A.shadowBias, A.shadowRadius, 22.0 / A.shadowMapSize.x, 1.25 / A.shadowMapSize.x, a2, true);
+        if (k > 0.0){ vec3 f = vDirectionalShadowCoord[ 1 ].xyz / vDirectionalShadowCoord[ 1 ].w; float q = 1.0; if (f.x > 0.0 && f.x < 1.0 && f.y > 0.0 && f.y < 1.0 && f.z < 1.0) q = sunMap(directionalShadowMap[ 1 ], B.shadowMapSize, f, -B.shadowBias, 0.0, 0.0, 1.5 / B.shadowMapSize.x, a2, false); s = mix(s, q, k); } return s; }
     #endif
   #endif`);
   // one sun, two maps: the second light only carries the wide shadow map and shines nothing
@@ -112,7 +116,7 @@ export function installShadows(tier){
     #if ( NUM_DIR_LIGHTS > 0 ) && defined( RE_Direct )
       DirectionalLight directionalLight = directionalLights[ 0 ]; getDirectionalLightInfo( directionalLight, directLight );
       #if defined( USE_SHADOWMAP ) && ( NUM_DIR_LIGHT_SHADOWS > 1 )
-        directLight.color *= ( directLight.visible && receiveShadow ) ? sunShadow() : 1.0;
+        directLight.color *= ( directLight.visible && receiveShadow && dot( geometryNormal, directLight.direction ) > 0.0 ) ? sunShadow() : 1.0;      // what faces away from the sun is dark already
       #elif defined( USE_SHADOWMAP ) && ( NUM_DIR_LIGHT_SHADOWS > 0 )
         DirectionalLightShadow dls = directionalLightShadows[ 0 ]; directLight.color *= ( directLight.visible && receiveShadow ) ? getShadow( directionalShadowMap[ 0 ], dls.shadowMapSize, dls.shadowBias, dls.shadowRadius, vDirectionalShadowCoord[ 0 ] ) : 1.0;
       #endif
@@ -120,14 +124,14 @@ export function installShadows(tier){
     #endif`);
 }
 export function createSunRig(sun, scene, tier){
-  const far = new THREE.DirectionalLight('#000000', 1); far.castShadow = true; scene.add(sun, sun.target, far, far.target); /* the sun must be the first of the two: the shader lights with number 0 */ const nearN = tier.name === 'high' ? 4096 : tier.name === 'medium' ? 2048 : 1024, farN = tier.name === 'high' ? 3072 : tier.name === 'medium' ? 2048 : 1024;
+  const far = new THREE.DirectionalLight('#000000', 1); far.castShadow = true; scene.add(sun, sun.target, far, far.target); /* the sun must be the first of the two: the shader lights with number 0 */ const nearN = tier.name === 'high' ? 3072 : tier.name === 'medium' ? 2048 : 1024, farN = tier.name === 'high' ? 3072 : tier.name === 'medium' ? 2048 : 1024;
   sun.shadow.mapSize.set(nearN, nearN); far.shadow.mapSize.set(farN, farN); far.shadow.autoUpdate = false; far.shadow.needsUpdate = true;
   const dir = new V3(0.3, 0.8, 0.4).normalize(), right = new V3(), up = new V3(), UP = new V3(0, 1, 0), f = new V3(), c = new V3(); let hN = -1, hF = -1, n = 0; const lastD = new V3(9, 9, 9), lastF = new V3(9e9, 0, 0);
   function put(L, x, z, h, len){ const cam = L.shadow.camera, N = L.shadow.mapSize.x; cam.left = -h; cam.right = h; cam.top = h; cam.bottom = -h; cam.near = 1; cam.far = len * 2; cam.updateProjectionMatrix(); const tx = 2 * h / N; L.shadow.normalBias = Math.max(0.006, tx * 1.1); L.shadow.bias = -Math.max(0.00006, tx * 1.2 / (len * 2)); L.shadow.radius = (len * 2) * 0.0105 / (2 * h);      // how wide the soft edge gets for each unit of depth between the thing and its shadow
     right.crossVectors(UP, dir).normalize(); up.crossVectors(dir, right).normalize(); f.set(x, 0, z); const fx = f.dot(right), fy = f.dot(up); c.copy(f).addScaledVector(right, Math.round(fx / tx) * tx - fx).addScaledVector(up, Math.round(fy / tx) * tx - fy); L.target.position.copy(c); L.position.copy(c).addScaledVector(dir, len); L.target.updateMatrixWorld(); L.updateMatrixWorld(); }
-  sun.shadow.autoUpdate = false; PASS.near = sun.shadow.camera; let tN = 0, tF = 0; const api = {dir, far, farDue: false,
-  /** the close map every other frame or so, the wide one only when the ground under it or the sun has moved: never both in one frame */
-  focus(x, z, h, force){ const len = h > 60 ? 380 : 90, now = performance.now(), jump = force || Math.abs(h - hN) > 0.5; n++; const near = jump || now - tN > 21; if (near){ put(sun, x, z, h, len); hN = h; tN = now; sun.shadow.needsUpdate = true; } api.farDue = false; if (near && !jump) return; const hf = Math.max(105, h * 3.2), cx = h > 60 ? x : Math.round(x / 24) * 24, cz = h > 60 ? z : Math.round(z / 24) * 24; f.set(cx, hf, cz); if (force || lastF.distanceTo(f) > 1 || lastD.distanceTo(dir) > 0.006 || now - tF > 2500){ tF = now; lastF.copy(f); lastD.copy(dir); put(far, cx, cz, hf, 380); far.shadow.needsUpdate = api.farDue = true; } }}; return api;
+  sun.shadow.autoUpdate = false; PASS.near = sun.shadow.camera; let tN = 0, tF = 0, nx = 1e9, nz = 0; const dirN = new V3(9, 9, 9), api = {dir, far, farDue: false,
+  /** The close map every other frame or so, but the ground it covers only moves when you've gone a few steps, and its sun only when the sun has moved a hair: what stands still is only drawn again when one of those does (see park-seen.js). The wide one only when the ground under it or the sun has moved. Never both in one frame */
+  focus(x, z, h, force){ const len = h > 60 ? 380 : 90, now = performance.now(), jump = force || Math.abs(h - hN) > 0.5; n++; const near = jump || now - tN > 21; if (near){ if (jump || Math.hypot(x - nx, z - nz) > 2.5 || dirN.distanceTo(dir) > 0.0015){ nx = x; nz = z; dirN.copy(dir); put(sun, x, z, h, len); } hN = h; tN = now; sun.shadow.needsUpdate = true; } api.farDue = false; if (near && !jump) return; const hf = Math.max(105, h * 3.2), cx = h > 60 ? x : Math.round(x / 24) * 24, cz = h > 60 ? z : Math.round(z / 24) * 24; f.set(cx, hf, cz); if (force || lastF.distanceTo(f) > 1 || lastD.distanceTo(dir) > 0.006 || now - tF > 9000){ tF = now; lastF.copy(f); lastD.copy(dir); put(far, cx, cz, hf, 380); far.shadow.needsUpdate = api.farDue = true; } }}; return api;
 }
 
 // ---------------- the finishing passes ----------------
@@ -174,6 +178,8 @@ const FINAL = `
     c *= uExp * texture2D(tExpo, vec2(0.5)).r; c *= mix(1.0, 1.0 - smoothstep(0.12, 0.78, r2 * 1.55), uVig); c = curve(c * uGain + uLift);
     c = pow(c, vec3(1.0 / 2.2)); float L = dot(c, vec3(0.299, 0.587, 0.114)); c += (hash(gl_FragCoord.xy + fract(uT) * 917.0) - 0.5) * uGrain * (0.4 + 0.9 * (1.0 - abs(L * 2.0 - 1.0))); c = mix(vec3(0.0), c, uFade); if (abs(u.y - 0.5) > 0.5 - uBars) c = vec3(0.0); gl_FragColor = vec4(c, 1.0); }`;
 export function createPost(renderer, tier, sky){
+  // three.js copies the smoothed picture out, color and depth both, after every step. Each step only reads one of them, and at this size a copy isn't free
+  const gl = renderer.getContext(), blit = gl.blitFramebuffer && gl.blitFramebuffer.bind(gl); let only = 0; if (tier.post && blit) gl.blitFramebuffer = (a, b, c, d, e, f, g, h, mask, how) => { if (only) mask &= only; if (mask) blit(a, b, c, d, e, f, g, h, mask, how); };
   if (!tier.post) return null; const size = new V2(); let W = 0, H = 0, sceneRT = null, aoRT = null, shRT = null, mips = [], ups = [], ex = [], ei = 0, first = true; const px = t => new V2(1 / t.width, 1 / t.height), NF = new THREE.Vector4(0.1, 2000, 200, 0), DB = new V2();
   const airM = fsMat(AIR, Object.assign({tDepth: {value: null}, tAO: {value: null}, uInvVP: {value: new M4()}, uCam: {value: new V3()}, uAOk: {value: tier.ao ? 0.95 : 0}, uDensity: {value: 0.00032}, uSunCol: {value: new C3()}, uAOPx: {value: new V2()}, uNF: {value: NF}}, sky.shared), {transparent: true, blending: THREE.CustomBlending, blendSrc: THREE.OneFactor, blendDst: THREE.SrcAlphaFactor, blendSrcAlpha: THREE.ZeroFactor, blendDstAlpha: THREE.OneFactor});
   const aoM = fsMat(AO, {tDepth: {value: null}, uPx: {value: new V2()}, uNF: {value: NF}, uInvP: {value: new M4()}, uScale: {value: 1}, uRad: {value: 0.75}, uSeed: {value: 0}}, {defines: {SLICES: 3, STEPS: 5}});
@@ -187,10 +193,10 @@ export function createPost(renderer, tier, sky){
   const api = {fin: finU, air: airM.uniforms, ao: aoM.uniforms, expo: exM.uniforms, get target(){ return sceneRT; }, resize(){ build(); }, cinematic: 0,
     /** opaque(): draws the solid world; after(): the water and everything you can see through */
     render(scene, camera, dt, opaque, after){ const cur = renderer.getRenderTarget(), auto = renderer.autoClear, P = sky.P; if (sceneRT.width !== renderer.getDrawingBufferSize(DB).x) build(); NF.set(camera.near, camera.far, 200, 0); vp.multiplyMatrices(camera.projectionMatrix, camera.matrixWorldInverse);
-      renderer.setRenderTarget(sceneRT); renderer.clear(); opaque(); const depth = sceneRT.depthTexture; renderer.setRenderTarget(null);      // leaving the target is what resolves its color and depth
+      renderer.setRenderTarget(sceneRT); renderer.clear(); only = gl.DEPTH_BUFFER_BIT; opaque(); only = 0; const depth = sceneRT.depthTexture; renderer.setRenderTarget(null);      // leaving the target is what resolves its color and depth
       if (aoRT && api.aoOn !== false){ aoM.uniforms.tDepth.value = depth; aoM.uniforms.uPx.value.copy(px(aoRT)); aoM.uniforms.uInvP.value.copy(camera.projectionMatrixInverse); aoM.uniforms.uScale.value = camera.projectionMatrix.elements[5] * aoRT.height * 0.5; drawPass(renderer, aoM, aoRT); }
       const A = airM.uniforms; A.tDepth.value = depth; A.tAO.value = aoRT ? aoRT.texture : black; if (aoRT) A.uAOPx.value.copy(px(aoRT)); A.uAOk.value = aoRT && api.aoOn !== false ? 0.95 : 0; A.uInvVP.value.copy(vp).invert(); A.uCam.value.setFromMatrixPosition(camera.matrixWorld); const sk = Math.max(0, P.e) * 0.6 + 0.4; A.uSunCol.value.setRGB(P.sunCol[0] * sk, P.sunCol[1] * sk, P.sunCol[2] * sk);
-      renderer.autoClear = false; drawPass(renderer, airM, sceneRT); if (after){ renderer.setRenderTarget(sceneRT); after(sceneRT); } renderer.setRenderTarget(null);
+      renderer.autoClear = false; only = gl.COLOR_BUFFER_BIT; drawPass(renderer, airM, sceneRT); if (after){ renderer.setRenderTarget(sceneRT); after(sceneRT); } only = 0; renderer.setRenderTarget(null);
       // where the sun is on the screen, and whether anything is in front of it
       v.copy(sky.sunDir).multiplyScalar(500).add(A.uCam.value).project(camera); const on = v.z < 1 && P.e > -0.01 ? sm(1.5, 0.9, Math.max(Math.abs(v.x), Math.abs(v.y))) : 0; finU.uSunS.value.set(v.x * 0.5 + 0.5, v.y * 0.5 + 0.5, on * (0.5 + 0.7 * P.gold)); shM.uniforms.uSunS.value.copy(finU.uSunS.value); shM.uniforms.uAsp.value = finU.uAsp.value = W / H; shM.uniforms.tDepth.value = depth; if (on > 0.001) drawPass(renderer, shM, shRT); finU.tShaft.value = on > 0.001 ? shRT.texture : black;
       let src = sceneRT.texture, sp = px(sceneRT); mips.forEach((m, i) => { downM.uniforms.tC.value = src; downM.uniforms.uPx.value.copy(sp); downM.uniforms.uFirst.value = i ? 0 : 1; drawPass(renderer, downM, m); src = m.texture; sp = px(m); });

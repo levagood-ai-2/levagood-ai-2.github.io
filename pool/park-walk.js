@@ -1,7 +1,7 @@
 // Walk, Don't Run. leva has the deck. Get to the window, get an ice cream, and get it back to your towel before it melts.
 // When his back is turned, run. When he looks, you had better be walking. Three whistles and you're done. Every trip he gets quicker and the deck gets wetter.
 import {cl, hyp, GY} from './park-ballrules.js?v=2';
-import {NAMES, face} from './park-court.js?v=4';
+import {NAMES, face} from './park-court.js?v=5';
 const TAU = Math.PI * 2, wrap = d => { d %= TAU; return d > Math.PI ? d - TAU : d < -Math.PI ? d + TAU : d; }, one = a => a[(Math.random() * a.length) | 0];
 const SAY = {
   leva: {walk: ['Walk, please.', 'Walk.', 'No running on the deck.', "I wrote that sign. It says walk."], thanks: ['Thank you for walking.', 'Good walking.'], hm: ['Hm?', 'What was that?'], slip: ['That is why we walk.', "You okay? That's why we walk."], out: "Three whistles. Have a seat for ten minutes. I'll save you a chair."},

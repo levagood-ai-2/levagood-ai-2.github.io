@@ -1,6 +1,7 @@
 // The suit rack, outside the girls' bathhouse. Pick somebody, pick a style, a pattern and two colors, and see it on them right there.
 // Whoever is trying things on stands in front of the rack while you look. Everybody goes back to what they were doing when you're done.
 import * as THREE from 'three';
+import {fuse} from './park-gfx.js?v=6';
 import { STYLES, PATTERNS, COLORS } from './park-suits.js?v=2';
 
 const el = (t, c, h) => { const e = document.createElement(t); if (c) e.className = c; if (h !== undefined) e.innerHTML = h; return e; }, one = a => a[(Math.random() * a.length) | 0];
@@ -36,7 +37,7 @@ export function createRack(E){
   // the mirror, leaning back a little, and the sign
   const glass = new THREE.MeshStandardMaterial({color: '#dfeaf0', metalness: 1, roughness: 0.06, envMapIntensity: 1.15}); put(new THREE.BoxGeometry(0.05, 1.86, 0.74), M('#f6f3ea'), 0.12, 0.99, L / 2 + 0.72, 0, 0, -0.07); put(new THREE.BoxGeometry(0.012, 1.74, 0.62), glass, 0.088, 0.99, L / 2 + 0.72, 0, 0, -0.07); put(new THREE.BoxGeometry(0.5, 0.04, 0.05), M('#f6f3ea'), 0.24, 0.05, L / 2 + 0.44); put(new THREE.BoxGeometry(0.5, 0.04, 0.05), M('#f6f3ea'), 0.24, 0.05, L / 2 + 1.0);
   { const cv = document.createElement('canvas'); cv.width = 1024; cv.height = 300; const g = cv.getContext('2d'); g.fillStyle = '#12707a'; g.fillRect(0, 0, 1024, 300); g.fillStyle = '#f6f3ea'; for (let i = 0; i < 1024; i += 64){ g.beginPath(); g.moveTo(i, 0); g.lineTo(i + 64, 0); g.lineTo(i + 32, 34); g.fill(); } g.textAlign = 'center'; g.textBaseline = 'middle'; g.font = '800 172px "Barlow Condensed","Arial Narrow",Arial,sans-serif'; g.fillText('SUIT UP', 512, 146); g.fillStyle = '#ffc53d'; g.font = '700 54px "Barlow Condensed","Arial Narrow",Arial,sans-serif'; g.fillText('Pick a style, a pattern and your colors', 512, 250); const t = new THREE.CanvasTexture(cv); t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = 8; const s = put(new THREE.PlaneGeometry(1.9, 0.557), new THREE.MeshStandardMaterial({map: t, roughness: 0.7}), 0.70, 2.02, 0, 0, -Math.PI / 2); s.castShadow = false; document.fonts && document.fonts.load && document.fonts.load('800 172px "Barlow Condensed"').then(() => { g.fillStyle = '#12707a'; g.fillRect(0, 40, 1024, 260); g.fillStyle = '#f6f3ea'; g.font = '800 172px "Barlow Condensed"'; g.fillText('SUIT UP', 512, 146); g.fillStyle = '#ffc53d'; g.font = '700 54px "Barlow Condensed"'; g.fillText('Pick a style, a pattern and your colors', 512, 250); t.needsUpdate = true; }).catch(() => {}); }
-  G.position.set(X(AT[0]), 0.045, Z(AT[1])); scene.add(G); E.solids.push([X(AT[0]) - 0.28, Z(AT[1]) - L / 2 - 0.08, X(AT[0]) + 0.28, Z(AT[1]) + L / 2 + 1.12, 1.7]);
+  fuse(G); G.position.set(X(AT[0]), 0.045, Z(AT[1])); scene.add(G); E.solids.push([X(AT[0]) - 0.28, Z(AT[1]) - L / 2 - 0.08, X(AT[0]) + 0.28, Z(AT[1]) + L / 2 + 1.12, 1.7]);
 
   // ---------------- what everybody has on ----------------
   const base = id => (id === 'yen' ? {style: 'one', pattern: 4, a: '#12707a', b: '#5cc7a6', shades: 'up'} : {style: 'own', pattern: 0, a: '#1c2750', b: '#f4f3ee', shades: 'none'}), suitOf = id => Object.assign(base(id), save.suits[id] || {});

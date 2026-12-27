@@ -4,8 +4,11 @@ import * as THREE from 'three';
 import {mergeGeometries} from 'three/addons/utils/BufferGeometryUtils.js';
 import {UnrealBloomPass} from 'three/addons/postprocessing/UnrealBloomPass.js';
 /** small parts that move together become one part: every mesh under root with the same material is folded into one, except what's under skip */
-export function fuse(root, skip = []){ const by = new Map(), L = []; root.updateMatrixWorld(true); const inv = root.matrixWorld.clone().invert(), m4 = new THREE.Matrix4(); (function walk(o){ if (skip.includes(o)) return; if (o.isMesh && !o.isSkinnedMesh && !o.isInstancedMesh && !Array.isArray(o.material) && o.visible) L.push(o); o.children.slice().forEach(walk); })(root); L.forEach(o => { const k = [o.material.uuid, o.castShadow, o.layers.mask, o.renderOrder].join(); (by.get(k) || by.set(k, []).get(k)).push(o); });
-  by.forEach(Q => { if (Q.length < 2) return; const gs = Q.map(o => { const g = o.geometry.index ? o.geometry.toNonIndexed() : o.geometry.clone(); for (const a of Object.keys(g.attributes)) if (!['position', 'normal', 'uv'].includes(a)) g.deleteAttribute(a); if (!g.attributes.uv) g.setAttribute('uv', new THREE.BufferAttribute(new Float32Array(g.attributes.position.count * 2), 2)); g.applyMatrix4(m4.multiplyMatrices(inv, o.matrixWorld)); if (m4.determinant() < 0) for (const a of Object.values(g.attributes)){ const s = a.itemSize; for (let i = 0; i < a.count; i += 3) for (let c = 0; c < s; c++){ const t = a.array[(i + 1) * s + c]; a.array[(i + 1) * s + c] = a.array[(i + 2) * s + c]; a.array[(i + 2) * s + c] = t; } } return g; }), f = Q[0], m = new THREE.Mesh(mergeGeometries(gs, false), f.material); m.castShadow = f.castShadow; m.receiveShadow = f.receiveShadow; m.renderOrder = f.renderOrder; m.layers.mask = f.layers.mask; m.frustumCulled = f.frustumCulled; Q.forEach(o => o.parent.remove(o)); root.add(m); }); return root; }
+// a box with a different finish on each face is six draws until it's cut up into its faces
+const facets = o => { const src = o.geometry.index ? o.geometry.toNonIndexed() : o.geometry, by = new Map(), out = []; o.geometry.groups.forEach(q => { const m = o.material[q.materialIndex]; if (m) (by.get(m) || by.set(m, []).get(m)).push(q); });
+  by.forEach((Q, m) => { const g = new THREE.BufferGeometry(); for (const k of ['position', 'normal', 'uv']){ const a = src.attributes[k]; if (!a) continue; const L = []; Q.forEach(q => { for (let i = q.start * a.itemSize, e = (q.start + q.count) * a.itemSize; i < e; i++) L.push(a.array[i]); }); g.setAttribute(k, new THREE.Float32BufferAttribute(L, a.itemSize)); } const q = new THREE.Mesh(g, m); q.position.copy(o.position); q.quaternion.copy(o.quaternion); q.scale.copy(o.scale); q.castShadow = o.castShadow; q.receiveShadow = o.receiveShadow; q.renderOrder = o.renderOrder; q.layers.mask = o.layers.mask; Object.assign(q.userData, o.userData); out.push(q); }); return out; };
+export function fuse(root, skip = []){ const by = new Map(), L = []; (function cut(o){ o.children.slice().forEach(c => { if (skip.includes(c)) return; if (c.isMesh && Array.isArray(c.material) && c.geometry.groups.length && c.visible && !c.children.length && !c.isInstancedMesh && !c.isSkinnedMesh){ facets(c).forEach(q => o.add(q)); o.remove(c); } else cut(c); }); })(root); root.updateMatrixWorld(true); const inv = root.matrixWorld.clone().invert(), m4 = new THREE.Matrix4(); (function walk(o){ if (skip.includes(o)) return; if (o.isMesh && !o.isSkinnedMesh && !o.isInstancedMesh && !Array.isArray(o.material) && o.visible) L.push(o); o.children.slice().forEach(walk); })(root); L.forEach(o => { const k = [isPaint(o.material) ? 'paint' + o.material.side : o.material.uuid, o.castShadow, o.layers.mask, o.renderOrder].join(); (by.get(k) || by.set(k, []).get(k)).push(o); });
+  by.forEach(Q => { if (Q.length < 2) return; const gs = Q.map(o => { const g = o.geometry.index ? o.geometry.toNonIndexed() : o.geometry.clone(); for (const a of Object.keys(g.attributes)) if (!['position', 'normal', 'uv'].includes(a)) g.deleteAttribute(a); if (!g.attributes.normal) g.computeVertexNormals(); if (isPaint(o.material)) dip(g, o.material); else if (!g.attributes.uv) g.setAttribute('uv', new THREE.BufferAttribute(new Float32Array(g.attributes.position.count * 2), 2)); g.applyMatrix4(m4.multiplyMatrices(inv, o.matrixWorld)); if (m4.determinant() < 0) for (const a of Object.values(g.attributes)){ const s = a.itemSize; for (let i = 0; i < a.count; i += 3) for (let c = 0; c < s; c++){ const t = a.array[(i + 1) * s + c]; a.array[(i + 1) * s + c] = a.array[(i + 2) * s + c]; a.array[(i + 2) * s + c] = t; } } return g; }), f = Q[0], m = new THREE.Mesh(mergeGeometries(gs, false), isPaint(f.material) ? paintFor(f.material.side) : f.material); m.castShadow = f.castShadow; m.receiveShadow = f.receiveShadow; m.renderOrder = f.renderOrder; m.layers.mask = f.layers.mask; m.frustumCulled = f.frustumCulled; Q.forEach(o => o.parent.remove(o)); root.add(m); }); return root; }
 /** layer 4: things the camera sees but the water doesn't bother to mirror */
 export const noMirror = o => { o.traverse(q => { if (q.layers.mask === 1) q.layers.set(4); }); return o; };
 
@@ -20,14 +23,14 @@ export const TIERS = {
 export const sharpness = t => Math.max(0.75, Math.min(window.devicePixelRatio || 1, t.pixelRatio, Math.sqrt(t.px / Math.max(1, innerWidth * innerHeight))));
 /** which picture is being drawn: some of the park sits out the close-up shadow map, or the mirror in the water */
 export const PASS = {near: null};
-export function sitOut(im, {near, mirror}){ const u = im.userData; if (near){ im.onBeforeShadow = (r, o, c, sc) => { u.n0 = im.count; if (sc === PASS.near) im.count = Math.min(im.count, near(im)); }; im.onAfterShadow = () => { im.count = u.n0; }; }
+export function sitOut(im, {near, mirror}){ const u = im.userData; if (near) u.near = near; if (near){ im.onBeforeShadow = (r, o, c, sc) => { u.n0 = im.count; if (sc === PASS.near) im.count = Math.min(im.count, near(im)); }; im.onAfterShadow = () => { im.count = u.n0; }; }
   if (mirror){ im.onBeforeRender = (r, s, c) => { u.n1 = im.count; if (c.userData.mirror) im.count = Math.min(im.count, mirror(im)); }; im.onAfterRender = () => { im.count = u.n1; }; } return im; }
 export function pickTier(){
   let want = null; try { want = new URLSearchParams(location.search).get('q') || localStorage.getItem('park_quality'); } catch (e) {}
   if (want && TIERS[want]) return {tier: TIERS[want], auto: false};
   const coarse = matchMedia('(pointer: coarse)').matches, cores = navigator.hardwareConcurrency || 4, mem = navigator.deviceMemory || 4, order = ['low', 'medium', 'high'];
   let guess = coarse ? (cores >= 6 ? 'medium' : 'low') : (cores >= 8 && mem >= 4 ? 'high' : 'medium'), learned = null;
-  try { learned = localStorage.getItem('park_quality_auto'); } catch (e) {}   // last time, this device had to step down: start there
+  try { learned = localStorage.getItem('park_quality_auto2'); localStorage.removeItem('park_quality_auto'); } catch (e) {}   // last time, this device had to step down: start there
   if (learned && TIERS[learned] && order.indexOf(learned) < order.indexOf(guess)) guess = learned;
   return {tier: TIERS[guess], auto: true};
 }
@@ -192,19 +195,32 @@ export function makeTextures(renderer){
 // (the picture, the shadow map, the reflection). Here everything that never moves is baked into world space and merged by material and by
 // patch of ground, so the card draws a few hundred things instead. A mesh is static when it, or a group above it, carries userData.st,
 // and nothing above it carries userData.dyn. Materials that look the same are treated as one.
-export function batchStatic(scene, cell = 110){
+// Paint: a thing with nothing on it but a color and a finish. No picture, no glow, no glass, no shader of its own. The color and the finish can ride
+// along on the corners, so a red bench, a steel post and a white board are all one material, and one draw.
+const STOCK = THREE.Material.prototype.onBeforeCompile;
+export const isPaint = m => m.type === 'MeshStandardMaterial' && m.onBeforeCompile === STOCK && !(m.map || m.normalMap || m.roughnessMap || m.metalnessMap || m.bumpMap || m.aoMap || m.emissiveMap || m.alphaMap || m.lightMap || m.displacementMap || m.envMap) && !m.transparent && !m.alphaTest && !m.flatShading && !m.vertexColors && !m.polygonOffset && !m.wireframe && m.depthWrite && m.depthTest && m.visible && m.envMapIntensity === 1 && !(m.emissive && m.emissive.getHex()) && !m.userData.tint;
+const PAINT = new Map();
+export function paintFor(side){ let m = PAINT.get(side); if (m) return m; m = new THREE.MeshStandardMaterial({vertexColors: true, side}); m.onBeforeCompile = sh => { sh.vertexShader = sh.vertexShader.replace('#include <common>', '#include <common>\nattribute vec2 aFin; varying vec2 vFin;').replace('#include <begin_vertex>', '#include <begin_vertex>\nvFin = aFin;');
+  sh.fragmentShader = sh.fragmentShader.replace('#include <common>', '#include <common>\nvarying vec2 vFin;').replace('#include <roughnessmap_fragment>', 'float roughnessFactor = vFin.x;').replace('#include <metalnessmap_fragment>', 'float metalnessFactor = vFin.y;'); }; m.customProgramCacheKey = () => 'paint'; PAINT.set(side, m); return m; }
+/** put a material's color and finish on a shape's own corners */
+export function dip(g, m){ const n = g.attributes.position.count, c = new Float32Array(n * 3), f = new Float32Array(n * 2); for (let i = 0; i < n; i++){ c[i * 3] = m.color.r; c[i * 3 + 1] = m.color.g; c[i * 3 + 2] = m.color.b; f[i * 2] = m.roughness; f[i * 2 + 1] = m.metalness; } g.deleteAttribute('uv'); g.setAttribute('color', new THREE.BufferAttribute(c, 3)); g.setAttribute('aFin', new THREE.BufferAttribute(f, 2)); return g; }
+/** a thing made of parts, [[shape, material, does it cast a shadow]]: every part that's only paint becomes one */
+export function pack(parts){ const out = [], by = new Map(); for (const [g0, m, cast = true] of parts){ if (!isPaint(m) || g0.morphAttributes.position){ out.push([g0, m, cast]); continue; } const k = m.side + '|' + cast, g = g0.index ? g0.toNonIndexed() : g0.clone(); for (const a of Object.keys(g.attributes)) if (a !== 'position' && a !== 'normal') g.deleteAttribute(a); if (!g.attributes.normal) g.computeVertexNormals(); g.clearGroups(); (by.get(k) || by.set(k, {side: m.side, cast, L: []}).get(k)).L.push(dip(g, m)); }
+  by.forEach(b => { const g = b.L.length === 1 ? b.L[0] : mergeGeometries(b.L, false); g.computeBoundingSphere(); g.computeBoundingBox(); out.push([g, paintFor(b.side), b.cast]); }); return out; }
+export function batchStatic(scene, cell = 110, near = null){
   scene.updateMatrixWorld(true);
   const sigOf = m => [m.type, m.color ? m.color.getHexString() : '', m.roughness, m.metalness, m.map ? m.map.uuid : '', m.normalMap ? m.normalMap.uuid : '', m.roughnessMap ? m.roughnessMap.uuid : '', m.bumpMap ? m.bumpMap.uuid : '', m.emissive ? m.emissive.getHexString() : '', m.emissiveIntensity,
-    m.flatShading, m.side, m.transparent, m.opacity, m.alphaTest, m.depthWrite, m.envMapIntensity, m.userData.worldUV || 0, m.userData.key || '', m.userData.slopeUV ? 1 : 0, m.normalScale ? m.normalScale.x : 0].join('|');
-  const canon = new Map(), buckets = new Map(), gone = [], v = new THREE.Vector3(), box = new THREE.Box3();
+    m.flatShading, m.side, m.transparent, m.opacity, m.alphaTest, m.depthWrite, m.envMapIntensity, m.userData.worldUV || 0, m.userData.key || '', m.userData.slopeUV ? 1 : 0, m.normalScale ? m.normalScale.x : 0, m.polygonOffset ? m.polygonOffsetFactor + ',' + m.polygonOffsetUnits : '', m.vertexColors, m.onBeforeCompile === STOCK ? '' : m.customProgramCacheKey()].join('|');
+  const SLOTS = ['map', 'normalMap', 'bumpMap', 'roughnessMap'], one = new Map(), plain = t => { const k = [t.source.uuid, t.wrapS, t.wrapT, t.magFilter, t.minFilter, t.colorSpace, t.flipY, t.anisotropy, t.channel].join(); if (!one.has(k)){ const q = t.clone(); q.repeat.set(1, 1); q.offset.set(0, 0); q.center.set(0, 0); q.rotation = 0; q.updateMatrix(); q.needsUpdate = true; one.set(k, q); } return one.get(k); };
+  const scaled = new Map(), scaleOf = m => { if (scaled.has(m)) return scaled.get(m); let r = null; if (m.onBeforeCompile === STOCK && !m.userData.worldUV){ const T = SLOTS.map(k => m[k]).filter(Boolean); if (T.length && T.every(t => t.source && t.source.data && t.wrapS === THREE.RepeatWrapping && t.wrapT === THREE.RepeatWrapping)){ T.forEach(t => { if (t.matrixAutoUpdate) t.updateMatrix(); }); const e = T[0].matrix.elements, s = e.join(); if (s !== '1,0,0,0,1,0,0,0,1' && T.every(t => t.matrix.elements.join() === s)) r = {e: e.slice(), key: [m.color.getHexString(), m.roughness, m.metalness, m.bumpScale, m.side, m.transparent, m.opacity, m.alphaTest, m.depthWrite, m.envMapIntensity, m.emissive.getHexString(), m.emissiveIntensity, m.flatShading, m.normalScale ? m.normalScale.x : 0, m.polygonOffset].concat(SLOTS.map(k => m[k] ? plain(m[k]).uuid : '')).join('|')}; } } scaled.set(m, r); return r; };
+  const canon = new Map(), items = [], buckets = new Map(), gone = [], v = new THREE.Vector3(), box = new THREE.Box3();
   const isStatic = o => { let st = false; for (let p = o; p && p !== scene; p = p.parent){ if (p.userData.dyn) return false; if (p.userData.st) st = true; } return st; };
   let nIn = 0;
-  // a box with a different finish on each face is six draws until it's cut up into its faces
-  scene.children.slice().forEach(o => { if (!o.isMesh || !Array.isArray(o.material) || !o.geometry.groups.length || !o.visible || o.children.length || !isStatic(o)) return; const src = o.geometry.index ? o.geometry.toNonIndexed() : o.geometry, by = new Map(); o.geometry.groups.forEach(q => { const m = o.material[q.materialIndex]; if (m) (by.get(m) || by.set(m, []).get(m)).push(q); });
-    by.forEach((Q, m) => { const g = new THREE.BufferGeometry(); for (const k of ['position', 'normal', 'uv']){ const a = src.attributes[k]; if (!a) continue; const L = []; Q.forEach(q => { for (let i = q.start * a.itemSize, e = (q.start + q.count) * a.itemSize; i < e; i++) L.push(a.array[i]); }); g.setAttribute(k, new THREE.Float32BufferAttribute(L, a.itemSize)); } const q = new THREE.Mesh(g, m); q.position.copy(o.position); q.quaternion.copy(o.quaternion); q.scale.copy(o.scale); q.castShadow = o.castShadow; q.receiveShadow = o.receiveShadow; q.renderOrder = o.renderOrder; q.userData.st = 1; scene.add(q); q.updateMatrixWorld(true); }); scene.remove(o); });
+  // (see facets)
+  scene.children.slice().forEach(o => { if (!o.isMesh || !Array.isArray(o.material) || !o.geometry.groups.length || !o.visible || o.children.length || !isStatic(o)) return; facets(o).forEach(q => { q.userData.st = 1; scene.add(q); q.updateMatrixWorld(true); }); scene.remove(o); });
   scene.traverse(o => {
     if (!o.isMesh || o.isSkinnedMesh || o.isInstancedMesh || Array.isArray(o.material) || !o.material || !o.material.isMeshStandardMaterial || !o.geometry || !o.geometry.attributes.position || !o.visible || !isStatic(o)) return;
-    const m = o.material, sg = sigOf(m); let cm = canon.get(sg); if (!cm){ cm = m; canon.set(sg, cm); }
+    const m = o.material, paint = isPaint(m), sc = paint ? null : scaleOf(m), sg = paint ? 'paint' + m.side : sc ? 'scaled' + sc.key : sigOf(m); let cm = canon.get(sg); if (!cm){ cm = paint ? paintFor(m.side) : m; if (sc){ cm = m.clone(); SLOTS.forEach(k => { if (m[k]) cm[k] = plain(m[k]); }); } canon.set(sg, cm); }
     let g = o.geometry.index ? o.geometry.toNonIndexed() : o.geometry.clone();
     for (const k of Object.keys(g.attributes)) if (k !== 'position' && k !== 'normal' && k !== 'uv') g.deleteAttribute(k);
     g.morphAttributes = {}; g.clearGroups();
@@ -213,19 +229,23 @@ export function batchStatic(scene, cell = 110){
     const pos = g.attributes.position, nor = g.attributes.normal, n = pos.count;
     if (o.matrixWorld.determinant() < 0){ for (let i = 0; i < n; i += 3){ for (const a of [pos, nor]){ const x = a.getX(i + 1), y = a.getY(i + 1), z = a.getZ(i + 1); a.setXYZ(i + 1, a.getX(i + 2), a.getY(i + 2), a.getZ(i + 2)); a.setXYZ(i + 2, x, y, z); } } }
     const tile = cm.userData.worldUV;
-    if (tile || !g.attributes.uv){ const uv = new Float32Array(n * 2);
+    if (paint) dip(g, m); else if (tile || !g.attributes.uv){ const uv = new Float32Array(n * 2);
       const slope = !!cm.userData.slopeUV;   // roofs: the shingle rows run along the eave, whichever way the roof faces
       if (tile) for (let i = 0; i < n; i++){ const nx = Math.abs(nor.getX(i)), ny = Math.abs(nor.getY(i)), nz = Math.abs(nor.getZ(i)), x = pos.getX(i), y = pos.getY(i), z = pos.getZ(i);
         if (slope && ny >= nx && ny >= nz && nx > nz){ uv[i * 2] = z / tile; uv[i * 2 + 1] = (x * Math.sign(nor.getX(i)) * -1 + y * 0.5) / tile; }
         else if (slope && ny >= nx && ny >= nz){ uv[i * 2] = x / tile; uv[i * 2 + 1] = (z * Math.sign(nor.getZ(i)) * -1 + y * 0.5) / tile; }
         else if (ny >= nx && ny >= nz){ uv[i * 2] = x / tile; uv[i * 2 + 1] = -z / tile; } else if (nx > nz){ uv[i * 2] = z / tile; uv[i * 2 + 1] = y / tile; } else { uv[i * 2] = x / tile; uv[i * 2 + 1] = y / tile; } }
       g.setAttribute('uv', new THREE.BufferAttribute(uv, 2)); }
+    if (sc && g.attributes.uv){ const u = g.attributes.uv, e = sc.e; for (let i = 0; i < u.count; i++){ const a = u.getX(i), b = u.getY(i); u.setXY(i, e[0] * a + e[3] * b + e[6], e[1] * a + e[4] * b + e[7]); } }
     g.computeBoundingBox(); g.boundingBox.getCenter(v); g.boundingBox.getSize(box.min);
     const big = Math.max(box.min.x, box.min.z) > cell * 1.5;
-    const key = cm.uuid + '|' + (o.castShadow ? 1 : 0) + (o.receiveShadow ? 1 : 0) + '|' + (o.renderOrder || 0) + '|' + (big ? 'big' : Math.floor(v.x / cell) + ',' + Math.floor(v.z / cell));
-    let b = buckets.get(key); if (!b){ b = {m: cm, cast: o.castShadow, recv: o.receiveShadow, order: o.renderOrder || 0, geos: []}; buckets.set(key, b); }
-    b.geos.push(g); gone.push(o); nIn++;
+    // paint gets sorted by whether the pool could show it upside down, since what can't be in there isn't drawn for it
+    const bb = g.boundingBox, where = !paint || !near ? '' : bb.max.y < 0.4 ? 'low' : Math.hypot(Math.max(bb.min.x - near.x, 0, near.x - bb.max.x), Math.max(bb.min.z - near.z, 0, near.z - bb.max.z)) < near.r ? 'by' : 'far';
+    const base = where + cm.uuid + '|' + (o.castShadow ? 1 : 0) + (o.receiveShadow || paint ? 1 : 0) + '|' + (o.renderOrder || 0) + '|';
+    items.push({g, base, at: big ? 'big' : Math.floor(v.x / cell) + ',' + Math.floor(v.z / cell), m: cm, cast: o.castShadow, recv: o.receiveShadow || paint, order: o.renderOrder || 0}); gone.push(o); nIn++;
   });
+  // by patches of ground, so what's behind you isn't drawn. When there's hardly anything of it in the whole park, that isn't worth another draw
+  const many = new Map(); for (const q of items) many.set(q.base, (many.get(q.base) || 0) + q.g.attributes.position.count / 3); for (const q of items){ const key = q.base + (many.get(q.base) < 5000 ? 'all' : q.at); let b = buckets.get(key); if (!b){ b = {m: q.m, cast: q.cast, recv: q.recv, order: q.order, geos: []}; buckets.set(key, b); } b.geos.push(q.g); }
   gone.forEach(o => { if (o.parent) o.parent.remove(o); });
   const root = new THREE.Group(); root.name = 'world'; root.userData.dyn = true; let nOut = 0;
   buckets.forEach(b => { const g = b.geos.length === 1 ? b.geos[0] : mergeGeometries(b.geos, false); if (!g) return; g.computeBoundingSphere(); g.computeBoundingBox();
@@ -352,21 +372,23 @@ export function createForest(scene, T, tier){
 // ---------------- grass you can see the blades of ----------------
 // The lawn is a photo of grass on the ground. Around you, real blades stand up out of it: a square of them that follows you and wraps,
 // so the same blades are reused as you run. They are cut short like a park lawn, lean in the wind and part around your feet. A mask says where there is lawn.
+// The square is an eight by eight checkerboard of one small patch, turned a different way in each place, and only the places you can see that have lawn under them are drawn.
 export function createGrass(scene, tier, mask){
-  const N = tier.grass; if (!N) return null;
-  const hi = tier.name === 'high', SIZE = hi ? 22 : 17, A = new Float32Array(N * 4), B = new Float32Array(N * 4); let s = 5; const r = () => (s = (s * 16807) % 2147483647) / 2147483647;
-  for (let i = 0, j = 0; i < N; i++, j += 4){ const tall = r(); A[j] = r() * SIZE; A[j + 1] = r() * SIZE; A[j + 2] = 0.0036 + r() * 0.0040; A[j + 3] = 0.035 + r() * 0.045 + tall * tall * tall * 0.05; B[j] = r(); B[j + 1] = r(); B[j + 2] = r(); B[j + 3] = r(); }
-  const geo = new THREE.InstancedBufferGeometry(); geo.instanceCount = N; geo.setAttribute('position', new THREE.Float32BufferAttribute(hi ? [-1, 0, 0, 1, 0, 0, -0.66, 0.52, 0, 0.66, 0.52, 0, 0, 1, 0] : [-1, 0, 0, 1, 0, 0, 0, 1, 0], 3)); geo.setIndex(hi ? [0, 1, 2, 2, 1, 3, 2, 3, 4] : [0, 1, 2]);
-  geo.setAttribute('aA', new THREE.InstancedBufferAttribute(A, 4)); geo.setAttribute('aB', new THREE.InstancedBufferAttribute(B, 4)); geo.boundingSphere = new THREE.Sphere(new THREE.Vector3(), 1e6);
+  if (!tier.grass) return null;
+  const hi = tier.name === 'high', SIZE = hi ? 22 : 17, GRID = 8, T = SIZE / GRID, N = Math.round(tier.grass / (GRID * GRID)), V = hi ? [[-1, 0], [1, 0], [-0.66, 0.52], [0.66, 0.52], [0, 1]] : [[-1, 0], [1, 0], [0, 1]], F = hi ? [0, 1, 2, 2, 1, 3, 2, 3, 4] : [0, 1, 2], n = V.length, P = new Float32Array(N * n * 3), A = new Float32Array(N * n * 4), B = new Float32Array(N * n * 4), I = new Uint16Array(N * F.length); let s = 5; const r = () => (s = (s * 16807) % 2147483647) / 2147483647;
+  for (let i = 0; i < N; i++){ const tall = r(), a = [r() * T, r() * T, 0.0036 + r() * 0.0040, 0.035 + r() * 0.045 + tall * tall * tall * 0.05], b = [r(), r(), r(), r()]; for (let j = 0; j < n; j++){ const k = i * n + j; P[k * 3] = V[j][0]; P[k * 3 + 1] = V[j][1]; A.set(a, k * 4); B.set(b, k * 4); } for (let j = 0; j < F.length; j++) I[i * F.length + j] = i * n + F[j]; }
+  const geo = new THREE.InstancedBufferGeometry(); geo.instanceCount = 0; geo.setAttribute('position', new THREE.BufferAttribute(P, 3)); geo.setIndex(new THREE.BufferAttribute(I, 1)); geo.setAttribute('aA', new THREE.BufferAttribute(A, 4)); geo.setAttribute('aB', new THREE.BufferAttribute(B, 4));
+  const place = new THREE.InstancedBufferAttribute(new Float32Array(GRID * GRID * 3), 3); place.setUsage(THREE.DynamicDrawUsage); geo.setAttribute('aT', place); geo.boundingSphere = new THREE.Sphere(new THREE.Vector3(), 1e6);
   const U = {uCenter: {value: new THREE.Vector3()}, uFeet: {value: new THREE.Vector3(0, -100, 0)}, uMask: {value: mask.texture}, uMaskMin: {value: new THREE.Vector2(mask.x0, mask.z0)}, uMaskSize: {value: new THREE.Vector2(mask.w, mask.d)}};
   const m = new THREE.MeshStandardMaterial({color: '#ffffff', side: THREE.DoubleSide, roughness: 1, metalness: 0});      // lit by the sky like the lawn under it, so blades in the shade aren't black
   m.onBeforeCompile = sh => { Object.assign(sh.uniforms, U, {uWindT: WIND.time, uWindK: WIND.strength});
     sh.vertexShader = sh.vertexShader.replace('#include <common>', `#include <common>
-      attribute vec4 aA; attribute vec4 aB; uniform vec3 uCenter; uniform vec3 uFeet; uniform sampler2D uMask; uniform vec2 uMaskMin; uniform vec2 uMaskSize; uniform float uWindT; uniform float uWindK; varying float vTip; varying vec3 vTone;`)
-      .replace('#include <beginnormal_vertex>', 'float yaw = aB.x * 6.2831; vec2 across = vec2(cos(yaw), sin(yaw)); vec3 objectNormal = normalize(vec3(across.y * 0.30, 1.0, -across.x * 0.30));')
+      attribute vec4 aA; attribute vec4 aB; attribute vec3 aT; uniform vec3 uCenter; uniform vec3 uFeet; uniform sampler2D uMask; uniform vec2 uMaskMin; uniform vec2 uMaskSize; uniform float uWindT; uniform float uWindK; varying float vTip; varying vec3 vTone;`)
+      .replace('#include <beginnormal_vertex>', 'float yaw = (aB.x + aT.z * 0.37) * 6.2831; vec2 across = vec2(cos(yaw), sin(yaw)); vec3 objectNormal = normalize(vec3(across.y * 0.30, 1.0, -across.x * 0.30));')
       .replace('#include <begin_vertex>', `
         const float SZ = ${SIZE.toFixed(1)};
-        vec2 cell = mod(aA.xy - uCenter.xz + SZ * 0.5, SZ) - SZ * 0.5; vec3 wp = vec3(uCenter.x + cell.x, 0.0, uCenter.z + cell.y);
+        vec2 pt = aA.xy; if (aT.z > 3.5) pt = pt.yx; if (mod(aT.z, 2.0) > 0.5) pt.x = ${T.toFixed(4)} - pt.x; if (mod(aT.z, 4.0) > 1.5) pt.y = ${T.toFixed(4)} - pt.y;
+        vec2 cell = mod(aT.xy + pt - uCenter.xz + SZ * 0.5, SZ) - SZ * 0.5; vec3 wp = vec3(uCenter.x + cell.x, 0.0, uCenter.z + cell.y);
         float lawn = texture2D(uMask, (wp.xz - uMaskMin) / uMaskSize).r, grow = (1.0 - smoothstep(SZ * 0.26, SZ * 0.49, length(cell))) * smoothstep(0.45, 0.6, lawn), t = position.y;
         vec2 wind = vec2(sin(uWindT * 1.7 + wp.x * 0.41 + wp.z * 0.29) + 0.4 * sin(uWindT * 4.3 + wp.x * 1.3), cos(uWindT * 1.3 + wp.x * 0.33 - wp.z * 0.47)) * 0.012 * uWindK;
         vec2 away = wp.xz - uFeet.xz; float near = (1.0 - smoothstep(0.10, 0.42, length(away))) * step(abs(uFeet.y), 0.5); vec2 push = normalize(away + vec2(1e-4)) * near * 0.06;
@@ -377,9 +399,15 @@ export function createGrass(scene, tier, mask){
     sh.fragmentShader = sh.fragmentShader.replace('#include <common>', '#include <common>\nvarying float vTip; varying vec3 vTone;')
       .replace('#include <normal_fragment_begin>', 'float faceDirection = 1.0; vec3 normal = normalize(vNormal); vec3 nonPerturbedNormal = normal;')      // both sides of a blade catch the light the same: half of them used to come out black
       .replace('#include <color_fragment>', 'diffuseColor.rgb *= mix(vec3(0.080, 0.140, 0.027), mix(vec3(0.182, 0.300, 0.062), vec3(0.268, 0.300, 0.110), smoothstep(0.86, 1.0, vTone.x)), vTip) * (0.76 + vTone.y * 0.50) * 0.76;'); };
-  m.customProgramCacheKey = () => 'blades3';
+  m.customProgramCacheKey = () => 'blades4';
   const mesh = new THREE.Mesh(geo, m); mesh.frustumCulled = false; mesh.receiveShadow = true; mesh.castShadow = false; mesh.userData.dyn = true; mesh.name = 'blades'; scene.add(mesh);
-  return {mesh, at(x, y, z, on){ U.uCenter.value.set(x, 0, z); U.uFeet.value.set(x, on ? y : -100, z); mesh.visible = on !== null; }};
+  const lawn = (x, z) => { const a = (x - mask.x0) / mask.w * mask.n, b = (z - mask.z0) / mask.d * mask.n, w = T / 2 / mask.w * mask.n + 1, d = T / 2 / mask.d * mask.n + 1; for (let j = Math.max(0, Math.floor(b - d)); j <= Math.min(mask.n - 1, b + d); j++) for (let i = Math.max(0, Math.floor(a - w)); i <= Math.min(mask.n - 1, a + w); i++) if (mask.data[j * mask.n + i] > 110) return true; return false; }, wrap = v => ((v % SIZE) + SIZE) % SIZE; let was = '';
+  const api = {mesh, off: false, /** x, y, z: where you stand. sees(x, y, z, r): could the camera see something this big there? */
+    at(x, y, z, on, sees){ if (on === null || api.off){ mesh.visible = false; return; } U.uCenter.value.set(x, 0, z); U.uFeet.value.set(x, on ? y : -100, z); let k = 0, now = ''; const half = SIZE / 2, R = T * 0.7072;
+      for (let i = 0; i < GRID; i++) for (let j = 0; j < GRID; j++){ const cx = wrap((i + 0.5) * T - x + half) - half, cz = wrap((j + 0.5) * T - z + half) - half; let show = false;      // a square on the seam has a piece on each side of it
+        for (const dx of Math.abs(cx) > half - T / 2 ? [cx, cx - Math.sign(cx) * SIZE] : [cx]) for (const dz of Math.abs(cz) > half - T / 2 ? [cz, cz - Math.sign(cz) * SIZE] : [cz]) if (!show && Math.hypot(dx, dz) < SIZE * 0.49 + R && (!sees || sees(x + dx, 0.06, z + dz, R + 0.2)) && lawn(x + dx, z + dz)) show = true;
+        if (show){ place.array[k * 3] = i * T; place.array[k * 3 + 1] = j * T; place.array[k * 3 + 2] = (i * 5 + j * 3 + ((i * j) % 3)) % 8; k++; now += String.fromCharCode(i * GRID + j + 40); } }
+      mesh.visible = k > 0; geo.instanceCount = k; if (now !== was){ was = now; place.needsUpdate = true; } }}; return api;
 }
 
 // ---------------- the lawn ----------------

@@ -1,6 +1,6 @@
 // What water does when something hits it: a crown that opens and tears, drops that fly and fall back, a jet when the hole closes, mist that hangs a moment. The rings and the foam are the water's own (park-water.js).
 import * as THREE from 'three';
-import {SKY_GLSL} from './park-look.js?v=2';
+import {SKY_GLSL} from './park-look.js?v=3';
 const G = 9.8, R = Math.random;
 export function createSplash(scene, tier, water, deck, hooks){
   const MAX = tier.name === 'high' ? 2600 : tier.name === 'medium' ? 1400 : 600, D = [], pos = new Float32Array(MAX * 3), vel = new Float32Array(MAX * 4), geo = new THREE.InstancedBufferGeometry(); geo.setAttribute('position', new THREE.Float32BufferAttribute([-1, -1, 0, 1, -1, 0, 1, 1, 0, -1, 1, 0], 3)); geo.setIndex([0, 1, 2, 0, 2, 3]); const aP = new THREE.InstancedBufferAttribute(pos, 3), aV = new THREE.InstancedBufferAttribute(vel, 4), aK = new THREE.InstancedBufferAttribute(new Float32Array(MAX * 2), 2); [aP, aV, aK].forEach(a => a.setUsage(THREE.DynamicDrawUsage)); geo.setAttribute('iP', aP); geo.setAttribute('iV', aV); geo.setAttribute('iK', aK); geo.instanceCount = 0;

@@ -55,5 +55,7 @@ export function createHugs(E){
   const release = H => { if (E.me.act && E.me.act.H === H) E.me.act = null; if (E.player()) E.player().hug = null; }, loose = n => { n.rb = null; n.a.hug = null; n.hold = 1.0; n.wps = null; };
   function finish(H, i, cut){ L.splice(i, 1); const {n, m} = H; if (!m) release(H); else loose(m); loose(n); if (H.wasSeat){ n.a.sitting = true; n.x = H.wasSeat.x; n.z = H.wasSeat.z; n.a.g.position.set(n.x, 0, n.z); n.a.g.rotation.y = H.wasSeat.yaw; n.a.set('sit'); } else n.a.set('idle'); if (cut && m) m.a.set('idle');
     [n, m].forEach(q => { if (!q || !q.feel) return; q.feel.social = Math.min(1, q.feel.social + 0.5); q.feel.fun = Math.min(1, q.feel.fun + 0.2); }); }
-  return {begin, pair, step, why, get on(){ return L.length > 0; }, get mine(){ return L.find(h => !h.m && h.step < 4) || null; }, stop(){ for (let i = L.length - 1; i >= 0; i--) finish(L[i], i, true); }};
+  return {begin, pair, step, why, get on(){ return L.length > 0; }, get mine(){ return L.find(h => !h.m && h.step < 4) || null; }, stop(){ for (let i = L.length - 1; i >= 0; i--) finish(L[i], i, true); },
+    /** this one's needed somewhere else right now: let go */
+    drop(n){ for (let i = L.length - 1; i >= 0; i--) if (L[i].n === n || L[i].m === n) finish(L[i], i, true); }};
 }
