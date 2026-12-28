@@ -1,6 +1,6 @@
 // The playgrounds, for real: up the steps, down the slides, across the monkey bars, up the climbing wall, down the pole, over the dome, on the swings and the spring fish, and at the ship's wheel.
 // Everybody uses this the same way: you, Em, Mel, Hunt, leva and the kids who come to the park. A session S is one person on one thing. Where a hand or a foot goes is worked out from the real pipes and steps (see TOWER in park-yard.js), so nobody floats.
-import {TOWER, SWING, DOME, RIDER, SPRING, springTop, curve, domeEdges} from './park-yard.js?v=7';
+import {TOWER, SWING, DOME, RIDER, SPRING, springTop, curve, domeEdges} from './park-yard.js?v=8';
 import {limbs, lift, ease} from './park-limbs.js?v=1';
 const S_ = Math.sin, C_ = Math.cos, PI = Math.PI, TAU = PI * 2, H2 = Math.hypot, G = 9.8, cl = (v, a, b) => v < a ? a : v > b ? b : v, lerp = (a, b, t) => a + (b - a) * t, mix = (a, b, t) => [lerp(a[0], b[0], t), lerp(a[1], b[1], t), lerp(a[2], b[2], t)], ang = (a, b) => { let d = (b - a) % TAU; if (d > PI) d -= TAU; if (d < -PI) d += TAU; return d; };
 const pick = a => a[(Math.random() * a.length) | 0];

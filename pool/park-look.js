@@ -1,6 +1,6 @@
 // The look of the park: a sky with real scattering and real clouds, sunlight with soft-edged shadows near and far, air you can see through, and the finishing passes that make it feel filmed.
 import * as THREE from 'three';
-import {PASS} from './park-gfx.js?v=6';
+import {PASS} from './park-gfx.js?v=7';
 
 const V2 = THREE.Vector2, V3 = THREE.Vector3, M4 = THREE.Matrix4, C3 = THREE.Color, cl = (x, a, b) => x < a ? a : x > b ? b : x, sm = (a, b, x) => { const t = cl((x - a) / (b - a), 0, 1); return t * t * (3 - 2 * t); };
 const FS = 'varying vec2 vUv; void main(){ vUv = uv; gl_Position = vec4(position.xy, 0.0, 1.0); }';

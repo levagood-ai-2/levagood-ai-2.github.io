@@ -2,8 +2,8 @@
 // the five hundred trees behind you cost as much as the ones in front. So each set keeps its full list, and what gets drawn is a short one:
 // whatever the camera is facing, and whatever stands close enough to drop its shadow in a shadow map. A set with nothing on its short list isn't drawn at all.
 import * as THREE from 'three';
-import {sitOut} from './park-gfx.js?v=6';
-import {fsMat, drawPass} from './park-look.js?v=3';
+import {sitOut} from './park-gfx.js?v=7';
+import {fsMat, drawPass} from './park-look.js?v=4';
 const CLOSE = 5, WIDE = 6, STILL = 7, LEAST_PX = 0.8;      // layers nobody's camera looks at: the short lists that drop a shadow in the sharp map and in the wide one, and the merged pieces of the park. Anything smaller on the screen than this many pixels is left out
 // and one thing at a time: a cart wheel three hundred yards off is a dot you'd never notice, but it takes a graphics card as long to start on as a house does.
 // Only what's marked as trivia, though: the pieces of the park, the carts, people's odds and ends. A tennis ball is smaller than any of them, and you have to be able to see it

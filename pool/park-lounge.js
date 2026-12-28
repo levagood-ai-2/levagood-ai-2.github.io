@@ -9,8 +9,8 @@ export function createLounge(E){
   const me = E.me, L = E.chairs, CHAIR = E.CHAIR, loungeFit = E.fit, HALF = CHAIR.wide / 2; L.forEach((l, i) => { l.i = i; l.s = Math.sin(l.yaw); l.c = Math.cos(l.yaw); l.by = l.by || null; l.ways = null; });
   const at = (l, a, b) => [l.x + l.c * a + l.s * b, l.z - l.s * a + l.c * b], local = (l, x, z) => { const dx = x - l.x, dz = z - l.z; return [l.c * dx - l.s * dz, l.s * dx + l.c * dz]; };
   // is there room for somebody's feet here? not in a table, a cooler, the next chair or the fence
-  function free(l, x, z, r){ if (E.inPool(x, z)) return false; for (const t of E.trunks) if (Math.abs(t[0] - x) < 1.5 && hyp(t[0] - x, t[1] - z) < t[2] + r) return false; for (const q of E.solids){ if (x < q[0] - r || x > q[2] + r || z < q[1] - r || z > q[3] + r) continue; if (l.x > q[0] && l.x < q[2] && l.z > q[1] && l.z < q[3]) continue; return false; }
-    for (const s of E.walls){ const vx = s[2] - s[0], vz = s[3] - s[1], q = vx * vx + vz * vz || 1, t = cl(((x - s[0]) * vx + (z - s[1]) * vz) / q); if (hyp(s[0] + vx * t - x, s[1] + vz * t - z) < r + 0.06) return false; } return true; }
+  function free(l, x, z, r){ if (E.inPool(x, z)) return false; const N = E.around(x, z); for (const t of N.t) if (Math.abs(t[0] - x) < 1.5 && hyp(t[0] - x, t[1] - z) < t[2] + r) return false; for (const q of N.s){ if (x < q[0] - r || x > q[2] + r || z < q[1] - r || z > q[3] + r) continue; if (l.x > q[0] && l.x < q[2] && l.z > q[1] && l.z < q[3]) continue; return false; }
+    for (const s of N.w){ const vx = s[2] - s[0], vz = s[3] - s[1], q = vx * vx + vz * vz || 1, t = cl(((x - s[0]) * vx + (z - s[1]) * vz) / q); if (hyp(s[0] + vx * t - x, s[1] + vz * t - z) < r + 0.06) return false; } return true; }
   // which side you can get on from, and how far down the seat: tables and coolers stand next to some of them
   function ways(l){ if (l.ways) return l.ways; const W = l.ways = {}; for (const sd of [1, -1]){ W[sd] = null; for (const b of [0, 0.07, -0.05, 0.14, 0.21, 0.28, 0.35, 0.42, 0.50, 0.58, 0.66, 0.74]) if ([[0.52, -0.17], [0.52, 0.17], [0.70, -0.15], [0.70, 0.15]].every(p => { const q = at(l, sd * p[0], b + p[1]); return free(l, q[0], q[1], 0.05); })){ W[sd] = b; break; } } return W; }
   function sideFor(l, a){ const W = ways(l), s = a >= 0 ? 1 : -1, bad = q => W[q] === null ? 9 : Math.abs(W[q]) > 0.36 ? 1 : 0; return bad(s) <= bad(-s) ? s : -s; }
@@ -36,6 +36,8 @@ export function createLounge(E){
     else if (S.k === 'away'){ S.t += dt; const a0 = 0.12 + S.f.knee, a1 = HALF + 0.375, u = cl(S.t / Math.max(0.08, (a1 - a0) / 1.6)), p = at(l, S.side * (a0 + Math.max(0, a1 - a0) * u), S.b0); put(S, p[0], p[1], S.yaw); S.r.set('walk'); if (u >= 1){ done(S); S.r.set('idle'); return true; } }
     // helping the words along with a hand
     G.talkT = Math.max(0, G.talkT - dt); G.talk += ((G.talkT > 0 ? 1 : 0) - G.talk) * Math.min(1, dt * 5); S.r.yap = G.talkT > 0.25 ? 1 : 0; return false; }
+  /** already in it when you get here */
+  function lie(n, l){ if (!l || l.by) return false; const p = at(l, 1.0, 0), S = make(l, n.a, n, p[0], p[1], l.yaw); S.path.length = 0; S.T = DOWN; S.k = 'on'; n.lg = S; lay(S); n.a.set('lounge'); return true; }
   const close = S => !S.n || hyp(S.x - me.x, S.z - me.z) < 9;
   // nobody lies perfectly still: cross them the other way, put a hand behind the head, take it back down
   function fidget(S, dt){ const G = S.r.lg; if (S.sw){ S.sw += dt; const u = S.sw / 1.1; G.x = u < 0.5 ? 1 - ease(u * 2) : ease(u * 2 - 1); if (u >= 0.5 && !S.did){ S.did = true; G.top = -G.top; } if (u >= 1){ S.sw = 0; S.did = false; G.x = 1; } } else if (S.on > S.next){ S.next = S.on + 13 + Math.random() * 16; if (S.r.robot && Math.random() < 0.5) S.ak = S.ak === 0 ? 1 : 0; else S.sw = 0.0001; } if (S.ak !== undefined) G.ak += (S.ak - G.ak) * Math.min(1, dt * 3.2); }
@@ -49,7 +51,7 @@ export function createLounge(E){
   function company(S){ const l = spot(S.l.x, S.l.z, 4.6); if (!l) return; const n = E.family.map(id => E.byId[id]).filter(o => ok(o) && hyp(o.x - me.x, o.z - me.z) < 38).sort((a, b) => hyp(a.x - me.x, a.z - me.z) - hyp(b.x - me.x, b.z - me.z))[0]; if (!n) return; E.plan(n, [{k: 'lounge', near: 1, secs: 45, hello: 1}], 'coming to sit with you'); }
   const ok = o => o && !o.played && !o.rb && !o.inWater && !o.lg && !o.seated && !(o.plan && o.plan.order) && !E.chatting(o);
   // ---------------- the family ----------------
-  function spot(x, z, far = 40, loose = 1){ const Q = L.filter(l => vacant(l) && hyp(l.x - x, l.z - z) < far).map(l => [hyp(l.x - x, l.z - z) + (Math.min(...[1, -1].map(s => ways(l)[s] === null ? 9 : Math.abs(ways(l)[s]))) > 0.36 ? 3 : 0), l]).sort((a, b) => a[0] - b[0]); return Q.length ? Q[(Math.random() * Math.min(loose, Q.length)) | 0][1] : null; }
+  function spot(x, z, far = 40, loose = 1){ let F = L.filter(l => vacant(l) && !l.own && hyp(l.x - x, l.z - z) < far); if (!F.length) F = L.filter(l => vacant(l) && hyp(l.x - x, l.z - z) < far); const Q = F.map(l => [hyp(l.x - x, l.z - z) + (Math.min(...[1, -1].map(s => ways(l)[s] === null ? 9 : Math.abs(ways(l)[s]))) > 0.36 ? 3 : 0), l]).sort((a, b) => a[0] - b[0]); return Q.length ? Q[(Math.random() * Math.min(loose, Q.length)) | 0][1] : null; }
   /** a step in somebody's day: go sit in one for a while. st: {near: next to you, secs, hello} */
   function npc(n, st, dt){ if (!n.lg){ const byMe = st.near && me.lg ? me.lg.l : null; if (!st.l || !vacant(st.l)){ st.l = byMe ? spot(byMe.x, byMe.z, 7) : st.near ? spot(me.x, me.z, 14) : spot(n.x, n.z, 60, 4); st.t = 0; } if (!st.l) return true; const l = st.l, sd = sideFor(l, local(l, n.x, n.z)[0]), p = at(l, sd * 1.0, ways(l)[sd] || 0); st.t += dt; if (st.t > 45) return true;
       const there = E.move(n, p, dt, st.near ? 2.0 : 1.6, 0.34), d = hyp(p[0] - n.x, p[1] - n.z); n.a.tick(dt, !there && n.moving, false); if (there || (d < 0.9 && (n.stuck || 0) > 0.5)){ n.moving = false; n.lg = make(l, n.a, n, n.x, n.z, n.a.g.rotation.y); n.lg.x = n.x; n.lg.z = n.z; } return false; }
@@ -62,6 +64,6 @@ export function createLounge(E){
   /** right now, no getting up: a game wants them, or you just became them */
   function drop(n){ const S = n ? n.lg : me.lg; if (!S) return; const p = at(S.l, S.side * (HALF + 0.40), S.b0); done(S); if (n){ n.x = p[0]; n.z = p[1]; n.y = 0; n.a.g.position.set(p[0], 0, p[1]); n.a.set('idle'); } else { me.x = p[0]; me.z = p[1]; me.y = 0; me.vx = me.vz = me.vy = 0; me.ground = true; } }
   // ---------------- the prompt by the chair ----------------
-  let here = null; return {L, near, sit, up, mine, npc, keep, rise, drop, spot, vacant, ok, TALKY, get on(){ return !!me.lg; }, get down(){ return me.lg ? ease(me.lg.T / DOWN) : 0; },
+  let here = null; return {L, lie, near, sit, up, mine, npc, keep, rise, drop, spot, vacant, ok, TALKY, get on(){ return !!me.lg; }, get down(){ return me.lg ? ease(me.lg.T / DOWN) : 0; },
     verb: 'Sit in the chair', btn: 'Sit', active: false, picking: false, asking: false, close(){}, idle(x, z){ const q = near(x, z); here = q ? q.l : null; return q ? q.d + 0.15 : -1; }, open(){ if (here) sit(here); }};
 }

@@ -1,7 +1,7 @@
 // The rangers, out in the park. What Glenn knows is in park-dearborn.js. This is what they do all day.
 // One of them minds the Ranger Mobile up by the north gate. Glenn has the other one, the one with no top. He drives his rounds, gets out, picks up whatever people dropped,
 // and ends up back at the gate, or in the head guard office with a cup of coffee. Walk up to either one and he stops for you. Get in next to Glenn and he'll show you around.
-import { buildGrabber, GRAB_L } from './park-cart.js?v=7';
+import { buildGrabber, GRAB_L } from './park-cart.js?v=8';
 import { PASSING, FACTS } from './park-dearborn.js?v=5';
 
 const TAU = Math.PI * 2, hyp = Math.hypot, cl = (x, a, b) => x < a ? a : x > b ? b : x, one = a => a[(Math.random() * a.length) | 0], ease = v => { v = cl(v, 0, 1); return v * v * (3 - 2 * v); }, turn = (a, b) => { let d = (b - a) % TAU; if (d > Math.PI) d -= TAU; if (d < -Math.PI) d += TAU; return d; };

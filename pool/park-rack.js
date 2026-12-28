@@ -1,8 +1,8 @@
 // The suit rack, outside the girls' bathhouse. Pick somebody, pick a style, a pattern and two colors, and see it on them right there.
 // Whoever is trying things on stands in front of the rack while you look. Everybody goes back to what they were doing when you're done.
 import * as THREE from 'three';
-import {fuse} from './park-gfx.js?v=6';
-import { STYLES, PATTERNS, COLORS } from './park-suits.js?v=3';
+import {fuse} from './park-gfx.js?v=7';
+import { STYLES, PATTERNS, COLORS } from './park-suits.js?v=4';
 
 const el = (t, c, h) => { const e = document.createElement(t); if (c) e.className = c; if (h !== undefined) e.innerHTML = h; return e; }, one = a => a[(Math.random() * a.length) | 0];
 const WHO = [['em', 'Em', 'K'], ['mel', 'Mel', 'K'], ['hunt', 'Hunt', 'K'], ['yen', 'Yenny', 'F']], OWN = {em: 'Her navy one', mel: 'Her flowered one', hunt: 'His Eagles green one'}, ONLY = {hunt: ['tee', 'long']}, quicks = id => QUICK[id === 'hunt' ? 'H' : WHO.find(w => w[0] === id)[2]], SHADES = [['none', 'None'], ['classic', 'Classic'], ['round', 'Round'], ['hearts', 'Hearts']];

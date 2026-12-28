@@ -1,11 +1,13 @@
 // The pool deck and everything on it: weathered concrete that gets wet, tile and coping, real loungers, umbrellas, boards, guard chairs, towels, coolers, floats, and the trees around it.
 import * as THREE from 'three';
 import {mergeGeometries} from 'three/addons/utils/BufferGeometryUtils.js';
-import {drawPass, fsMat, SKY_GLSL} from './park-look.js?v=3';
-import {WIND, sitOut, pack, fuse} from './park-gfx.js?v=6';
+import {drawPass, fsMat, SKY_GLSL} from './park-look.js?v=4';
+import {WIND, sitOut, pack, fuse} from './park-gfx.js?v=7';
 const V2 = THREE.Vector2, V3 = THREE.Vector3, V4 = THREE.Vector4, TAU = Math.PI * 2, BASE = 'pool/tex/';
 let ANISO = 8; const texs = {};
-export function tex(name, srgb){ if (texs[name]) return texs[name]; let ok; const p = new Promise(r => { ok = r; }), t = new THREE.TextureLoader().load(BASE + name, ok, undefined, ok); t.userData.ready = p; t.wrapS = t.wrapT = THREE.RepeatWrapping; t.anisotropy = ANISO; if (srgb) t.colorSpace = THREE.SRGBColorSpace; return (texs[name] = t); }
+/** a small machine gets small pictures of the ground */
+export const SMALL = {on: false, has: {'asphalt.webp': 1, 'asphalt_n.avif': 1, 'deck_n.avif': 1}};
+export function tex(name, srgb){ if (texs[name]) return texs[name]; let ok; const p = new Promise(r => { ok = r; }), t = new THREE.TextureLoader().load(BASE + (SMALL.on && SMALL.has[name] ? 's/' : '') + name, ok, undefined, ok); t.userData.ready = p; t.wrapS = t.wrapT = THREE.RepeatWrapping; t.anisotropy = ANISO; if (srgb) t.colorSpace = THREE.SRGBColorSpace; return (texs[name] = t); }
 export const setAniso = v => { ANISO = v; };
 let sd = 90210; export const rnd = () => (sd = (sd * 16807) % 2147483647) / 2147483647; const pick = a => a[(rnd() * a.length) | 0];
 // ---------------- shapes ----------------

@@ -1,7 +1,7 @@
 // The Ranger Mobiles: the rangers' green carts. Lifted gas carts with two benches back to back and big knobby tires. The one by the gate has a black top and a windshield. Glenn took the top off his, and there's a barrel on the back for whatever he picks up.
 // This file is the machine itself: how it's built, how it drives, how it sounds and what the camera does behind it. The job that goes with it is in park-ranger.js.
 import * as THREE from 'three';
-import * as GFX from './park-gfx.js?v=6';
+import * as GFX from './park-gfx.js?v=7';
 import { createEngine, createBeeper } from './park-engine.js?v=2';
 import { mergeGeometries } from 'three/addons/utils/BufferGeometryUtils.js';
 

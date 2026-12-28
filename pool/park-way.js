@@ -1,0 +1,30 @@
+// Finding the way across the deck. The whole fenced-in part of the park is a grid of small squares: some you can't stand in (chairs, planters, the water, walls), some you'd rather not (right up against a chair, or along the edge of a pool).
+// Ask for a way from here to there and you get the few corners of a walk a person would really take. It's worked out once per walk, not every frame.
+const H = Math.hypot;
+export function createWay({x0, z0, x1, z1, block, soft, cell = 0.36}){
+  const nx = Math.ceil((x1 - x0) / cell), nz = Math.ceil((z1 - z0) / cell), N = nx * nz, COST = new Uint8Array(N), G = new Float32Array(N), FROM = new Int32Array(N), MARK = new Uint16Array(N), DONE = new Uint16Array(N); let row = 0, run = 0, ready = false;      // COST: 0 is a wall, 1 is open deck, more is worse
+  const HF = new Float32Array(N + 8), HK = new Int32Array(N + 8); let hn = 0;
+  const up = (k, f) => { let c = hn++; while (c){ const p = (c - 1) >> 1; if (HF[p] <= f) break; HF[c] = HF[p]; HK[c] = HK[p]; c = p; } HF[c] = f; HK[c] = k; };
+  const down = () => { const k = HK[0], f = HF[--hn], q = HK[hn]; let c = 0; for (;;){ let m = 2 * c + 1; if (m >= hn) break; if (m + 1 < hn && HF[m + 1] < HF[m]) m++; if (HF[m] >= f) break; HF[c] = HF[m]; HK[c] = HK[m]; c = m; } HF[c] = f; HK[c] = q; return k; };
+  const ix = x => Math.max(0, Math.min(nx - 1, Math.floor((x - x0) / cell))), iz = z => Math.max(0, Math.min(nz - 1, Math.floor((z - z0) / cell))), cx = i => x0 + (i + 0.5) * cell, cz = j => z0 + (j + 0.5) * cell;
+  /** look at a few more rows of the deck. A bit every frame while the park starts up, so it never costs you a stutter */
+  function build(rows = 1e9){ if (ready) return true; const end = Math.min(nz, row + rows); for (; row < end; row++) for (let i = 0; i < nx; i++) COST[row * nx + i] = block(cx(i), cz(row)) ? 0 : soft ? soft(cx(i), cz(row)) : 1;
+    if (row < nz) return false; const B = COST.slice(); for (let j = 0; j < nz; j++) for (let i = 0; i < nx; i++){ const k = j * nx + i; if (!B[k]) continue; let near = 9; for (let b = -2; b <= 2; b++) for (let a = -2; a <= 2; a++){ const u = i + a, v = j + b; if (u < 0 || v < 0 || u >= nx || v >= nz || B[v * nx + u]) continue; near = Math.min(near, Math.max(Math.abs(a), Math.abs(b))); } if (near < 9) COST[k] = Math.min(250, B[k] + (near === 1 ? 5 : 2)); } return (ready = true); }
+  const inside = (x, z) => x > x0 && x < x1 && z > z0 && z < z1, open = (x, z) => inside(x, z) && COST[iz(z) * nx + ix(x)] > 0;
+  /** the closest open square to a spot, a couple of steps out at the most */
+  function closest(x, z){ const i0 = ix(x), j0 = iz(z); if (COST[j0 * nx + i0]) return j0 * nx + i0; for (let r = 1; r < 8; r++){ let b = -1, bd = 1e9; for (let j = j0 - r; j <= j0 + r; j++) for (let i = i0 - r; i <= i0 + r; i++){ if (Math.max(Math.abs(i - i0), Math.abs(j - j0)) !== r || i < 0 || j < 0 || i >= nx || j >= nz || !COST[j * nx + i]) continue; const d = H(cx(i) - x, cz(j) - z); if (d < bd){ bd = d; b = j * nx + i; } } if (b >= 0) return b; } return -1; }
+  // a straight walk that keeps a couple of squares away from everything, except right where it starts and ends
+  const see = (ax, az, bx, bz, near = 1.0) => { const L = H(bx - ax, bz - az), m = Math.max(1, Math.ceil(L / (cell * 0.4))); for (let i = 1; i < m; i++){ const t = i / m, c = COST[iz(az + (bz - az) * t) * nx + ix(ax + (bx - ax) * t)]; if (!c || (c > 5 && Math.min(t, 1 - t) * L > near)) return false; } return true; };
+  // A long walk can take a while to work out, so it's done a piece at a time: begin() starts, and work() does a little more every frame. What you get back is [[x, z], ...] from just after where you are to
+  // where you're going, null when there's no way (or the grid isn't done yet), and nothing at all while it's still being worked out
+  let J = null; const hop = (i, j) => { const a = Math.abs(i - J.ti), b = Math.abs(j - J.tj); return a + b - 0.586 * Math.min(a, b); };
+  function begin(ax, az, bx, bz){ J = null; if (!ready || !inside(ax, az) || !inside(bx, bz)) return null; const s = closest(ax, az), t = closest(bx, bz); if (s < 0 || t < 0) return null; if (see(ax, az, bx, bz)) return [[bx, bz]];
+    if (++run > 65000){ run = 1; MARK.fill(0); DONE.fill(0); } hn = 0; J = {ax, az, bx, bz, s, t, ti: t % nx, tj: (t / nx) | 0}; G[s] = 0; FROM[s] = -1; MARK[s] = run; up(s, hop(s % nx, (s / nx) | 0)); return undefined; }
+  function work(n = 1e9){ if (!J) return null; const {ax, az, bx, bz, s, t} = J; let at = false;
+    while (hn && n-- > 0){ const k = down(); if (k === t){ at = true; break; } if (DONE[k] === run) continue; DONE[k] = run; const i = k % nx, j = (k / nx) | 0; for (let b = -1; b <= 1; b++) for (let a = -1; a <= 1; a++){ if (!a && !b) continue; const u = i + a, v = j + b; if (u < 0 || v < 0 || u >= nx || v >= nz) continue; const q = v * nx + u, w = COST[q]; if (!w || (a && b && (!COST[j * nx + u] || !COST[v * nx + i]))) continue; const c = G[k] + (a && b ? 1.414 : 1) * (0.7 + 0.3 * w); if (MARK[q] !== run || c < G[q]){ G[q] = c; FROM[q] = k; MARK[q] = run; up(q, c + hop(u, v)); } } }
+    if (!at && hn) return undefined; J = null; if (!at) return null; const L = []; for (let k = t; k >= 0; k = FROM[k]) L.push([cx(k % nx), cz((k / nx) | 0), COST[k]]); L.reverse(); L[0] = [ax, az, L[0][2]]; L[L.length - 1] = [bx, bz, L[L.length - 1][2]];
+    // pull the string tight: skip every corner you can see past
+    const out = []; let i = 0; while (i < L.length - 1){ let j = Math.min(L.length - 1, i + 60); while (j > i + 1 && !see(L[i][0], L[i][1], L[j][0], L[j][1], i === 0 || j === L.length - 1 ? 1.0 : 0.2)) j--; out.push([L[j][0], L[j][1]]); i = j; } return out; }
+  const path = (ax, az, bx, bz) => { const L = begin(ax, az, bx, bz); return L === undefined ? work() : L; };
+  return {build, path, begin, work, open, inside, closest, see: (a, b, c, d) => see(a, b, c, d, 0.5), cost: (x, z) => inside(x, z) ? COST[iz(z) * nx + ix(x)] : 1, get ready(){ return ready; }, get done(){ return row / nz; }, nx, nz, COST, cell, x0, z0};
+}

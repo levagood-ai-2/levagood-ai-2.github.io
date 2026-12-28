@@ -1,6 +1,6 @@
 // The park map. One drawing of the whole place, made from the same measurements the ground is built from (park-plan.js), so what's on the map is where it is.
 // The corner map looks through a round window at it. Open the big one and it's all there: every spot by name, everybody's face where they really are, and a tap takes you.
-import * as PLAN from './park-plan.js?v=2';
+import * as PLAN from './park-plan.js?v=3';
 const TAU = Math.PI * 2, {S, SITE} = PLAN, X = u => SITE[0] + u * S, Z = v => SITE[1] + v * S, hyp = Math.hypot, cl = (x, a, b) => x < a ? a : x > b ? b : x;
 const FONT = '"Barlow Condensed","Arial Narrow",Arial,sans-serif';
 const seeded = s => () => (s = (s * 16807) % 2147483647) / 2147483647;

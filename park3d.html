@@ -7,8 +7,95 @@
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700;800&family=Nunito:wght@600;700;800;900&display=swap" rel="stylesheet">
 <link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@900&text=leva&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="pool/park-ui.css?v=11">
+<link rel="stylesheet" href="pool/park-ui.css?v=12">
 <link rel="preload" as="image" href="pool/title.webp">
+<!-- everything the game needs, asked for at once -->
+<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.min.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"}}</script>
+<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+<link rel="modulepreload" href="https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.min.js" crossorigin>
+<link rel="modulepreload" href="https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/controls/OrbitControls.js" crossorigin>
+<link rel="modulepreload" href="https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/utils/BufferGeometryUtils.js" crossorigin>
+<link rel="modulepreload" href="pool/park-gfx.js?v=7">
+<link rel="modulepreload" href="pool/park-look.js?v=4">
+<link rel="modulepreload" href="pool/park-props.js?v=5">
+<link rel="modulepreload" href="pool/park-water.js?v=5">
+<link rel="modulepreload" href="pool/park-seen.js?v=2">
+<link rel="modulepreload" href="pool/park-pace.js?v=1">
+<link rel="modulepreload" href="pool/park-splash.js?v=4">
+<link rel="modulepreload" href="pool/park-crowd.js?v=7">
+<link rel="modulepreload" href="pool/park-guests.js?v=1">
+<link rel="modulepreload" href="pool/park-street.js?v=5">
+<link rel="modulepreload" href="pool/park-yard.js?v=8">
+<link rel="modulepreload" href="pool/park-plan.js?v=3">
+<link rel="modulepreload" href="pool/park-hud.js?v=4">
+<link rel="modulepreload" href="pool/park-pad.js?v=4">
+<link rel="modulepreload" href="pool/park-tube.js?v=2">
+<link rel="modulepreload" href="pool/park-swim.js?v=2">
+<link rel="modulepreload" href="pool/park-watch.js?v=3">
+<link rel="modulepreload" href="pool/park-court.js?v=5">
+<link rel="modulepreload" href="pool/park-ballrules.js?v=2">
+<link rel="modulepreload" href="pool/park-roofball.js?v=8">
+<link rel="modulepreload" href="pool/park-gear.js?v=4">
+<link rel="modulepreload" href="pool/park-glove.js?v=1">
+<link rel="modulepreload" href="pool/park-stick.js?v=1">
+<link rel="modulepreload" href="pool/park-foursquare.js?v=6">
+<link rel="modulepreload" href="pool/park-squarerules.js?v=1">
+<link rel="modulepreload" href="pool/park-limbs.js?v=1">
+<link rel="modulepreload" href="pool/park-walk.js?v=5">
+<link rel="modulepreload" href="pool/park-radio.js?v=3">
+<link rel="modulepreload" href="pool/park-card.js?v=12">
+<link rel="modulepreload" href="pool/park-people.js?v=1">
+<link rel="modulepreload" href="pool/park-cast.js?v=10">
+<link rel="modulepreload" href="pool/park-suits.js?v=4">
+<link rel="modulepreload" href="pool/park-kit.js?v=3">
+<link rel="modulepreload" href="pool/park-feet.js?v=1">
+<link rel="modulepreload" href="pool/park-pony.js?v=1">
+<link rel="modulepreload" href="pool/park-moves.js?v=10">
+<link rel="modulepreload" href="pool/park-sportmoves.js?v=1">
+<link rel="modulepreload" href="pool/park-rinkmoves.js?v=3">
+<link rel="modulepreload" href="pool/park-tennismoves.js?v=1">
+<link rel="modulepreload" href="pool/park-playmoves.js?v=2">
+<link rel="modulepreload" href="pool/park-fieldmoves.js?v=1">
+<link rel="modulepreload" href="pool/park-play.js?v=6">
+<link rel="modulepreload" href="pool/park-kids.js?v=5">
+<link rel="modulepreload" href="pool/park-rink.js?v=4">
+<link rel="modulepreload" href="pool/park-hockeyrules.js?v=3">
+<link rel="modulepreload" href="pool/park-hockey.js?v=5">
+<link rel="modulepreload" href="pool/park-tennis.js?v=4">
+<link rel="modulepreload" href="pool/park-tennisrules.js?v=1">
+<link rel="modulepreload" href="pool/park-courts.js?v=4">
+<link rel="modulepreload" href="pool/park-fields.js?v=1">
+<link rel="modulepreload" href="pool/park-soccerrules.js?v=1">
+<link rel="modulepreload" href="pool/park-flagrules.js?v=1">
+<link rel="modulepreload" href="pool/park-soccer.js?v=2">
+<link rel="modulepreload" href="pool/park-flag.js?v=2">
+<link rel="modulepreload" href="pool/park-recess.js?v=2">
+<link rel="modulepreload" href="pool/park-lounge.js?v=3">
+<link rel="modulepreload" href="pool/park-hunt.js?v=2">
+<link rel="modulepreload" href="pool/park-hugs.js?v=5">
+<link rel="modulepreload" href="pool/park-rack.js?v=5">
+<link rel="modulepreload" href="pool/park-orders.js?v=7">
+<link rel="modulepreload" href="pool/park-minds.js?v=2">
+<link rel="modulepreload" href="pool/park-where.js?v=2">
+<link rel="modulepreload" href="pool/park-talk.js?v=4">
+<link rel="modulepreload" href="pool/park-ranger.js?v=9">
+<link rel="modulepreload" href="pool/park-cart.js?v=8">
+<link rel="modulepreload" href="pool/park-engine.js?v=2">
+<link rel="modulepreload" href="pool/park-rangers.js?v=8">
+<link rel="modulepreload" href="pool/park-dearborn.js?v=5">
+<link rel="modulepreload" href="pool/park-map.js?v=7">
+<link rel="modulepreload" href="pool/park-paths.js?v=2">
+<link rel="modulepreload" href="pool/park-wheel.js?v=2">
+<link rel="modulepreload" href="pool/park-leva.js?v=4">
+<link rel="modulepreload" href="pool/park-dogs.js?v=2">
+<link rel="modulepreload" href="pool/park-ground.js?v=1">
+<link rel="modulepreload" href="pool/park-way.js?v=1">
+<link rel="preload" as="fetch" href="pool/cast/cast.json?v=5b" crossorigin>
+<link rel="preload" as="fetch" href="pool/tex/cloud64.bin.gz" crossorigin>
+<link rel="preload" as="fetch" href="pool/tex/trees.bin.gz" crossorigin>
+<link rel="preload" as="fetch" href="pool/cast/cast-main.bin.gz?v=5" crossorigin>
+<link rel="preload" as="fetch" href="pool/cast/clips.bin.gz?v=5" crossorigin>
+<!-- end -->
 <meta name="description" content="Levagood Park as a game: run the deck, swim, go off the high dive, play soccer, hockey, tennis, flag football and roof ball, find the stars, and look inside how Ari the beagle thinks. A park for learning how AI agents work.">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link rel="canonical" href="https://www.levagood.com/park3d.html">
@@ -146,6 +233,7 @@
       <section class="wide"><h3>Around the park</h3><ul>
         <li><b>The playgrounds.</b> Walk into the steps, the wall or the dome and you climb. On a swing, pump every time you get to the top. Go high enough and you jump off with a flip.</li>
         <li><b>The family.</b> Hug Grandma Sweetheart. Send leva to check the pH. Throw a toy for the dogs.</li>
+        <li><b>Everybody else.</b> Walk up to anybody on the deck and say hi.</li>
         <li><b>Swimsuits</b> for everybody, on the rack by the bathhouse door.</li>
         <li><b>Hidden stars.</b> Some are way out in the park.</li>
         <li><b>Your crew card.</b> It's your name, top left. The list on it is new every day.</li>
@@ -175,29 +263,26 @@
 </script>
 <script src="pool/park.js?v=1"></script>
 <script src="pool/leva-card.js?v=9"></script>
-<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"}}</script>
 <script type="module">
 import * as THREE from 'three';
 import {OrbitControls} from 'three/addons/controls/OrbitControls.js';
-import {GLTFLoader} from 'three/addons/loaders/GLTFLoader.js';
-import * as SkeletonUtils from 'three/addons/utils/SkeletonUtils.js';
 import {mergeGeometries} from 'three/addons/utils/BufferGeometryUtils.js';
-import * as GFX from './pool/park-gfx.js?v=6';
-import * as LOOK from './pool/park-look.js?v=3';
-import * as PROPS from './pool/park-props.js?v=4';
-import {createWater} from './pool/park-water.js?v=4';
-import {createSeen} from './pool/park-seen.js?v=1';
+import * as GFX from './pool/park-gfx.js?v=7';
+import * as LOOK from './pool/park-look.js?v=4';
+import * as PROPS from './pool/park-props.js?v=5';
+import {createWater} from './pool/park-water.js?v=5';
+import {createSeen} from './pool/park-seen.js?v=2';
 import {createPace} from './pool/park-pace.js?v=1';
-import {createSplash} from './pool/park-splash.js?v=3';
-import {createCrowd} from './pool/park-crowd.js?v=6';
-import * as STREET from './pool/park-street.js?v=4';
-import * as YARD from './pool/park-yard.js?v=7';
-import * as PLAN from './pool/park-plan.js?v=2';
+import {createSplash} from './pool/park-splash.js?v=4';
+import {createCrowd} from './pool/park-crowd.js?v=7';
+import * as STREET from './pool/park-street.js?v=5';
+import * as YARD from './pool/park-yard.js?v=8';
+import * as PLAN from './pool/park-plan.js?v=3';
 import {createHud, SKILL} from './pool/park-hud.js?v=4';
 import {createPad} from './pool/park-pad.js?v=4';
 import {createTube} from './pool/park-tube.js?v=2';
 import {createSwim} from './pool/park-swim.js?v=2';
-import {createWatch, illegal} from './pool/park-watch.js?v=2';
+import {createWatch, illegal} from './pool/park-watch.js?v=3';
 
 // the title fills its lane rope while the park is being built; each step lets the page draw before the next one starts
 const boot = (p, t) => { document.getElementById('boot-r').style.setProperty('--v', p + '%'); if (t) document.getElementById('boot-t').textContent = t; return new Promise(r => setTimeout(r, 0)); };
@@ -207,12 +292,12 @@ import {createRoofBall} from './pool/park-roofball.js?v=8';
 import {createFourSquare} from './pool/park-foursquare.js?v=6';
 import {createWalk} from './pool/park-walk.js?v=5';
 import {createParkRadio} from './pool/park-radio.js?v=3';
-import {createCard} from './pool/park-card.js?v=11';
+import {createCard} from './pool/park-card.js?v=12';
 import * as PP from './pool/park-people.js?v=1';
-import {loadCast, Poser, reachTo, easeLimbs} from './pool/park-cast.js?v=9';
-import {MOVES, CHAIR, loungeFit} from './pool/park-moves.js?v=9';
+import {loadCast, Poser, reachTo, easeLimbs} from './pool/park-cast.js?v=10';
+import {MOVES, CHAIR, loungeFit} from './pool/park-moves.js?v=10';
 import {QUICK} from './pool/park-sportmoves.js?v=1';
-import {createPlay, THINGS} from './pool/park-play.js?v=5';
+import {createPlay, THINGS} from './pool/park-play.js?v=6';
 import {createKids, playgroundKids} from './pool/park-kids.js?v=5';
 import {buildRink} from './pool/park-rink.js?v=4';
 import {createHockey} from './pool/park-hockey.js?v=5';
@@ -227,24 +312,25 @@ import {TENNISQUICK} from './pool/park-tennismoves.js?v=1';
 import {RINKQUICK, mitts} from './pool/park-rinkmoves.js?v=3'; import {FIELDQUICK} from './pool/park-fieldmoves.js?v=1'; Object.assign(QUICK, RINKQUICK, TENNISQUICK, FIELDQUICK);
 import {SHOES, suitUp} from './pool/park-gear.js?v=4';
 import {PLAY_SAY, PLAY_DO, FLIP_SAY} from './pool/park-recess.js?v=2';
-import {createLounge} from './pool/park-lounge.js?v=2';
+import {createLounge} from './pool/park-lounge.js?v=3';
 import {huntSays, HUNT_CARD, HUNT_DAY, HUNT_CHAT} from './pool/park-hunt.js?v=2';
-import {createHugs, FAMILY} from './pool/park-hugs.js?v=4';
-import {createRack} from './pool/park-rack.js?v=4';
-import {cleanSuits} from './pool/park-suits.js?v=3';
+import {createHugs, FAMILY} from './pool/park-hugs.js?v=5';
+import {createRack} from './pool/park-rack.js?v=5';
+import {cleanSuits} from './pool/park-suits.js?v=4';
 import {createOrders} from './pool/park-orders.js?v=7';
 import {gmaSays, gmaChat, facts} from './pool/park-minds.js?v=2';
 import {whereIs as placeIs, howToPlay} from './pool/park-where.js?v=2';
 import {crewSays, lost} from './pool/park-talk.js?v=4';
-import {createRanger} from './pool/park-ranger.js?v=8';
-import {createRangers} from './pool/park-rangers.js?v=7';
+import {createRanger} from './pool/park-ranger.js?v=9';
+import {createRangers} from './pool/park-rangers.js?v=8';
 import {rangerSays, rangerChips, rangerGreet, known, CARDS_R} from './pool/park-dearborn.js?v=5';
-import {createMap} from './pool/park-map.js?v=6';
+import {createMap} from './pool/park-map.js?v=7';
 import * as PATHS from './pool/park-paths.js?v=2';
 import {createWheel, createPadCard} from './pool/park-wheel.js?v=2';
-import {levaHead, levaTick} from './pool/park-leva.js?v=3';
+import {levaHead, levaTick} from './pool/park-leva.js?v=4';
 import {makeDog} from './pool/park-dogs.js?v=2';
 import {createGround} from './pool/park-ground.js?v=1';
+import {createWay} from './pool/park-way.js?v=1';
 import {FLOOR} from './pool/park-feet.js?v=1';
 
 // ---------------- the park, from OpenStreetMap, in meters ----------------
@@ -278,7 +364,7 @@ const sunRig = LOOK.createSunRig(sun, scene, TIER);   // two shadow maps: a shar
 scene.traverse(o => { if (o.isLight) o.layers.enable(1); });   // layer 1 is everything you can see through, drawn after the solid world
 
 // the park's surfaces: color and bump maps drawn in code, plus a few photos, laid out in world space so nothing stretches (see pool/park-gfx.js)
-const TEX = GFX.makeTextures(renderer);
+const TEX = GFX.makeTextures(renderer, TIER); PROPS.SMALL.on = TIER.name === 'low';
 let ts = 99; const tr = () => (ts = (ts * 16807) % 2147483647) / 2147483647;
 const M = (color, o = {}) => new THREE.MeshStandardMaterial(Object.assign({color, roughness: 0.9, metalness: 0}, o));
 // a textured material: tile is how many meters one repeat of the picture covers
@@ -322,7 +408,7 @@ function strip(pts, w, m, y = 0.02){
 }
 function centroid(pts){ let x = 0, z = 0; pts.forEach(p => { x += p[0]; z += p[1]; }); return [x / pts.length, z / pts.length]; }
 function bounds(pts){ const xs = pts.map(p => p[0]), zs = pts.map(p => p[1]); return [Math.min(...xs), Math.min(...zs), Math.max(...xs), Math.max(...zs)]; }
-function inPoly(x, z, pts){ let c = false; for (let i = 0, j = pts.length - 1; i < pts.length; j = i++){ const [xi, zi] = pts[i], [xj, zj] = pts[j]; if ((zi > z) !== (zj > z) && x < (xj - xi) * (z - zi) / (zj - zi) + xi) c = !c; } return c; }
+function inPoly(x, z, pts){ let c = false; for (let i = 0, j = pts.length - 1; i < pts.length; j = i++){ const a = pts[i], b = pts[j], zi = a[1], zj = b[1]; if ((zi > z) !== (zj > z) && x < (b[0] - a[0]) * (z - zi) / (zj - zi) + a[0]) c = !c; } return c; }
 let seed = 11; const rnd = () => (seed = (seed * 16807) % 2147483647) / 2147483647;
 // what you can't walk through: fence and wall lines, tree and pole circles, solid boxes with a height
 const walls = [], solids = [], trunks = [], OVER = [];
@@ -1030,23 +1116,35 @@ function pollPad(){ const P = PAD, on = pad.on = P.on; pad.x = P.x; pad.y = P.y;
 const tapping = () => touch && !pad.on, keyTag = (key, btn) => pad.on ? PAD.tag(btn) : `<kbd>${key}</kbd>`;   // what to call the buttons: whatever you used last
 // what you bump into: fences and walls (lines), trees and poles (circles), and solid things with a height (boxes)
 const RAD = 0.36;
+// What's near a spot. The park is cut into squares, so taking a step means looking at the few things in yours, not at every tree and fence out to the street.
+// The corners of the two carts move, so those are always looked at.
+const NEAR = (() => { const C = 5, M = 1.6, key = (i, j) => (i + 2048) * 4096 + j + 2048, NONE = {t: [], w: [], s: []}, cells = {t: [], w: [], s: []}; let G = null, MOVE = [], nt = -1, nw = -1, ns = -1, stamp = 0;
+  const cell = (i, j) => { const k = key(i, j); let c = G.get(k); if (!c) G.set(k, c = {t: [], w: [], s: []}); return c; }, lay = (q, w, x0, z0, x1, z1) => { for (let i = Math.floor((x0 - M) / C); i <= Math.floor((x1 + M) / C); i++) for (let j = Math.floor((z0 - M) / C); j <= Math.floor((z1 + M) / C); j++){ const L = cell(i, j)[w]; if (L[L.length - 1] !== q) L.push(q); } };
+  function build(){ G = new Map(); MOVE = trunks.filter(t => t.e !== undefined); nt = trunks.length; nw = walls.length; ns = solids.length; for (const t of trunks) if (t.e === undefined) lay(t, 't', t[0] - t[2], t[1] - t[2], t[0] + t[2], t[1] + t[2]); for (const b of solids) lay(b, 's', b[0], b[1], b[2], b[3]);
+    for (const s of walls){ const L = Math.hypot(s[2] - s[0], s[3] - s[1]), n = Math.max(1, Math.ceil(L / C)); for (let k = 0; k < n; k++){ const a = k / n, b = (k + 1) / n, xa = s[0] + (s[2] - s[0]) * a, xb = s[0] + (s[2] - s[0]) * b, za = s[1] + (s[3] - s[1]) * a, zb = s[1] + (s[3] - s[1]) * b; lay(s, 'w', Math.min(xa, xb), Math.min(za, zb), Math.max(xa, xb), Math.max(za, zb)); } } }
+  const fresh = () => { if (nt !== trunks.length || nw !== walls.length || ns !== solids.length) build(); };
+  return {get moving(){ fresh(); return MOVE; }, at(x, z){ fresh(); return G.get(key(Math.floor(x / C), Math.floor(z / C))) || NONE; },
+    /** everything a straight line could touch. The lists are used over again: look, don't keep */
+    along(ax, az, bx, bz){ fresh(); const i0 = Math.floor(Math.min(ax, bx) / C), i1 = Math.floor(Math.max(ax, bx) / C), j0 = Math.floor(Math.min(az, bz) / C), j1 = Math.floor(Math.max(az, bz) / C); if (i0 === i1 && j0 === j1) return G.get(key(i0, j0)) || NONE; stamp++; cells.t.length = cells.w.length = cells.s.length = 0;
+      for (let i = i0; i <= i1; i++) for (let j = j0; j <= j1; j++){ const c = G.get(key(i, j)); if (!c) continue; for (const q of c.t) if (q.sq !== stamp){ q.sq = stamp; cells.t.push(q); } for (const q of c.w) if (q.sq !== stamp){ q.sq = stamp; cells.w.push(q); } for (const q of c.s) if (q.sq !== stamp){ q.sq = stamp; cells.s.push(q); } } return cells; }}; })();
 function segPush(p, s){ const [ax, az, bx, bz] = s, vx = bx - ax, vz = bz - az, L2 = vx * vx + vz * vz; let t = L2 ? ((p.x - ax) * vx + (p.z - az) * vz) / L2 : 0; t = Math.max(0, Math.min(1, t));
   const cx = ax + vx * t, cz = az + vz * t, dx = p.x - cx, dz = p.z - cz, d = Math.hypot(dx, dz); if (d < RAD && d > 1e-6){ p.x = cx + dx / d * RAD; p.z = cz + dz / d * RAD; } }
 function boxPush(p, b, y){ const [x0, z0, x1, z1, h] = b; if (y >= (h || 2.5) - 0.25) return; const ex0 = x0 - RAD, ez0 = z0 - RAD, ex1 = x1 + RAD, ez1 = z1 + RAD; if (p.x <= ex0 || p.x >= ex1 || p.z <= ez0 || p.z >= ez1) return;
   const dl = p.x - ex0, dr = ex1 - p.x, dn = p.z - ez0, ds = ez1 - p.z, m = Math.min(dl, dr, dn, ds); if (m === dl) p.x = ex0; else if (m === dr) p.x = ex1; else if (m === dn) p.z = ez0; else p.z = ez1; }
 function collide(p, y = 0, rad = RAD){
-  trunks.forEach(([x, z, r]) => { const dx = p.x - x, dz = p.z - z, d = Math.hypot(dx, dz); if (d < r + rad && d > 1e-6){ p.x = x + dx / d * (r + rad); p.z = z + dz / d * (r + rad); } });
-  walls.forEach(s => segPush(p, s));
-  solids.forEach(b => boxPush(p, b, y));
+  const N = NEAR.at(p.x, p.z), out = t => { const x = t[0], z = t[1], R = t[2] + rad, dx = p.x - x, dz = p.z - z; if (dx > R || dx < -R || dz > R || dz < -R) return; const d = Math.hypot(dx, dz); if (d < R && d > 1e-6){ p.x = x + dx / d * R; p.z = z + dz / d * R; } };
+  for (const t of N.t) out(t); for (const t of NEAR.moving) out(t);
+  for (const s of N.w) segPush(p, s);
+  for (const b of N.s) boxPush(p, b, y);
   p.x = Math.max(px0 - 80, Math.min(px1 + 80, p.x)); p.z = Math.max(pz0 - 80, Math.min(pz1 + 80, p.z));
 }
 // how far the camera can back away from you before it hits something
 function segHit(ax, az, bx, bz, cx, cz, dx, dz){ const d = (bx - ax) * (dz - cz) - (bz - az) * (dx - cx); if (Math.abs(d) < 1e-9) return null; const t = ((cx - ax) * (dz - cz) - (cz - az) * (dx - cx)) / d, u = ((cx - ax) * (bz - az) - (cz - az) * (bx - ax)) / d; return (t > 0 && t < 1 && u > 0 && u < 1) ? t : null; }
 function camReach(fx, fz, tx, tz, camY, y0 = camY){
-  let best = 1;
-  const far = Math.hypot(tx - fx, tz - fz); for (const s of walls){ const t = segHit(fx, fz, tx, tz, s[0], s[1], s[2], s[3]); if (t !== null && t < best && (!s.see || (1 - t) * far < 1.2)) best = t; }      // you can see through chain link, just not with your nose on it
-  for (const b of solids){ const hb = b[4] || 2.5; if (Math.min(y0, camY) > hb) continue; const [x0, z0, x1, z1] = b; if (Math.max(fx, tx) < x0 || Math.min(fx, tx) > x1 || Math.max(fz, tz) < z0 || Math.min(fz, tz) > z1) continue; for (const s of [[x0, z0, x1, z0], [x1, z0, x1, z1], [x1, z1, x0, z1], [x0, z1, x0, z0]]){ const t = segHit(fx, fz, tx, tz, s[0], s[1], s[2], s[3]); if (t !== null && t < best && y0 + (camY - y0) * t < hb) best = t; } }
-  for (const [x, z, r, low] of trunks){ if (r < 0.4 || low) continue; const vx = tx - fx, vz = tz - fz, L2 = vx * vx + vz * vz; if (!L2) continue; let t = ((x - fx) * vx + (z - fz) * vz) / L2; if (t < 0 || t > 1) continue; const cx = fx + vx * t, cz = fz + vz * t; if (Math.hypot(cx - x, cz - z) < r + 0.3 && t - 0.05 < best) best = Math.max(0.05, t - 0.05); }
+  let best = 1; const N = NEAR.along(fx, fz, tx, tz);
+  const far = Math.hypot(tx - fx, tz - fz); for (const s of N.w){ const t = segHit(fx, fz, tx, tz, s[0], s[1], s[2], s[3]); if (t !== null && t < best && (!s.see || (1 - t) * far < 1.2)) best = t; }      // you can see through chain link, just not with your nose on it
+  for (const b of N.s){ const hb = b[4] || 2.5; if (Math.min(y0, camY) > hb) continue; const [x0, z0, x1, z1] = b; if (Math.max(fx, tx) < x0 || Math.min(fx, tx) > x1 || Math.max(fz, tz) < z0 || Math.min(fz, tz) > z1) continue; for (const s of [[x0, z0, x1, z0], [x1, z0, x1, z1], [x1, z1, x0, z1], [x0, z1, x0, z0]]){ const t = segHit(fx, fz, tx, tz, s[0], s[1], s[2], s[3]); if (t !== null && t < best && y0 + (camY - y0) * t < hb) best = t; } }
+  for (const [x, z, r, low] of N.t){ if (r < 0.4 || low) continue; const vx = tx - fx, vz = tz - fz, L2 = vx * vx + vz * vz; if (!L2) continue; let t = ((x - fx) * vx + (z - fz) * vz) / L2; if (t < 0 || t > 1) continue; const cx = fx + vx * t, cz = fz + vz * t; if (Math.hypot(cx - x, cz - z) < r + 0.3 && t - 0.05 < best) best = Math.max(0.05, t - 0.05); }
   return best;
 }
 // what hangs overhead, for the camera: roofs and the high boards. [x0, z0, x1, z1, height, how far it rises, how far in from the eave the rise takes, the thing itself]
@@ -1151,9 +1249,9 @@ function ambience(dt){ if (!SND.ctx || !SND.on){ return; } if (SND.wet){ const w
   SND.bed.gain.value += (want - SND.bed.gain.value) * Math.min(1, dt * 2); SND.bedF.frequency.value += ((inWater ? 900 : 520) - SND.bedF.frequency.value) * Math.min(1, dt * 2); }
 function setSound(on){ SND.on = on; try { localStorage.setItem('park_sound', on ? 'on' : 'off'); } catch (e) {} if (!on && SND.bed) SND.bed.gain.value = 0; if (SND.ctx){ if (on) SND.ctx.resume().catch(() => {}); else SND.ctx.suspend().catch(() => {}); } }
 // ---------------- your crew card: points, swim levels and badges, the same ones as the pool page ----------------
-const CARD = createCard({save, store, sfx: n => sfx(n),
+const CARD = createCard({save, store, who: () => { try { return PLAYER.id; } catch (e) { return ''; } }, sfx: n => sfx(n),
   stats: () => ({stars: save.stars.length, starTotal: STAR_TOTAL, found: save.found.length, foundTotal: Object.keys(FOUND).length}),
-  starsLeft: () => STARS.length, jumpStyles: () => Object.keys(JUMPS), crewIds: () => NPC.filter(n => !n.extra).map(n => n.id), hugIds: () => FAMILY.filter(id => id !== PLAYER.id), who: () => PLAYER.id,
+  starsLeft: () => STARS.length, jumpStyles: () => Object.keys(JUMPS), crewIds: () => NPC.filter(n => !n.extra).map(n => n.id), hugIds: () => FAMILY.filter(id => id !== PLAYER.id),
   onList: (L, J) => { if (HUD) HUD.list(L, J); }, onOpen(){ closeInside(); closeChat(); menuShow(false); document.body.classList.add('panel-open'); },
   onClose(){ if (!insideOpen && !chat.n) document.body.classList.remove('panel-open'); },
   // a new swim level: hearts, and Em and Mel cheer if they're close enough to see
@@ -1321,7 +1419,7 @@ function limbRows(cx, top, joint, bottom, ra, rb, boneA, boneB, cz = 0, kind = '
 // lids that blink and squint, irises that look around, a mouth that smiles and opens. An expression is a set of targets; faceTick eases toward them every frame.
 // the people: real human shapes from the pack. If the pack can't be had, the simple figures below stand in.
 // the cast: lifelike people, leva and the dogs (pool/park-cast.js). If the pack can't load, the older figures below step in.
-await boot(44, 'Calling the crew'); let CAST = null; const SIMPLE = new URLSearchParams(location.search).has('simple'); if (!SIMPLE){ try { CAST = await loadCast('pool/cast/', {tier: TIER, ver: '?v=4', aniso: Math.min(8, renderer.capabilities.getMaxAnisotropy())}); } catch (e){ console.warn('cast not loaded, using the older people', e); } }
+await boot(44, 'Calling the crew'); let CAST = null; const SIMPLE = new URLSearchParams(location.search).has('simple'); if (!SIMPLE){ try { CAST = await loadCast('pool/cast/', {tier: TIER, ver: '?v=5', aniso: Math.min(8, renderer.capabilities.getMaxAnisotropy())}); } catch (e){ console.warn('cast not loaded, using the older people', e); } }
 let PEOPLE = null; if (!SIMPLE && !CAST){ try { PEOPLE = await PP.loadPeople('pool/people/people.bin?v=1'); } catch (e){ console.warn('people pack not loaded, using the simple figures', e); } }
 const hugFace = F => { F.target = null; if (F.robot) return; Object.assign(F.want, {brow: 0.25, tilt: 0.1, lid: 0.45, squint: 0.3, smile: 1}); };   // eyes nearly shut and a big smile
 const FACE_REST = {brow: 0, tilt: 0, lid: 0.05, squint: 0.05, smile: 0.5, open: 0, gx: 0, gy: 0, wide: 0};
@@ -1666,11 +1764,14 @@ const AVI = {}; function aviators(r, p, ey, ez, sz){ const H = r.at('head'), G =
   const xi = e / sz - 0.0195; tube([V(-xi, 0.0148, -0.001), V(-xi * 0.4, 0.0162, 0.0016), V(xi * 0.4, 0.0162, 0.0016), V(xi, 0.0148, -0.001)], 0.0011, 14, AVI.gold); tube([V(-xi + 0.0016, 0.0045, -0.001), V(-xi * 0.35, 0.0088, 0.0014), V(xi * 0.35, 0.0088, 0.0014), V(xi - 0.0016, 0.0045, -0.001)], 0.0011, 14, AVI.gold);
   G.position.set(0, ey, ez + 0.0290 * sz); G.updateMatrixWorld(true); GFX.fuse(G); G.traverse(q => { q.castShadow = false; }); GFX.noMirror(G); H.add(G); r.shades = G; if (r.face) r.face.shades = true; }      // he never takes them off, not even far away
 const castCull = new THREE.Sphere(), handAt = new THREE.Vector3(), handPole = new THREE.Vector3(), handAim = new THREE.Vector3(), handFace = new THREE.Vector3(); let castStamp = -1;
-function castPose(r, P, k, dt){
+/** is it this person's turn? Far away or out of view they get fewer poses a second, and nothing about the pose is worked out in between */
+function castDue(r, dt){
   const p = r.cast, cp = camera.position, cq = camera.quaternion, key = cp.x + cp.y * 3.1 + cp.z * 7.3 + cq.x * 11 + cq.y * 13 + cq.z * 17 + cq.w * 19 + camera.fov; if (key !== castStamp){ castStamp = key; camera.updateMatrixWorld(); mhFrustum.setFromProjectionMatrix(mhMat.multiplyMatrices(camera.projectionMatrix, camera.matrixWorldInverse)); }
-  castCull.center.copy(r.g.position); castCull.center.y += 0.9; castCull.radius = 3.2; const see = mhFrustum.intersectsSphere(castCull), d2 = camLod.distanceToSquared(r.g.position);
+  castCull.center.copy(r.g.position); castCull.center.y += 0.9; castCull.radius = 3.2; const see = mhFrustum.intersectsSphere(castCull), d2 = r.d2 = camLod.distanceToSquared(r.g.position);
   const f = TIER.name === 'low' ? 0.5 : TIER.name === 'medium' ? 0.75 : 1, lod = d2 > (52 * f) ** 2 ? 2 : d2 > (17 * f) ** 2 ? 1 : 0; if (lod !== p.lodNow && (lod < p.lodNow || d2 > ((lod === 2 ? 54 : 18.5) * f) ** 2)){ p.lod(lod); if (r.bits) r.bits.forEach(q => { q.visible = lod < 2; }); }
-  r.skipT = (r.skipT || 0) + dt; const hz = !see ? 0.25 : d2 > 8000 ? 0.10 : d2 > 2600 ? 0.05 : d2 > 900 ? 0.03 : 0; if (r.skipT < hz && r !== player) return; const d = r.skipT; r.skipT = 0;         // far away or out of view: fewer poses a second
+  const t = r.skipT = (r.skipT || 0) + dt, hz = r.hz = !see ? 0.25 : d2 > 8000 ? 0.10 : d2 > 2600 ? 0.05 : d2 > 900 ? 0.03 : 0; if (t < hz && r !== player) return 0; r.skipT = 0; return t; }
+function castPose(r, P, k, d){
+  const p = r.cast, d2 = r.d2, hz = r.hz, f = TIER.name === 'low' ? 0.5 : TIER.name === 'medium' ? 0.75 : 1;
   { const q = r.g.position, up = r.seat || r.state === 'fly' ? null : liftOf(q.x, q.y, q.z), gy = (up || 0) / (r.g.scale.y || 1), v = Math.hypot(q.x - (r.lx || 0), q.z - (r.lz || 0)); r.stand = up !== null; r.lx = q.x; r.lz = q.z; p.root.position.y += (gy - p.root.position.y) * (v > 1.2 ? 1 : Math.min(1, d * 14)); }      // standing on the ground that's really there
   r.poser.pose(r, P, hz ? Math.min(1, d * 12) : k, d); if (d2 < 400 * f) r.poser.hair(r, d, r.wet || 0);
   if (r.hands){ r.g.updateWorldMatrix(true, false); for (const sd in r.hands){ const h = r.hands[sd]; if (h.o) h.o.updateWorldMatrix(true, false); handAt.set(h.x, h.y, h.z).applyMatrix4((h.o || r.g).matrixWorld); handPole.set(h.pole[0], h.pole[1], h.pole[2]).transformDirection(r.g.matrixWorld); reachTo(p, sd, handAt, handPole, h.w, h.aim ? handAim.set(h.aim[0], h.aim[1], h.aim[2]).transformDirection((h.o || r.g).matrixWorld) : null, h.face ? handFace.set(h.face[0], h.face[1], h.face[2]).transformDirection((h.o || r.g).matrixWorld) : null); } }   // hands that have to be somewhere
@@ -1839,7 +1940,6 @@ const GEST = {
   cross: [5.0, () => ({armL: [-0.5, 0, 0.12], foreL: [-1.5, 0, 1.3], armR: [-0.42, 0, -0.12], foreR: [-1.5, 0, -1.3], chest: [0.03, 0, 0]})],                                        // arms folded
   watch: [2.2, () => ({armL: [-0.75, 0, 0.3], foreL: [-1.5, 0, 0.95], head: [0.4, -0.25, 0], chest: [0.06, 0, 0]})],
   look: [3.0, (u) => { const a = Math.sin(u * Math.PI * 2) * 0.75; return {head: [0.0, a, 0], chest: [0, a * 0.22, 0]}; }],
-  point: [1.7, (u) => { const k = Math.min(1, u * 7, (1 - u) * 6); return {armR: [-1.52 * k, 0, -0.10 * k], foreR: [-0.06, 0, 0], armL: [-1.05 * k, 0, 0.42 * k], foreL: [-2.05 * k, 0, 0.2 * k], chest: [0.02, -0.14 * k, 0]}; }],   // one arm straight at you, the other hand up with the whistle
   carry: [9999, (u, t) => ({armR: [-0.66, 0, -0.10], foreR: [-1.22, 0, -0.18], armL: [Math.sin(t * 6.2) * 0.22, 0, -0.10], foreL: [-0.35, 0, 0.1]})],   // out in front where it won't drip on you
   nod: [1.1, (u, t) => ({head: [Math.sin(t * 11) * 0.16 + 0.05, 0, 0]})],
   shrug: [1.3, (u) => { const k = Math.sin(u * Math.PI); return {armL: [0.08, 0, -0.22 * k - 0.08], foreL: [-1.25 * k - 0.2, 0, -0.55 * k], armR: [0.08, 0, 0.22 * k + 0.08], foreR: [-1.25 * k - 0.2, 0, 0.55 * k], head: [0, 0, 0.14 * k], hipY: 0.008 * k}; }],
@@ -1857,6 +1957,7 @@ const GEST = {
 const camLod = new THREE.Vector3();   // where the camera is, so far-off people can skip their small parts
 function gesture(r, name, force){ if (!GEST[name] || (r.gest && !force)) return false; if (r.holding && name !== 'look' && name !== 'laugh') name = 'nod';      /* hands full */ r.gest = {name, t: 0, dur: GEST[name][0]}; return true; }
 function toonTick(r, dt){
+  if (r.cast && !(dt = castDue(r, dt))) return;
   // how fast it is really going, how hard it is turning and speeding up: the walk is built on these, not on a fixed clock
   { const gx = r.g.position.x, gz = r.g.position.z, yaw = r.g.rotation.y; if (r.px === undefined){ r.px = gx; r.pz = gz; r.yaw0 = yaw; r.vel = 0; r.turn = 0; r.acc = 0; r.lean = 0; r.bank = 0; }
     const idt = 1 / Math.max(dt, 1e-3), v = Math.min(12, Math.hypot(gx - r.px, gz - r.pz) * idt), kk = Math.min(1, dt * 7), a = (v - r.vel) * idt; r.px = gx; r.pz = gz;
@@ -1896,9 +1997,10 @@ function toonTick(r, dt){
     // freestyle, belly down and face forward. The hips slide onto the root so the body turns on the water; the arms windmill (out at the hip, high over the water, in at the front, pull under); the legs flutter from the hip with soft knees and pointed toes; the body rolls a little with each stroke and the head stays up
     P.rootX = SWIM_PITCH; P.hipY = -(r.hipY - 0.12);
     const aL = ph % (Math.PI * 2), aR = (ph + Math.PI) % (Math.PI * 2), rec = a => Math.max(0, Math.sin(a));
-    P.armL = [aL, 0, 0.05 - rec(aL) * 0.35]; P.armR = [aR, 0, -0.05 + rec(aR) * 0.35]; P.foreL = [-0.3 - rec(aL) * 0.7, 0, 0]; P.foreR = [-0.3 - rec(aR) * 0.7, 0, 0];
-    const kk = Math.sin(ph * 2.2); P.legL = [kk * 0.38, 0, 0.04]; P.legR = [-kk * 0.38, 0, -0.04]; P.shinL = [Math.max(0, kk) * 0.4, 0, 0]; P.shinR = [Math.max(0, -kk) * 0.4, 0, 0]; P.footL = [0.7, 0, 0]; P.footR = [0.7, 0, 0];
-    P.hips = [0, 0, s * 0.1]; P.torso = [-0.1, 0, 0]; P.chest = [-0.18, 0, s * 0.22]; P.head = [-0.95, s * 0.25, -s * 0.1]; }
+    P.armL = [aL, 0, 0.05 - rec(aL) * 0.35]; P.armR = [aR, 0, -0.05 + rec(aR) * 0.35]; P.foreL = [-0.3 - rec(aL) * 0.95, 0, 0]; P.foreR = [-0.3 - rec(aR) * 0.95, 0, 0];
+    const kq = ph * 2.6, kk = Math.sin(kq), kn = Math.sin(kq + 1.1); P.legL = [kk * 0.16 - 0.07, 0, 0.03]; P.legR = [-kk * 0.16 - 0.07, 0, -0.03]; P.shinL = [0.05 + Math.max(0, kn) * 0.24, 0, 0]; P.shinR = [0.05 + Math.max(0, -kn) * 0.24, 0, 0]; P.footL = [0.85, 0, 0]; P.footR = [0.85, 0, 0];      // small quick kicks: the heels just break the surface
+    if (r.crawl){ const br = Math.max(0, Math.sin(ph * 0.5 + 0.4)) ** 3; P.hips = [0, 0, s * 0.20]; P.torso = [-0.03, 0, 0]; P.chest = [-0.06, 0, s * 0.30]; P.head = [-0.30 - br * 0.12, -br * 1.05, -s * 0.30]; }      // laps: face in the water, and a turn of the head every other stroke to breathe
+    else { P.hips = [0, 0, s * 0.13]; P.torso = [-0.1, 0, 0]; P.chest = [-0.18, 0, s * 0.24]; P.head = [-0.95, s * 0.25, -s * 0.1]; } }
   else if (st === 'tread'){ r.phase += dt * 5; const ph = r.phase, s = Math.sin(ph), c = Math.cos(ph);
     // treading water: upright with the chin at the surface, arms out to the sides sculling just under the water, legs cycling like an eggbeater
     P.rootX = 0; P.hipY = 0; P.armL = [-0.3 + s * 0.15, 0.35 * c, -1.5 - s * 0.2]; P.armR = [-0.3 - s * 0.15, -0.35 * c, 1.5 - s * 0.2]; P.foreL = [-0.9 + c * 0.3, 0, 0]; P.foreR = [-0.9 - c * 0.3, 0, 0];
@@ -1914,7 +2016,7 @@ function toonTick(r, dt){
     if (v !== 2){ const a = sg > 0 ? 'L' : 'R'; P['leg' + a] = [-1.62, 0, sg * 0.06]; P['shin' + a] = [1.28, 0, 0]; P['foot' + a] = [0.05, 0, 0]; } else { P.legL = [-0.93, 0, -0.05]; P.legR = [-0.98, 0, 0.09]; }
     P.armL = [0.62, 0, -0.20]; P.armR = [0.62, 0, 0.20]; P.foreL = [-0.55, 0, 0.3]; P.foreR = [-0.55, 0, -0.3]; if (v === 1){ P.armR = [-2.75, 0, 0.75]; P.foreR = [-1.95, 0, 0]; } if (v === 2){ P.armL = [0.45, 0, 0.12]; P.foreL = [-1.45, 0, 0.55]; } }
   else if (st === 'edge'){ const a = Math.sin(now * 1.7), b = Math.sin(now * 1.7 + 2.0);   // sitting on the side with your feet in
-    P.hipY = 0.135 - r.hipM; P.hips = [-0.10, 0, 0]; P.torso = [-0.10, 0, 0]; P.chest = [0.10, Math.sin(now * 0.4) * 0.08, 0]; P.head = [0.05, Math.sin(now * 0.37) * 0.3, 0]; P.legL = [-1.42, 0, 0.10]; P.legR = [-1.42, 0, -0.10]; P.shinL = [1.12 + a * 0.24, 0, 0]; P.shinR = [1.12 + b * 0.24, 0, 0]; P.footL = [0.25, 0, 0]; P.footR = [0.25, 0, 0]; P.armL = [0.36, 0, -0.17]; P.armR = [0.36, 0, 0.17]; P.foreL = [-0.05, 0, 0]; P.foreR = [-0.05, 0, 0]; P.handL = [-1.5, 0, 0]; P.handR = [-1.5, 0, 0]; }
+    P.hipY = 0.135 - r.hipM; P.hips = [-0.10, 0, 0]; P.torso = [-0.10, 0, 0]; P.chest = [0.10, Math.sin(now * 0.4) * 0.08, 0]; P.head = [0.05, Math.sin(now * 0.37) * 0.3, 0]; P.legL = [-1.42, 0, 0.10]; P.legR = [-1.42, 0, -0.10]; P.shinL = [1.30 + a * 0.22, 0, 0]; P.shinR = [1.30 + b * 0.22, 0, 0]; P.footL = [0.62 + a * 0.16, 0, 0]; P.footR = [0.62 + b * 0.16, 0, 0]; P.armL = [0.36, 0, -0.17]; P.armR = [0.36, 0, 0.17]; P.foreL = [-0.05, 0, 0]; P.foreR = [-0.05, 0, 0]; P.handL = [-1.5, 0, 0]; P.handR = [-1.5, 0, 0]; if (r.eg) MOVES.edge(r, P, now); }
   else if (st === 'volley'){ r.phase += dt * 4.2; const ph = r.phase, b = Math.max(0, Math.sin(ph));
     // bumping a ball straight up: arms together out front, knees soft, up on the toes with the bump
     P.armL = [-1.0 - b * 0.55, 0, 0.3]; P.armR = [-1.0 - b * 0.55, 0, -0.3]; P.foreL = [-0.05, 0, 0]; P.foreR = [-0.05, 0, 0]; P.legL = [-0.3 + b * 0.2, 0, 0.12]; P.legR = [-0.3 + b * 0.2, 0, -0.12]; P.shinL = [0.55 - b * 0.35, 0, 0]; P.shinR = [0.55 - b * 0.35, 0, 0];
@@ -2051,8 +2153,8 @@ function actorFor(id){ const r = actorFrom(LOOKS[id]); r.id = id; return r; }
 function actorFrom(look){
   const r = CAST && look.cid && CAST.has(look.cid) ? castHuman(look) : look.robot ? toonRobot() : (PEOPLE && look.pid && PEOPLE.info.chars[look.pid]) ? mhHuman(look) : toonHuman(look);  if (r.sitting) r.state = 'sit';
   r.style = Object.assign({}, GAIT0, look.gait || {}); r.fidgets = look.fidgets || (look.fem === false ? ['cross', 'hips', 'look', 'scratch', 'stretch'] : ['hair', 'hips', 'look', 'stretch', 'shrug']); r.floatY = -(0.09 + 0.12 * Math.cos(SWIM_PITCH)) * (r.size || 1); r.treadY = -1.22 * (r.size || 1);   // treading: shoulders at the surface, chin up   // where the root sits when swimming: hips just under the surface, back and shoulders out
-  r.set = function(n, s = 1){ if (this.lg && LOUNGE && LOUNGE.TALKY[n]){ if (n === 'talk') this.lg.talkT = 3.4; n = 'lounge'; } if (n === 'idle' && this.sitting) n = 'sit'; if (this.state !== n) this.stT = 0; this.state = n; this.speed = s; };
-  r.tick = function(dt, moving, run){ if (this.listenT > 0) this.listenT -= dt; if (moving !== undefined && this.state !== 'talk') this.set(moving ? (run ? 'jog' : 'walk') : this.listenT > 0 ? 'listen' : 'idle'); toonTick(this, dt); };
+  r.set = function(n, s = 1){ if (this.lg && LOUNGE && LOUNGE.TALKY[n]){ if (n === 'talk') this.lg.talkT = 3.4; n = 'lounge'; } if (this.sat && LOUNGE && LOUNGE.TALKY[n]){ if (n === 'talk') this.yapT = 3.2; n = 'edge'; } if (n === 'idle' && this.sitting) n = 'sit'; if (this.state !== n) this.stT = 0; this.state = n; this.speed = s; };
+  r.tick = function(dt, moving, run){ if (this.listenT > 0) this.listenT -= dt; if (this.yapT > 0){ this.yapT -= dt; this.yap = this.yapT > 0.2 ? 1 : 0; } if (moving !== undefined && this.state !== 'talk') this.set(moving ? (run ? 'jog' : 'walk') : this.listenT > 0 ? 'listen' : 'idle'); toonTick(this, dt); };
   return r;
 }
 function animActor(a, moving, dt, run){
@@ -2071,15 +2173,26 @@ const lukeActor = () => { if (CAST && CAST.has('luke')){ const d = makeDog(CAST,
 const blobTex = (() => { const cv = document.createElement('canvas'); cv.width = cv.height = 64; const g = cv.getContext('2d'); const gr = g.createRadialGradient(32, 32, 4, 32, 32, 32); gr.addColorStop(0, '#6f7278'); gr.addColorStop(0.45, '#a9acb1'); gr.addColorStop(1, '#ffffff'); g.fillStyle = gr; g.fillRect(0, 0, 64, 64); const t = new THREE.CanvasTexture(cv); return t; })();
 function blob(parent, r = 0.55){ const m = parent.userData.blob = new THREE.Mesh(new THREE.PlaneGeometry(r * 2, r * 2), new THREE.MeshBasicMaterial({map: blobTex, transparent: true, depthWrite: false, toneMapped: false, fog: false, blending: THREE.MultiplyBlending})); m.rotation.x = -Math.PI / 2; m.position.y = 0.025; m.renderOrder = 1; parent.add(m); return m; }
 // a name over somebody's head, that can change what it says
+// Names over heads and over games. They never sit on top of each other, and the name of a game never covers somebody's face: whoever's closer wins, and the other one fades till there's room
+const LABELS = [], LBL = {n: 0, v: new THREE.Vector3(), w: new THREE.Vector3(), q: [], f: []};
+// is there a building between here and there?
+const behind = (a, b) => { for (const q of NEAR.along(a.x, a.z, b.x, b.z).s){ if ((q[4] || 2.5) < Math.max(a.y, b.y) - 0.2 || q[2] - q[0] < 1.2 && q[3] - q[1] < 1.2) continue; if (b.x > q[0] - 0.5 && b.x < q[2] + 0.5 && b.z > q[1] - 0.5 && b.z < q[3] + 0.5) continue; if (a.x > q[0] && a.x < q[2] && a.z > q[1] && a.z < q[3]) continue; if (segBox(a.x, a.z, b.x, b.z, q)) return true; } return false; };
+function labelStep(dt){
+  for (let i = LABELS.length - 1; i >= 0; i--){ const s = LABELS[i], d = s.fadeTo - s.fade; if (d) s.fade = Math.abs(d) < 0.01 ? s.fadeTo : s.fade + d * Math.min(1, dt * 10); } if (++LBL.n % 4) return;
+  const V = LBL.v, P0 = camera.projectionMatrix.elements[0], P5 = camera.projectionMatrix.elements[5], cp = camera.position, L = LBL.q, B = LBL.f; L.length = 0; B.length = 0;
+  for (let i = LABELS.length - 1; i >= 0; i--){ const s = LABELS[i]; let o = s; while (o.parent && o.visible) o = o.parent; if (o !== scene){ s.fadeTo = 1; if (!s.visible) s.fade = 1; continue; } s.getWorldPosition(V); const d = V.distanceTo(cp); V.project(camera); if (V.z > 1 || Math.abs(V.x) > 1.2 || Math.abs(V.y) > 1.2) continue; if (s.parent === scene){ if (LBL.n % 16 === 0 || s.hid === undefined){ s.getWorldPosition(LBL.w); s.hid = behind(cp, LBL.w); } if (s.hid){ s.fadeTo = 0; continue; } } const w = s.scale.x * P0 * (s.tw || 1) * 0.5, h = s.scale.y * P5; L.push({s, d, r: d + (s.parent === scene ? 60 : 0), x0: V.x - w, x1: V.x + w, y0: V.y - h * 0.10, y1: V.y + h * (s.th || 1)}); }
+  if (!L.length) return; const body = (x, y, z, h, self) => { const dx = x - cp.x, dz = z - cp.z, d = Math.sqrt(dx * dx + dz * dz); if (d > 45 || d < 0.5) return; V.set(x, y + h, z).project(camera); if (V.z > 1) return; const top = V.y, vx = V.x; V.set(x, y + h * 0.35, z).project(camera); B.push({d, x0: vx - 0.24 * P0 / d, x1: vx + 0.24 * P0 / d, y0: V.y, y1: top}); };
+  if (L.some(q => q.s.parent === scene)){ for (const n of NPC) if (n.a.g.visible) body(n.x, n.y || 0, n.z, n.a.dog ? 0.6 : n.a.lg ? 0.9 : n.a.height || 1.7); if (CROWD.ready) for (const g of CROWD.G) if (g.a.g.visible) body(g.x, g.y || 0, g.z, g.a.lg ? 0.9 : g.a.height || 1.7); if (mode === 'walk' && player) body(me.x, me.y, me.z, player.height || 1.7); }
+  L.sort((a, b) => a.r - b.r); for (let i = 0; i < L.length; i++){ const q = L[i]; let ok = 1; for (let j = 0; j < i && ok; j++){ const o = L[j]; if (o.s.fadeTo && q.x0 < o.x1 && q.x1 > o.x0 && q.y0 < o.y1 && q.y1 > o.y0) ok = 0; } if (ok && q.s.parent === scene) for (const b of B) if (b.d < q.d && q.x0 < b.x1 && q.x1 > b.x0 && q.y0 < b.y1 && q.y1 > b.y0){ ok = 0; break; } q.s.fadeTo = ok; } }
 function makeLabel(text){ const cv = document.createElement('canvas'); cv.width = 768; cv.height = 160; const t = new THREE.CanvasTexture(cv); t.colorSpace = THREE.SRGBColorSpace; t.minFilter = THREE.LinearFilter; t.generateMipmaps = false; const s = new THREE.Sprite(new THREE.SpriteMaterial({map: t, transparent: true, depthTest: false, depthWrite: false, toneMapped: false, sizeAttenuation: false})); s.scale.set(0.336, 0.070, 1); s.center.set(0.5, 0); s.renderOrder = 5; s.layers.set(2); let last = '';
-  s.setText = (txt, sub) => { if (last === txt + '|' + (sub || '')) return; last = txt + '|' + (sub || ''); const g = cv.getContext('2d'); g.clearRect(0, 0, 768, 160); g.textAlign = 'center'; g.textBaseline = 'alphabetic'; g.lineJoin = 'round'; const put = (q, y, px, w, col) => { g.font = `${w} ${px}px "Barlow Condensed","Arial Narrow",Arial,sans-serif`; g.shadowColor = 'rgba(4,20,32,.55)'; g.shadowBlur = 14; g.strokeStyle = 'rgba(6,26,40,.72)'; g.lineWidth = px * 0.17; g.strokeText(q, 384, y); g.shadowBlur = 0; g.fillStyle = col; g.fillText(q, 384, y); }; put(txt, sub ? 78 : 142, 78, 800, '#ffffff'); if (sub) put(sub.length > 40 ? sub.slice(0, 39) + '\u2026' : sub, 138, 46, 700, '#ffe6a8'); t.needsUpdate = true; };
-  s.setText(text); s.onBeforeRender = (r, sc, cam) => { const d = Math.hypot(s.matrixWorld.elements[12] - cam.position.x, s.matrixWorld.elements[13] - cam.position.y, s.matrixWorld.elements[14] - cam.position.z); s.material.opacity = Math.max(0, Math.min(1, (d - 1.5) / 1.0)); }; if (document.fonts && document.fonts.status !== 'loaded') document.fonts.ready.then(() => { const q = last.split('|'); last = ''; s.setText(q[0], q[1] || undefined); }); return s; }
+  s.setText = (txt, sub) => { if (last === txt + '|' + (sub || '')) return; last = txt + '|' + (sub || ''); const g = cv.getContext('2d'); g.clearRect(0, 0, 768, 160); g.textAlign = 'center'; g.textBaseline = 'alphabetic'; g.lineJoin = 'round'; const put = (q, y, px, w, col) => { g.font = `${w} ${px}px "Barlow Condensed","Arial Narrow",Arial,sans-serif`; g.shadowColor = 'rgba(4,20,32,.55)'; g.shadowBlur = 14; g.strokeStyle = 'rgba(6,26,40,.72)'; g.lineWidth = px * 0.17; g.strokeText(q, 384, y); g.shadowBlur = 0; g.fillStyle = col; g.fillText(q, 384, y); }; put(txt, sub ? 78 : 142, 78, 800, '#ffffff'); { g.font = '800 78px "Barlow Condensed","Arial Narrow",Arial,sans-serif'; let tw = g.measureText(txt).width; if (sub){ g.font = '700 46px "Barlow Condensed","Arial Narrow",Arial,sans-serif'; tw = Math.max(tw, g.measureText(sub).width); } s.tw = Math.min(1, (tw + 24) / 768); s.th = sub ? 1 : 0.62; } if (sub) put(sub.length > 40 ? sub.slice(0, 39) + '\u2026' : sub, 138, 46, 700, '#ffe6a8'); t.needsUpdate = true; };
+  s.setText(text); s.onBeforeRender = (r, sc, cam) => { const d = Math.hypot(s.matrixWorld.elements[12] - cam.position.x, s.matrixWorld.elements[13] - cam.position.y, s.matrixWorld.elements[14] - cam.position.z); s.material.opacity = Math.max(0, Math.min(1, (d - 1.5) / 1.0)) * s.fade; }; s.fade = 1; s.fadeTo = 1; LABELS.push(s); if (document.fonts && document.fonts.status !== 'loaded') document.fonts.ready.then(() => { const q = last.split('|'); last = ''; s.setText(q[0], q[1] || undefined); }); return s; }
 
 // ---------------- the crew ----------------
 const NPC = [];
 function npc(id, name, mx, my, face){ const a = id === 'ari' ? beagleActor() : id === 'luke' ? lukeActor() : actorFor(id); a.g.position.set(X(mx), 0, Z(my)); a.g.rotation.y = face;
   const n = {id, name, a, x: X(mx), z: Z(my), y: 0, home: [X(mx), Z(my)], face, doing: 'hanging out', spot: null, feel: {energy: 0.8, hunger: 0.3, fun: 0.5, social: 0.4}, moving: false, busy: false, inWater: false};
-  n.tag = makeLabel(name); n.tag.position.y = a.dog ? 1.15 : (a.height || 1.7) + 0.3; a.g.add(n.tag); blob(a.g, a.dog ? 0.45 : 0.5); NPC.push(n); return n; }
+  n.tag = makeLabel(name); n.tag.position.y = a.dog ? 1.15 : (a.height || 1.7) + 0.3; a.g.add(n.tag); n.tagH = n.tag.position.y; blob(a.g, a.dog ? 0.45 : 0.5); NPC.push(n); return n; }
 // Grandma's bench on the grass by the bike path, facing the pool
 { const bx = X(382), bz = Z(408); YARD.benches(scene, SEATS.concat([-1.86, 0, 1.86, 3.72].map(o => [bx + o, 0.0, bz, Math.PI, 0, 0, 1, '#9a6a42']))); solids.push([bx - 2.8, bz - 0.25, bx + 4.7, bz + 0.38, 0.9]); PROPS.towels(scene, [[X(366), 0.032, Z(389) - 0.42, Math.PI + 0.06, 4], [X(402), 0.032, Z(389) - 0.42, Math.PI - 0.05, 2], [X(378), 0.032, Z(389) - 0.42, Math.PI - 0.05, 0], [X(390), 0.032, Z(389) - 0.42, Math.PI + 0.04, 3]], true); PROPS.stamp(scene, 'trash', PROPS.trash, CANS.concat(FCANS).map(([x, y]) => [X(x), 0.03, Z(y), 0])); }
 const gma = npc('gma', 'Grandma Sweetheart', 382, 408, Math.PI); gma.seat = {x: gma.x, z: gma.z, yaw: Math.PI};
@@ -2131,26 +2244,49 @@ function poolExit(x, z){ const u = (x - SITE[0]) / S, v = (z - SITE[1]) / S, p =
 // walking around a chair, a stand, a bench or a lounger: if the next few meters cross one, head for its nearest free corner first (meters)
 function solidDetour(from, to, rad = 0.4){
   const dx = to[0] - from[0], dz = to[1] - from[1], L = Math.hypot(dx, dz); if (L < 0.05) return null; const lim = Math.min(L, 4), ex = from[0] + dx / L * lim, ez = from[1] + dz / L * lim; let hit = null, hd = 1e9;
-  for (const q of solids){ const B = [q[0] - rad, q[1] - rad, q[2] + rad, q[3] + rad]; if (B[2] - B[0] > 30 || B[3] - B[1] > 30) continue; if (from[0] > B[0] && from[0] < B[2] && from[1] > B[1] && from[1] < B[3]) continue;
+  for (const q of NEAR.along(from[0], from[1], ex, ez).s){ const B = [q[0] - rad, q[1] - rad, q[2] + rad, q[3] + rad]; if (B[2] - B[0] > 30 || B[3] - B[1] > 30) continue; if (from[0] > B[0] && from[0] < B[2] && from[1] > B[1] && from[1] < B[3]) continue;
     if (segBox(from[0], from[1], ex, ez, B)){ const d = Math.hypot((B[0] + B[2]) / 2 - from[0], (B[1] + B[3]) / 2 - from[1]); if (d < hd){ hd = d; hit = B; } } }
   if (!hit) return null; if (to[0] > hit[0] && to[0] < hit[2] && to[1] > hit[1] && to[1] < hit[3]) return null;   // the target is right at it: go straight and let the collision stop us
   const o = 0.35, c4 = [[hit[0] - o, hit[1] - o], [hit[2] + o, hit[1] - o], [hit[0] - o, hit[3] + o], [hit[2] + o, hit[3] + o]]; let best = null, bd = 1e9;
   for (const c of c4){ if (Math.hypot(c[0] - from[0], c[1] - from[1]) < 0.4) continue; const d = Math.hypot(c[0] - from[0], c[1] - from[1]) + Math.hypot(to[0] - c[0], to[1] - c[1]) + (segBox(from[0], from[1], c[0], c[1], hit) ? 1e3 : 0) + (segBox(c[0], c[1], to[0], to[1], hit) ? 60 : 0); if (d < bd){ bd = d; best = c; } }
   return best; }
+// the fenced part of the park, the hall and the lot out front as squares, and the way across it (see park-way.js). It fills in a few rows a frame while the park starts up
+const MATS = [[203, 326], [202, 338], [330, 290], [341, 285], [196, 88], [366, 389], [378, 389], [390, 389], [402, 389]].map(p => [X(p[0]), Z(p[1])]);      // towels on the ground: walk around them, not over
+const WAY = createWay({x0: X(70), z0: Z(-12), x1: X(604), z1: Z(430), block: (x, z) => { if (inPool(x, z)) return true; const q = {x, z}; collide(q, 0, 0.3); return Math.abs(q.x - x) + Math.abs(q.z - z) > 0.02; }, soft: (x, z) => inPool(x + 1.25, z) || inPool(x - 1.25, z) || inPool(x, z + 1.25) || inPool(x, z - 1.25) ? 3 : MATS.some(m => Math.abs(m[0] - x) + Math.abs(m[1] - z) < 1.05 && Math.hypot(m[0] - x, m[1] - z) < 0.85) ? 6 : 1}); let wayLeft = 1, GUESTS = [];
+// out on the grass there's another one, a little coarser, from the towels over to the playground: trees, the shed, the goals, and all those ladders and slides to walk around
+const GRASS = createWay({x0: X(-440), z0: Z(396), x1: X(404), z1: Z(640), cell: 0.45, block: (x, z) => { const q = {x, z}; collide(q, 0, 0.3); return Math.abs(q.x - x) + Math.abs(q.z - z) > 0.02; }}), GX0 = X(-440) + 1, GX1 = X(404) - 1, GZ0 = Z(396) + 1, GZ1 = Z(640) - 1, onGrass = (x, z) => x > GX0 && x < GX1 && z > GZ0 && z < GZ1;
+/** headed somewhere off that grid: walk to the edge of it first, on the side they're going */
+function grassEdge(n, to){ const o = n.outP; if (o && Math.abs(o.x - to[0]) + Math.abs(o.z - to[1]) < 0.1) return o.p; const dx = to[0] - n.x, dz = to[1] - n.z, tx = dx > 0 ? (GX1 + 0.6 - n.x) / dx : dx < 0 ? (GX0 - 0.6 - n.x) / dx : 9e9, tz = dz > 0 ? (GZ1 + 0.6 - n.z) / dz : dz < 0 ? (GZ0 - 0.6 - n.z) / dz : 9e9, t = Math.min(1, tx, tz); n.outP = {x: to[0], z: to[1], p: [n.x + dx * t, n.z + dz * t]}; return n.outP.p; }
+function wayLeftOver(n, L){ let s = 0, x = n.x, z = n.z; for (const p of L){ s += Math.hypot(p[0] - x, p[1] - z); x = p[0]; z = p[1]; } return s; }      // how far it still is, the way they're really walking it
+function leftToGo(n, tgt){ const W = n.way, Q = n.wps || [], on = W && W.L && W.L.length && W.g.inside(n.x, n.z); if (on && Math.hypot(W.tx - tgt[0], W.tz - tgt[1]) < 2.5) return wayLeftOver(n, W.L); let s = 0, x = n.x, z = n.z, i = 0; if (on && n.outP && n.outP.p[0] === W.tx && n.outP.p[1] === W.tz){ s = wayLeftOver(n, W.L); x = W.tx; z = W.tz; } else if (on && Q.length && Math.hypot(W.tx - Q[0][0], W.tz - Q[0][1]) < 0.1){ s = wayLeftOver(n, W.L); x = W.tx; z = W.tz; i = 1; } for (; i < Q.length; i++){ s += Math.hypot(Q[i][0] - x, Q[i][1] - z); x = Q[i][0]; z = Q[i][1]; } return s + Math.hypot(tgt[0] - x, tgt[1] - z); }
+// one long walk gets worked out at a time, a little every frame. Till it's ready they keep on the way they were going, or stand and think about it for a moment
+let WJ = null; const HOLD_ON = [0, 0], WAY_WORK = TIER.name === 'low' ? 3000 : 6000; const wayGot = (n, tx, tz, L, g) => { if (L && n.stuck > 0.7) n.stuck = 0; let need = 0; if (L && !g.open(tx, tz)){ const k = g.closest(tx, tz); if (k >= 0) need = Math.hypot(g.x0 + (k % g.nx + 0.5) * g.cell - tx, g.z0 + (((k / g.nx) | 0) + 0.5) * g.cell - tz) + 0.25; } return (n.way = {tx, tz, at: camNow, L, g, need}); };      // need: right up to something you can't stand on is as close as it gets
+function wayWork(){ if (!WJ) return; const L = WJ.g.work(WAY_WORK); if (L === undefined) return; wayGot(WJ.n, WJ.tx, WJ.tz, L, WJ.g); WJ = null; }
+function wayTo(n, tgt, G = WAY){ let W = n.way && n.way.g === G ? n.way : null; let off = W ? Math.hypot(W.tx - tgt[0], W.tz - tgt[1]) : 9;
+  if ((!W || off > 0.8 || (off > 0.02 && camNow - W.at > 0.5) || (n.stuck || 0) > 0.7) && (!W || camNow - W.at > 0.35) && !WJ && wayLeft > 0){ wayLeft--; const L = G.begin(n.x, n.z, tgt[0], tgt[1]); if (L === undefined) WJ = {n, tx: tgt[0], tz: tgt[1], g: G}; else { W = wayGot(n, tgt[0], tgt[1], L, G); off = 0; } }
+  if (!W || (off > 2.5 && !(W.L && WJ && WJ.n === n))) return HOLD_ON; if (!W.L) return null;
+  while (W.L.length > 1 && Math.hypot(W.L[0][0] - n.x, W.L[0][1] - n.z) < 0.30) W.L.shift(); const a = W.L[0]; if (W.L.length < 2) return off > 2.5 ? a : tgt; const d = Math.hypot(a[0] - n.x, a[1] - n.z); if (d > 0.95) return a;
+  const b = W.L[1], l = Math.hypot(b[0] - a[0], b[1] - a[1]) || 1, k = Math.min(1, (0.95 - d) / l), q = [a[0] + (b[0] - a[0]) * k, a[1] + (b[1] - a[1]) * k]; if (G.see(n.x, n.z, q[0], q[1])){ if (d < 0.5) W.L.shift(); return q; } return a; }      // around a corner in a curve, not a hard turn
+// people make room for each other: whoever's walking leans a little to one side early, instead of walking through somebody or stopping dead. Head on, both go right
+function dodge(n, ux, uz, dt, reach = 1.9){ let side = 0, slow = 1; if (n.dgN > 0){ n.dgN--; n.dg += (n.dgW - n.dg) * Math.min(1, dt * 5); return n.dgS; } n.dgN = 2;      /* a look around every third frame is plenty */ const look = (o, x, z, y, r) => { const dx = x - n.x, dz = z - n.z; if (o === n || o === n.pal || dx > reach || dx < -reach || dz > reach || dz < -reach || Math.abs((y || 0) - (n.y || 0)) > 0.8) return; const d = Math.hypot(dx, dz), f = dx * ux + dz * uz; if (d > reach || f < 0.02) return; const rt = dz * ux - dx * uz, w = r + 0.30; if (Math.abs(rt) > w) return; const k = (1 - d / reach) * (1 - Math.abs(rt) / w * 0.6); side += (rt > 0.06 ? -1 : 1) * k; if (d < 0.75) slow = Math.min(slow, 0.45 + d * 0.6); };
+  for (const o of NPC) if (!o.lg && !o.on && !o.seated && !(o.played && mode === 'walk')) look(o, o.x, o.z, o.y, o.a.dog ? 0.22 : 0.40); for (const g of GUESTS) if (!(g.a.lg || g.a.state === 'edge')) look(g, g.x, g.z, g.y, 0.40); if (mode === 'walk') look(me, me.x, me.z, me.y, 0.44);
+  if (side && WAY.ready){ const c = WAY.cost(n.x + ux * 0.4, n.z + uz * 0.4); if (!c || c > 5) side = Math.max(-0.12, Math.min(0.12, side)); }      // through a gate: turn a shoulder, don't walk into the fence
+  n.dgW = Math.max(-1.1, Math.min(1.1, side * 1.9)); n.dgS = slow; n.dg = (n.dg || 0) + (n.dgW - (n.dg || 0)) * Math.min(1, dt * 5); return slow; }
 function moveNpc(n, tgt, dt, speed, stop = 0.5){
   if (!n.inWater){ const ex = poolExit(n.x, n.z); if (ex){ n.x = ex[0]; n.z = ex[1]; } }   // nobody walks on water: step back onto the deck
-  { const dT = Math.hypot(tgt[0] - n.x, tgt[1] - n.z); if (!n.prog || Math.hypot(n.prog.x - tgt[0], n.prog.z - tgt[1]) > 2){ n.prog = {x: tgt[0], z: tgt[1], best: dT, t: 0}; } else if (dT < n.prog.best - 0.5){ n.prog.best = dT; n.prog.t = 0; } else n.prog.t += dt;
+  { const dS = Math.hypot(tgt[0] - n.x, tgt[1] - n.z), W0 = n.way, dT = n.inWater ? dS : leftToGo(n, tgt); if (!n.prog || Math.hypot(n.prog.x - tgt[0], n.prog.z - tgt[1]) > 2){ n.prog = {x: tgt[0], z: tgt[1], best: dT, t: 0, w: W0}; } else if (n.prog.w !== W0 || n.prog.q !== n.wps){ n.prog.w = W0; n.prog.q = n.wps; n.prog.best = Math.max(dT, n.prog.best); } else if (dS < Math.max(0.6, stop + 0.15)) n.prog.t = 0; else if (dT < n.prog.best - 0.5){ n.prog.best = dT; n.prog.t = 0; } else n.prog.t += dt;
     if (n.prog.t > 6){ n.prog.t = 0; n.prog.best = dT; n.wps = null; for (let k = 0; k < 8; k++){ const a0 = Math.random() * Math.PI * 2, nx_ = n.x + Math.sin(a0) * 3, nz_ = n.z + Math.cos(a0) * 3; if (!inPool(nx_, nz_) && !wetAlong(n.x, n.z, nx_, nz_)){ n.nudge = {x: nx_, z: nz_, t: 2.5}; break; } } } }
   if (!n.wps || n.rT !== region(tgt[0], tgt[1]) || (n.wps.length && n.stuck > 2)){ n.rT = region(tgt[0], tgt[1]); n.wps = routeWps(region(n.x, n.z), n.rT); n.stuck = 0; }
-  let nxt = n.wps.length ? n.wps[0] : tgt; const det = poolDetour([n.x, n.z], nxt); if (det) nxt = det;
+  const GR = n.inWater ? null : WAY.ready && WAY.inside(n.x, n.z) ? WAY : GRASS.ready && onGrass(n.x, n.z) ? GRASS : null, inG = (GR || WAY).inside(tgt[0], tgt[1]), aim = inG || !n.wps.length ? tgt : n.wps[0], wy = GR ? wayTo(n, GR === WAY || GRASS.inside(aim[0], aim[1]) ? aim : grassEdge(n, aim), GR) : null; if (wy === HOLD_ON){ n.moving = false; n.sp = 0; return false; } let nxt = wy || (n.wps.length ? n.wps[0] : tgt); if (wy && inG && n.wps.length) n.wps = []; const det = wy ? null : poolDetour([n.x, n.z], nxt); if (det) nxt = det;
   // stuck on something (a chair, a stand, a lounger): sidestep for a moment, then try again
   if ((n.stuck || 0) > 0.8 && !n.nudge){ const a0 = Math.atan2(nxt[0] - n.x, nxt[1] - n.z) + (Math.random() < 0.5 ? 1 : -1) * Math.PI / 2; n.nudge = {x: n.x + Math.sin(a0) * 1.8, z: n.z + Math.cos(a0) * 1.8, t: 1.5}; n.stuck = 0; }
   if (n.nudge){ n.nudge.t -= dt; if (n.nudge.t <= 0 || Math.hypot(n.nudge.x - n.x, n.nudge.z - n.z) < 0.3 || inPool(n.nudge.x, n.nudge.z)) n.nudge = null; else nxt = [n.nudge.x, n.nudge.z]; }
-  if (!n.nudge){ const sd = solidDetour([n.x, n.z], nxt); if (sd && !inPool(sd[0], sd[1])) nxt = sd; }
-  const detour = nxt !== tgt && !(n.wps.length && nxt === n.wps[0]), dx = nxt[0] - n.x, dz = nxt[1] - n.z, d = Math.hypot(dx, dz), st = detour ? 0.5 : n.wps.length ? 0.7 : stop;
+  if (!n.nudge && !wy){ const sd = solidDetour([n.x, n.z], nxt); if (sd && !inPool(sd[0], sd[1])) nxt = sd; }
+  const last = !!wy && nxt === tgt, detour = nxt !== tgt && !(n.wps.length && nxt === n.wps[0]), dx = nxt[0] - n.x, dz = nxt[1] - n.z, d = Math.hypot(dx, dz), st = wy && !last && detour ? 0.02 : detour ? 0.5 : n.wps.length ? 0.7 : last && n.way && n.way.need && n.stuck > 0.3 ? Math.max(stop, n.way.need) : stop;
   if (d <= st){ if (detour) return false; if (n.wps.length){ n.wps.shift(); return false; } n.moving = false; return true; }
   // around a corner: they turn into it, and take it easy for a step while they do
-  const off = faceWay(n.a, Math.atan2(dx, dz), dt, n.a.dog ? 11 : speed > 2.4 ? 9.5 : 7), sp = speed * dt * (off > 0.5 ? Math.max(0.18, Math.cos(Math.min(1.45, off * 0.72))) : 1); let nx = n.x + dx / d * sp, nz = n.z + dz / d * sp;
+  let ux = dx / d, uz = dz / d, ease = 1; if (!n.a.dog){ const slow = dodge(n, ux, uz, dt), k = n.dg * 0.85; if (Math.abs(k) > 0.02){ const vx = ux - uz * k, vz = uz + ux * k, l = Math.hypot(vx, vz); ux = vx / l; uz = vz / l; } ease = slow; const left = nxt[0] === tgt[0] && nxt[1] === tgt[1] ? d - stop : 9; if (left < 0.55 && speed < 2.6) ease *= Math.max(0.42, left / 0.55); n.sp = Math.min(speed, (n.moving ? n.sp || 0 : 0.25) + dt * 3.2); if (n.sp < speed) ease = Math.min(ease, n.sp / speed); }      // a step to get going, and a shorter one at the end
+  const off = faceWay(n.a, Math.atan2(ux, uz), dt, n.a.dog ? 11 : speed > 2.4 ? 9.5 : 7), sp = speed * ease * dt * (off > 0.5 ? Math.max(0.18, Math.cos(Math.min(1.45, off * 0.72))) : 1); let nx = n.x + ux * sp, nz = n.z + uz * sp;
   if (inPool(nx, nz)){ let ok = false; for (const off of [0.7, -0.7, 1.4, -1.4, 2.1, -2.1]){ const a = Math.atan2(dz, dx) + off; const tx = n.x + Math.cos(a) * sp, tz = n.z + Math.sin(a) * sp; if (!inPool(tx, tz)){ nx = tx; nz = tz; ok = true; break; } } if (!ok){ nx = n.x; nz = n.z; } }
   const p = {x: nx, z: nz}; collide(p, 0, 0.3); const moved = Math.hypot(p.x - n.x, p.z - n.z); n.stuck = moved < sp * 0.3 ? (n.stuck || 0) + dt : 0;
   n.x = p.x; n.z = p.z; n.a.g.position.set(n.x, inPool(n.x, n.z) === 'zero' ? -zeroDepth(n.x, n.z) : 0, n.z); n.moving = true; return false;
@@ -2385,7 +2521,7 @@ document.getElementById('chat-x').onclick = closeChat;
 // the buttons under the name: the things you do instead of say
 function acts(n){ const held = Object.values(TOYS).some(t => t.state === 'hand' && t.by === 'me'), L = n.a.dog ? [['pet', 'Pet'], ['treat', 'Treat'], ['praise', 'Good boy!'], held ? ['throw', 'Throw'] : null, ['inside', 'Inside']] : [FAMILY.includes(n.id) ? ['hug', 'Hug'] : null, n.id === 'glenn' ? ['ride', 'Ride along'] : null, n.id === 'glenn' ? ['lend', 'Drive his cart'] : n.extra ? ['cart', 'Take the Ranger Mobile'] : null, n.order ? ['stop', 'Stop'] : null, n.extra ? null : ['inside', 'Inside']]; setHTML(chat.acts, L.filter(Boolean).map(([k, l]) => `<button type="button" data-do="${k}">${l}</button>`).join('')); }
 chat.acts.addEventListener('click', e => { const b = e.target.closest('button'), n = chat.n; if (!b || !n) return; const k = b.dataset.do; if (k === 'inside') return openInside(n); if (k === 'hug') return hugNow(n); if (k === 'ride'){ closeChat(); if (WATCH.active) return hint('Finish your time-out first.'); fresh(); RANGERS.ride.go(); return; } if (k === 'lend'){ closeChat(); if (WATCH.active) return hint('Finish your time-out first.'); RANGERS.ride.open(); return; } if (k === 'cart'){ closeChat(); if (WATCH.active) return hint('Finish your time-out first.'); RANGER.open(); return; } if (k === 'stop'){ mine('Stop'); ORDERS.stop(n); tell(n, n.id === 'leva' ? 'Stopping. I\'ll be right here.' : 'Okay.'); acts(n); return; } mine(b.textContent); if (k === 'throw') toyWant = true; else playerDog(n, k); });
-function hugNow(n){ if (me.pl) return hint('Hop off first.'); if (n.pl){ PG.quit(n); return hint(`${n.name} is coming down. Give it a second.`); } if (me.lg){ LOUNGE.up(() => hugNow(n)); if (!n.lg){ plan(n, [S_act('idle', 0.9), {k: 'back', max: 5, stop: 1.5}, S_act('idle', 1.5)], n.doing); n.plan.order = true; } return; } if (n.lg){ plan(n, [{k: 'rise'}, {k: 'back', max: 6, stop: 1.5}, S_fn(() => { n.plan = null; hugNow(n); }), S_act('idle', 0.1)], n.doing); n.plan.order = true; return; }      /* up out of the chair first, then the hug */ const w = HUGS.begin(n); if (w === 'busy') return; if (w === 'far') return hint(`Get a little closer to ${n.name}.`); if (w) hint(w); else if (chat.n === n && !n.a.dog) chat.input.blur(); }
+function hugNow(n){ if (me.pl) return hint('Hop off first.'); if (n.pl){ PG.quit(n); return hint(`${n.name} is coming down. Give it a second.`); } if (me.lg){ LOUNGE.up(() => hugNow(n)); if (!n.lg){ plan(n, [S_act('idle', 0.9), {k: 'back', max: 5, stop: 1.5}, S_act('idle', 1.5)], n.doing); n.plan.order = true; } return; } if (n.lg){ plan(n, [{k: 'rise'}, {k: 'back', max: 6, stop: 1.5}, S_fn(() => { n.plan = null; hugNow(n); }), S_act('idle', 0.1)], n.doing); n.plan.order = true; return; }      /* up out of the chair first, then the hug */ if (n.on || n.inLine){ plan(n, [{k: 'back', max: 6, stop: 1.5}, S_fn(() => { n.plan = null; hugNow(n); }), S_act('idle', 0.1)], n.doing); n.plan.order = true; return; }      /* same off the side of the pool, or out of line */ const w = HUGS.begin(n); if (w === 'busy') return; if (w === 'far') return hint(`Get a little closer to ${n.name}.`); if (w) hint(w); else if (chat.n === n && !n.a.dog) chat.input.blur(); }
 function greet(n, m){ const nm = m.about.name ? ', ' + m.about.name : ''; const last = m.notes.length ? m.notes[m.notes.length - 1] : null; if (isRanger(n)) return rangerGreet(n, nm, last, save.day);
   if (n.id === 'leva'){ const lt = last ? last.t.replace(/\.$/, '') : ''; return last && last.d < save.day ? `Hey${nm}. Last time ${lt}. Water's good today. Need anything done?` : last ? `Hey again${nm}. I'm ${n.doing}. Need anything?` : `Hey${nm}. I'm leva. I run the park: water, deck, Ari. If you need something checked, skimmed or fixed, just tell me.`; }
   if (n.id === 'gma'){ const G_ = n.gm || (n.gm = {used: {}, turn: 0}); if (last){ G_.ask = ['', ['Oh good. Tell me.'], ['No? Well, sit anyway.'], ['Is that right! Well, I\'m glad you came and told me.']]; const lt = last.t.replace(/\.$/, ''); return last.d < save.day ? `Well hello, sweetheart${nm}. I remember you. Last time ${lt}. What's new today?` : `There you are again${nm}. What have you been up to?`; } G_.ask = ['', ['Here, reach in. Crackers on top, cookies underneath.'], ['All right. The offer stands. It always stands.'], ['Well, sit down and tell me all about it.']]; return 'Well hello, sweetheart. I\'m Grandma Sweetheart. Sit with me a minute. Do you want a snack?'; }
@@ -2636,7 +2772,7 @@ const dist2 = (a, b) => Math.hypot(a[0] - b[0], a[1] - b[1]);
 function boardTrip(b, pose, doing){ const B = BOARDS[b], L = LADDER.diveE; return [S_go(MU(B.base - 4, B.y)), S_fn(n => { n.doing = doing; }), S_up(B.h, X(B.base) + 0.3), S_along([X(B.tip) - 0.6, Z(B.y)], B.h), S_dive(pose, pose === 'fall' ? 0.9 : 1.7, pose === 'fall' ? 1.2 : 3.2), S_tread(1.2), S_swim(L.water), S_climb(L)]; }
 function lapTrip(lane, laps, speed, doing){ const v = LANE_V[lane], L = {deck: MU(208.4, v), water: MU(215.2, v), face: -Math.PI / 2, wall: 1}, steps = [S_go(L.deck), S_fn(n => { n.doing = doing; }), S_hop(MU(218.5, v))]; for (let i = 0; i < laps * 2; i++){ steps.push(S_swim(MU(i % 2 ? 215.2 : 295.3, v), speed)); if (i % 2 && i < laps * 2 - 1) steps.push(S_tread(1.2 + Math.random())); } steps.push(Object.assign(S_climb(L), {wall: 1})); return steps; }
 function slotOf(id, h){ const sch = SCHED[id]; if (!sch) return 0; let k = 0; sch.forEach((s, i) => { if (h >= s[0]) k = i; }); return k; }
-function plan(n, steps, doing, after, soft = false){ if (n.lg && steps[0] && steps[0].k !== 'rise') steps = [{k: 'rise'}, ...steps];      /* up out of the chair first */ if (n.pl && steps[0] && steps[0].k !== 'unplay') steps = [{k: 'unplay'}, ...steps];      /* and off the slide */ n.plan = {steps, i: 0, t: 0, after, soft, slot: slotOf(n.id, hourNow())}; if (doing) n.doing = doing; return true; }   // soft plans (towel time) give way when the schedule moves on
+function plan(n, steps, doing, after, soft = false){ if (n.lg && steps[0] && steps[0].k !== 'rise') steps = [{k: 'rise'}, ...steps];      /* up out of the chair first */ if (n.pl && steps[0] && steps[0].k !== 'unplay') steps = [{k: 'unplay'}, ...steps];      /* and off the slide */ if (n.on === 'edge' && n.side && CROWD.ready) steps = [CROWD.DAY.api.up(n.side), ...steps];      /* and up off the side of the pool */ if (n.held) CROWD.DAY.hold(n, null); n.plan = {steps, i: 0, t: 0, after, soft, slot: slotOf(n.id, hourNow())}; if (doing) n.doing = doing; return true; }   // soft plans (towel time) give way when the schedule moves on
 const cool = (n, k, secs) => { n.cool = n.cool || {}; const ok = !n.cool[k] || camNow - n.cool[k] > secs; if (ok) n.cool[k] = camNow; return ok; };
 const JOKES = ['Why did the fish blush? It saw the pool\'s bottom.', 'What kind of tree grows by the pool? A swim-amore.', 'Why can\'t robots swim? Okay but leva, can you?', 'What do you call a dog in the deep end? Ari. Every day.'];
 const CATFISH = ['Did you know catfish have taste buds all over their body? Their whole body is a tongue.', 'Catfish whiskers are called barbels. They don\'t sting. That\'s the fins.', 'A channel catfish can live more than fifteen years. Older than me!', 'Catfish don\'t have scales. They\'re smooth, like a wet balloon.', 'A flathead catfish can weigh a hundred pounds. A hundred!', 'Catfish find food in muddy water by taste and smell, not by looking.'];
@@ -2644,6 +2780,16 @@ const COACH = ['Get under the ball, Em. Platform out, arms straight.', 'Call it!
 const pickRnd = a => a[Math.floor(Math.random() * a.length)];
 // Em
 // somebody close by they haven't hugged in a while
+// the things everybody does at a pool: feet in the water, the line at Nutty Dip, a walk around, a picture. By themselves, or with somebody who isn't busy
+const KIN = ['yen', 'em', 'mel', 'hunt'], ROUNDS = {feet: ['With my feet in the water.', 'Sat on the side of the lap pool with my feet in.'], cone: ['Got a Nutty Dip. Waited my turn and everything.', 'Stood in line at Nutty Dip. Worth it.'], round: ['Took a walk around the pools.', 'Walked the whole deck. Counted the umbrellas.'], photo: ['Took a picture by the pool.', 'One more for the refrigerator.']};
+function deckPlan(n){ const D = CROWD.ready && WAY.ready && KIN.includes(n.id) ? CROWD.DAY : null; if (!D || n.inWater || !PLAN.inFence((n.x - SITE[0]) / S, (n.z - SITE[1]) / S)) return false; if (!n.towel) KIN.forEach((id, i) => { if (byId[id]) Object.assign(byId[id], {gid: 101 + i, towel: TOWEL[id]}); }); const h = hourNow(), r = Math.random();
+  const can = o => o && o !== n && !o.played && !o.rb && !o.lg && !o.on && !o.pl && !o.inWater && !o.inLine && !o.held && !o.busy && !(o.plan && !o.plan.soft) && chat.n !== o && region(o.x, o.z) === region(n.x, n.z) && Math.hypot(o.x - n.x, o.z - n.z) < 34, pals = KIN.map(id => byId[id]).filter(can), o = pals.length && Math.random() < 0.75 ? pickRnd(pals) : null, kid = pals.find(q => q.id !== 'yen');
+  const both = (k, Q, a, b) => { if (!Q) return false; n.cool[k] = camNow; plan(n, Q[0], a, () => event(n.id, pickRnd(ROUNDS[k]))); n.plan.fam = true; n.plan.id = 'fam' + camNow; if (Q[1]){ const p = k === 'photo' ? kid : o; plan(p, Q[1], b); p.plan.fam = true; p.plan.id = 'fam' + camNow; } return true; }, due = (k, secs) => { n.cool = n.cool || {}; return !n.cool[k] || camNow - n.cool[k] > secs; }, her = n.id === 'hunt' ? 'his' : 'her';
+  if (r < (tired(n) ? 0.45 : 0.20) && due('feet', 200)) return both('feet', D.api.family.feet(n, o), o ? `sitting with ${o.name}, feet in the water` : `sitting on the side with ${her} feet in the water`, `sitting with ${n.name}, feet in the water`);
+  if (r < 0.36 && h > 11.6 && h < 18.4 && due('cone', 420)) return both('cone', D.api.family.cone(n, Math.random() < 0.7 ? 'cone' : 'cup'), 'getting something at Nutty Dip');
+  if (r < 0.50 && !tired(n) && due('round', 300)) return both('round', D.api.family.round(n, o), o ? `taking a walk around the pools with ${o.name}` : 'taking a walk around the pools', `walking around the pools with ${n.name}`);
+  if (n.id === 'yen' && kid && r < 0.78 && due('photo', 260)) return both('photo', D.api.family.photo(n, kid), `taking a picture of ${kid.name}`, 'getting a picture taken');
+  return false; }
 function hugPlan(n){ if (n.inWater || !cool(n, 'hugtry', 18) || Math.random() > 0.7) return false; const who = FAMILY.map(id => byId[id]).filter(o => o && o !== n && !o.played && !o.inWater && !o.rb && !o.busy && !(o.plan && o.plan.order) && Math.hypot(o.x - n.x, o.z - n.z) < 24 && region(o.x, o.z) === region(n.x, n.z) && chat.n !== o && !(n.cool['hug' + o.id] && camNow - n.cool['hug' + o.id] < 150)).sort((a, b) => Math.hypot(a.x - n.x, a.z - n.z) - Math.hypot(b.x - n.x, b.z - n.z))[0]; if (!who) return false; n.cool['hug' + who.id] = camNow; who.cool = who.cool || {}; who.cool['hug' + n.id] = camNow;
   return plan(n, [{k: 'fetchdog', who: who.id, max: 22, stop: who.a.sitting ? 1.5 : 1.2}, S_fn(() => { if (HUGS.pair(n, who)){ event(n.id, `Gave ${who.name} a hug.`); event(who.id, `${n.name} gave me a hug.`); } }), S_act('idle', 1.2)], `going to give ${who.name} a hug`); }
 // a while in one of the lounge chairs
@@ -2651,7 +2797,7 @@ function hugPlan(n){ if (n.inWater || !cool(n, 'hugtry', 18) || Math.random() > 
 const sball = (() => { const c = document.createElement('canvas'), W = 256, H = 128, g = c.getContext('2d'), im = (c.width = W, c.height = H, g.createImageData(W, H)), P5 = (1 + Math.sqrt(5)) / 2, V = []; for (const a of [-1, 1]) for (const b of [-P5, P5]){ V.push([0, a, b], [a, b, 0], [b, 0, a]); } const L = Math.hypot(1, P5); for (let y = 0; y < H; y++) for (let x = 0; x < W; x++){ const th = (y + 0.5) / H * Math.PI, ph = (x + 0.5) / W * Math.PI * 2, d = [Math.sin(th) * Math.cos(ph), Math.cos(th), Math.sin(th) * Math.sin(ph)], q = V.map(v => (v[0] * d[0] + v[1] * d[1] + v[2] * d[2]) / L).sort((a, b) => b - a), k = q[0] > 0.945 ? 34 : q[0] - q[1] < 0.018 || q[0] < 0.953 && q[0] > 0.945 ? 150 : 246, i = (y * W + x) * 4; im.data[i] = im.data[i + 1] = im.data[i + 2] = k; im.data[i + 3] = 255; } g.putImageData(im, 0, 0); const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = 4; const m = new THREE.Mesh(new THREE.SphereGeometry(0.105, 24, 16), new THREE.MeshStandardMaterial({map: t, roughness: 0.42})); m.castShadow = true; m.userData.dyn = true; const s = SPOT.grass_hunt; m.position.set(X(s[0]), 0.12, Z(s[1]) - 0.45); scene.add(m); return m; })();
 function ballRest(dt){ const st = hunt.plan && hunt.plan.steps[hunt.plan.i]; if (!hunt.played && st && st.state === 'juggle' && !(hunt.hold > 0) && !hunt.rb) return; if (sball.position.y > 0.12){ sball.vy = (sball.vy || 0) - 9.8 * dt; sball.position.y = Math.max(0.12, sball.position.y + sball.vy * dt); if (sball.position.y <= 0.12) sball.vy = Math.abs(sball.vy) > 0.6 ? -sball.vy * 0.5 : 0; if (sball.vy > 0) sball.position.y = 0.121; } }
 function pickHunt(n){
-  if (hugPlan(n) || playPlan(n) || loungePlan(n)) return true; const h = hourNow(), r = Math.random(), lv = levaAt(), em = byId.em, mel = byId.mel, yen = byId.yen, go = o => [o.x, o.z], can = o => o && !o.played && !o.inWater && !o.rb && !o.lg && !(o.plan && o.plan.order);
+  if ((tired(n) && loungePlan(n)) || hugPlan(n) || playPlan(n) || deckPlan(n) || loungePlan(n)) return true; const h = hourNow(), r = Math.random(), lv = levaAt(), em = byId.em, mel = byId.mel, yen = byId.yen, go = o => [o.x, o.z], can = o => o && !o.played && !o.inWater && !o.rb && !o.lg && !(o.plan && o.plan.order);
   if (dist2([n.x, n.z], lv) < 15 && r < 0.22 && cool(n, 'eagles', 130)) return plan(n, [S_go(lv, 2.1, 1.6), S_say(pickRnd(HUNT_CHAT.eagles), 6), S_act('talk', 6), S_fn(() => event('hunt', 'Told leva an Eagles fact. He said he would store it.'))], 'telling leva about the Eagles');
   if (can(mel) && r > 0.86 && cool(n, 'fishtalk', 150)) return plan(n, [S_go(go(mel), 1.9, 1.2), S_say(pickRnd(HUNT_CHAT.mel), 5), S_act('talk', 6), S_fn(() => { n.feel.social = Math.min(1, n.feel.social + 0.3); event('hunt', 'Asked Mel when we can go fishing.'); })], 'asking Mel about fishing');
   if (h < 11.4) return plan(n, [S_go(TOWEL.hunt), S_act('idle', 8, Math.PI)], 'putting on sunscreen, sort of', null, true);
@@ -2661,15 +2807,16 @@ function pickHunt(n){
   if (h >= 15 && h < 16.2) return plan(n, boardTrip('low2', 'sit', 'cannonballs off the low board'), null, () => { n.feel.fun = Math.min(1, n.feel.fun + 0.25); event('hunt', 'Cannonball off the low board. Em gave it a nine.'); });
   if (yen && !yen.played && !yen.inWater && r < 0.6 && cool(n, 'aunt', 60)){ if (yen.lg){ const l = LOUNGE.spot(yen.lg.l.x, yen.lg.l.z, 5); if (l) return plan(n, [{k: 'lounge', l, secs: 26}], 'hanging out with Aunt Yenny'); } if (can(yen)) return plan(n, [S_go(go(yen), 1.9, 1.2), S_say(pickRnd(HUNT_CHAT.yen), 5), S_act('talk', 7), S_fn(() => { n.feel.social = Math.min(1, n.feel.social + 0.3); event('hunt', 'Hung out with Aunt Yenny.'); })], 'hanging out with Aunt Yenny'); }
   if (can(em) && r < 0.8 && cool(n, 'emtalk', 90)) return plan(n, [S_go(go(em), 2.0, 1.2), S_say(pickRnd(HUNT_CHAT.em), 5), S_act('talk', 6)], 'asking Em for a rematch');
-  return plan(n, [S_go(TOWEL.hunt), S_act('lawn', 14, Math.PI)], 'drying off on his towel', null, true);
+  return plan(n, [S_go(TOWEL.hunt), S_act('lawn', 26 + Math.random() * 18, Math.PI)], 'drying off on his towel', null, true);
 }
 // over to the playground: once in a while on their own, and sooner if that's where you are
 function playPlan(n){ if (n.inWater || !PG || !KIDS.includes(n.id)) return false; const here = mode === 'walk' && !me.pl ? PG.near(me.x, me.z) : me.pl ? me.pl.q : null, there = KIDS.map(id => byId[id]).filter(o => o && o !== n && !o.played && o.plan && o.plan.play).length; if (here ? there > 1 || !cool(n, 'playw', 45) : there > 0 || Math.random() > 0.14 || !cool(n, 'play', 460)) return false;
   const s = here || PG.sets.slice().sort((a, b) => Math.hypot(a.c[0] - n.x, a.c[1] - n.z) - Math.hypot(b.c[0] - n.x, b.c[1] - n.z))[0]; if (!s) return false; const go = (more = {}) => Object.assign({k: 'play', x: s.c[0], z: s.c[1], far: s.r + 6, secs: 14 + Math.random() * 12, speed: 3.1}, more);
   plan(n, [go(), go(), go(), S_fn(() => { n.feel.fun = Math.min(1, n.feel.fun + 0.25); event(n.id, {em: 'Went to the playground. Did the monkey bars twice.', mel: 'Went to the playground. Rode the fish.', hunt: 'Went to the playground. Jumped off the swing.'}[n.id]); })], 'on the way to the playground'); n.plan.play = s; return true; }
-function loungePlan(n){ if (n.inWater || !LOUNGE || !cool(n, 'chair', 80) || Math.random() > 0.45 || !LOUNGE.spot(n.x, n.z, 60)) return false; return plan(n, [{k: 'lounge', secs: 20 + Math.random() * 26}, S_fn(() => { n.feel.energy = Math.min(1, n.feel.energy + 0.15); event(n.id, {em: 'Took a break in a lounge chair. A short one.', mel: 'Lay in a lounge chair and named the clouds.', hunt: 'Sat still in a lounge chair. For a while, even.', yen: 'Put my feet up in a lounge chair. Five whole minutes.', leva: 'Sat in a lounge chair. The view is good from there.'}[n.id] || 'Sat in a lounge chair for a while.'); })], {em: 'taking a break in a lounge chair', mel: 'in a lounge chair, naming the clouds', hunt: 'sitting still in a lounge chair, for once', yen: 'in a lounge chair with her feet up', leva: 'sitting down for a minute'}[n.id] || 'in a lounge chair'); }
+const tired = n => (n.legs || 0) > 70;      // a while on their feet: time to sit down
+function loungePlan(n){ const T = tired(n); if (n.inWater || !LOUNGE || !cool(n, 'chair', T ? 30 : 80) || Math.random() > (T ? 0.85 : 0.45) || !LOUNGE.spot(n.x, n.z, 60)) return false; return plan(n, [{k: 'lounge', secs: (n.id === 'yen' ? 58 : 34) + Math.random() * (n.id === 'yen' ? 60 : 36)}, S_fn(() => { n.feel.energy = Math.min(1, n.feel.energy + 0.15); event(n.id, {em: 'Took a break in a lounge chair. A short one.', mel: 'Lay in a lounge chair and named the clouds.', hunt: 'Sat still in a lounge chair. For a while, even.', yen: 'Put my feet up in a lounge chair. Five whole minutes.', leva: 'Sat in a lounge chair. The view is good from there.'}[n.id] || 'Sat in a lounge chair for a while.'); })], {em: 'taking a break in a lounge chair', mel: 'in a lounge chair, naming the clouds', hunt: 'sitting still in a lounge chair, for once', yen: 'in a lounge chair with her feet up', leva: 'sitting down for a minute'}[n.id] || 'in a lounge chair'); }
 function pickEm(n){
-  if (hugPlan(n) || playPlan(n) || loungePlan(n)) return true; const h = hourNow(), lv = levaAt(), dl = dist2([n.x, n.z], lv), r = Math.random();
+  if ((tired(n) && loungePlan(n)) || hugPlan(n) || playPlan(n) || deckPlan(n) || loungePlan(n)) return true; const h = hourNow(), lv = levaAt(), dl = dist2([n.x, n.z], lv), r = Math.random();
   if (dl < 14 && !n.inWater && r < 0.25 && cool(n, 'joke', 150)) return plan(n, [S_go(lv, 2.0, 1.6), S_say(pickRnd(JOKES), 5), S_act('talk', 5), S_fn(() => event('em', `Told ${PLAYER.id === 'leva' ? 'leva' : 'leva'} a joke.`))], 'telling leva a joke');
   if (h < 11.3) return plan(n, [S_go(TOWEL.em), S_act('idle', 8, Math.PI)], 'getting her goggles on', null, true);
   if (h >= 12.4 && h < 13) return plan(n, [S_go(MU(395, 68)), S_act('idle', 9, 0), S_go(TOWEL.em), S_act('lawn', 10, Math.PI)], 'in line at the window', () => { n.feel.hunger = Math.max(0, n.feel.hunger - 0.5); });
@@ -2678,11 +2825,11 @@ function pickEm(n){
   // towels: volleyball, a chat with Mel, drying off
   const mel = byId.mel; if (r < 0.5) return plan(n, [S_go(GRASS_VB), S_act('volley', 18, Math.PI)], 'practicing volleyball on the grass', () => { event('em', 'Practiced bumps on the grass.'); n.feel.fun = Math.min(1, n.feel.fun + 0.1); });
   if (mel && !mel.played && !mel.busy && dist2([mel.x, mel.z], TOWEL.mel) < 3 && r < 0.75) return plan(n, [S_go([mel.x + 0.9, mel.z], 1.7, 0.9), S_act('talk', 8), S_fn(() => { n.feel.social = Math.min(1, n.feel.social + 0.3); if (mel.a.set) mel.a.set('idle'); })], 'arguing with Mel about who won');
-  return plan(n, [S_go(TOWEL.em), S_act('lawn', 14, Math.PI)], 'drying off on her towel', null, true);
+  return plan(n, [S_go(TOWEL.em), S_act('lawn', 26 + Math.random() * 18, Math.PI)], 'drying off on her towel', null, true);
 }
 // Mel
 function pickMel(n){
-  if (hugPlan(n) || playPlan(n) || loungePlan(n)) return true; const h = hourNow(), lv = levaAt(), dl = dist2([n.x, n.z], lv), r = Math.random(), ari = byId.ari;
+  if ((tired(n) && loungePlan(n)) || hugPlan(n) || playPlan(n) || deckPlan(n) || loungePlan(n)) return true; const h = hourNow(), lv = levaAt(), dl = dist2([n.x, n.z], lv), r = Math.random(), ari = byId.ari;
   if (dl < 14 && !n.inWater && r < 0.3 && cool(n, 'catfish', 140)) return plan(n, [S_go(lv, 1.7, 1.6), S_say(pickRnd(CATFISH), 6), S_act('talk', 6), S_fn(() => event('mel', 'Asked leva about catfish.'))], 'asking leva about catfish');
   if (h < 11.5) return plan(n, [S_go(TOWEL.mel), S_act('sing', 10, Math.PI)], 'humming and putting on sunscreen', null, true);
   if (((h >= 11.5 && h < 12.5) || h >= 17.5) && cool(n, 'floated', 85)) return plan(n, [S_go(ZERO_IN), S_fn(() => { n.doing = 'floating in the zero depth, looking at clouds'; }), S_wade(ZERO_FLOAT), S_float(20 + Math.random() * 12), S_wade(ZERO_IN), S_act('idle', 3, 0)], 'wading into the zero depth', () => { n.feel.fun = Math.min(1, n.feel.fun + 0.2); n.feel.energy = Math.min(1, n.feel.energy + 0.1); event('mel', 'Floated in the zero depth and watched the clouds.'); });
@@ -2692,21 +2839,24 @@ function pickMel(n){
   { const dog = [ari, byId.luke].filter(d => d && !d.inWater && dist2([d.x, d.z], [n.x, n.z]) < 20 && (d.id === 'luke' || (MIND.plan && MIND.plan.goal !== 'sneak'))).sort((p, q) => dist2([p.x, p.z], [n.x, n.z]) - dist2([q.x, q.z], [n.x, n.z]))[0];
     if (dog && r < 0.4 && cool(n, 'secret', 90)) return plan(n, [S_go([dog.x, dog.z], 1.7, 1.2), S_act('pet', 6), S_fn(() => { if (dog.id === 'ari') MIND.wants.play = Math.max(0, MIND.wants.play - 0.2); else LUKE.wants.girls = 0.05; event('mel', `Told ${dog.name} a secret. He is very good at keeping them.`); })], `telling ${dog.name} a secret`); }
   if (r < 0.5) return plan(n, [S_go(TOWEL.mel), S_act('sing', 12, Math.PI)], 'singing her favorite song', null, true);
-  return plan(n, [S_go(TOWEL.mel), S_act('lawn', 14, Math.PI)], 'on her towel', null, true);
+  return plan(n, [S_go(TOWEL.mel), S_act('lawn', 26 + Math.random() * 18, Math.PI)], 'on her towel', null, true);
 }
 // Yenny
 function pickYen(n){
-  if (hugPlan(n) || playPlan(n) || loungePlan(n)) return true; const h = hourNow(), lv = levaAt(), r = Math.random(), em = byId.em, mel = byId.mel, ari = byId.ari;
+  if ((tired(n) && loungePlan(n)) || hugPlan(n) || playPlan(n) || deckPlan(n) || loungePlan(n)) return true; const h = hourNow(), lv = levaAt(), r = Math.random(), em = byId.em, mel = byId.mel, ari = byId.ari;
   if (h >= 12.3 && h < 13 && cool(n, 'lunch', 400)) return plan(n, [S_go(MU(388, 76)), S_act('idle', 8, 0), S_go(TOWEL.yen), S_fn(() => { event('yen', 'Brought lunch for everybody. Hot dogs and lemonade.'); n.feel.hunger = 0.1; })], 'getting lunch for everybody');
   if (h >= 14 && h < 15.5 && cool(n, 'snack', 400)) return plan(n, [S_go(MU(388, 76)), S_act('idle', 6, 0), S_go(TOWEL.yen), S_fn(() => event('yen', 'Snack run. Pretzels.'))], 'on a snack run');
-  if (h >= 16.5 && h < 17.8) return plan(n, [S_go([gma.seat.x + 0.50, gma.seat.z - 0.95], 1.7, 0.4), S_fn(() => { if (gma.a.sitting && HUGS.pair(n, gma)) event('gma', 'Yenny came by and gave me a hug.'); }), S_act('idle', 0.5), S_go([gma.seat.x + 0.50, gma.seat.z - 0.80], 1.2, 0.16), {k: 'seat', at: [gma.seat.x + 0.50, gma.seat.z, Math.PI]}, S_act('sit', 24, Math.PI), {k: 'seat', at: [gma.seat.x + 0.50, gma.seat.z - 0.85, Math.PI], up: true}], 'sitting with Grandma Sweetheart', () => { n.feel.social = Math.min(1, n.feel.social + 0.3); });
-  if (h >= 17.8) return plan(n, [S_go(TOWEL.yen), S_act('idle', 12, Math.PI)], 'packing up slowly');
+  const withGma = () => plan(n, [S_go([gma.seat.x + 0.50, gma.seat.z - 0.95], 1.7, 0.4), S_fn(() => { if (gma.a.sitting && HUGS.pair(n, gma)) event('gma', 'Yenny came by and gave me a hug.'); }), S_act('idle', 0.5), S_go([gma.seat.x + 0.50, gma.seat.z - 0.80], 1.2, 0.16), {k: 'seat', at: [gma.seat.x + 0.50, gma.seat.z, Math.PI]}, S_act('sit', 24, Math.PI), {k: 'seat', at: [gma.seat.x + 0.50, gma.seat.z - 0.85, Math.PI], up: true}], 'sitting with Grandma Sweetheart', () => { n.feel.social = Math.min(1, n.feel.social + 0.3); });
+  if (h >= 16.5 && h < 17.8) return withGma();
+  if (h >= 17.8){ if (r < 0.3 && cool(n, 'gma', 220)) return withGma();      // the end of the day: a little packing, a little sun, one more sit with Grandma
+    if (cool(n, 'pack', 150)){ const T = ['yen', 'em', 'mel', 'hunt'].filter(id => id === 'yen' || !byId[id] || dist2([byId[id].x, byId[id].z], TOWEL[id]) > 4).sort(() => Math.random() - 0.5).slice(0, 3); return plan(n, T.flatMap(id => [S_go(TOWEL[id], 1.3, 0.35), S_act('stoop', 1.1, Math.PI), S_act('idle', 2.4, Math.PI)]), 'packing up slowly'); }
+    return plan(n, [S_go(TOWEL.yen), S_act('lawn', 30 + Math.random() * 20, Math.PI - 0.3)], 'getting the last of the sun', null, true); }
   if (em && !em.played && em.plan && em.doing.startsWith('practicing volleyball') && cool(n, 'coach', 60)) return plan(n, [S_go([GRASS_VB[0] - 2.2, GRASS_VB[1] + 0.5], 1.7, 0.8), S_say(pickRnd(COACH), 5), S_act('talk', 9, faceTo(n, GRASS_VB)), S_fn(() => event('yen', 'Coached Em on her platform.'))], 'coaching Em');
   if (mel && !mel.played && mel.plan && mel.doing.startsWith('floating') && r < 0.7 && cool(n, 'wadeMel', 120)) return plan(n, [S_go(ZERO_IN), S_wade(ZERO_WADE), S_act('idle', 10, faceTo(n, ZERO_FLOAT)), S_wade(ZERO_IN)], 'in the zero depth with Mel', () => event('yen', 'Waded in with Mel. The water was perfect.'));
   if (dist2([n.x, n.z], lv) < 22 && r < 0.35 && cool(n, 'leva', 150)) return plan(n, [S_go(lv, 1.7, 1.6), S_act('talk', 6), S_fn(() => event('yen', 'Checked in with leva about the water.'))], 'checking in with leva');
   { const dog = [ari, byId.luke].filter(d => d && !d.inWater && dist2([d.x, d.z], [n.x, n.z]) < 18 && (d.id === 'luke' || (MIND.plan && MIND.plan.goal !== 'sneak'))).sort((p, q) => dist2([p.x, p.z], [n.x, n.z]) - dist2([q.x, q.z], [n.x, n.z]))[0];
     if (dog && r < 0.5 && cool(n, 'dog', 100)) return plan(n, [S_go([dog.x, dog.z], 1.7, 1.2), S_act('pet', 6), S_fn(() => { if (dog.id === 'ari'){ MIND.wants.play = Math.max(0, MIND.wants.play - 0.3); event('yen', 'Ari came by for pets. Favorite person, he says.'); } else { LUKE.wants.girls = Math.max(0, LUKE.wants.girls - 0.2); event('yen', 'Gave Luke a good scratch. He leaned on my leg the whole time.'); } })], `petting ${dog.name}`); }
-  return plan(n, [S_go(TOWEL.yen), S_act(h < 12.3 ? 'idle' : 'lawn', 14, Math.PI - 0.3)], h < 12.3 ? 'setting up the towels' : 'coaching from the shade', null, true);
+  return plan(n, [S_go(TOWEL.yen), S_act(h < 12.3 ? 'idle' : 'lawn', h < 12.3 ? 14 : 34, Math.PI - 0.3)], h < 12.3 ? 'setting up the towels' : 'coaching from the shade', null, true);
 }
 const PICK = {em: pickEm, mel: pickMel, hunt: pickHunt, yen: pickYen};
 // running a plan, one step at a time
@@ -2740,6 +2890,7 @@ function runPlan(n, dt){
   else if (st.k === 'play') done = PG.npc(n, st, dt);      // over to the swings, or the slide, or whatever's open
   else if (st.k === 'unplay'){ if (n.pl){ PG.quit(n); PG.npc(n, st, dt); } done = !n.pl; }
   else if (st.k === 'say'){ bubble(n, st.text, st.secs); done = true; }
+  else if (st.k === 'do'){ st.t = (st.t || 0) + dt; done = st.f(n, dt, st); if (n.plan !== P) return; }      // the things everybody at the pool does (park-guests.js)
   else if (st.k === 'fn'){ st.f(n); done = true; }
   else if (st.k === 'until'){ a.set(st.state); a.tick(dt); done = st.cond(n) || P.t > st.max; }
   a.g.position.set(n.x, n.y, n.z); if (n.flip) pivotPitch(a, n.x, n.y, n.z, a.g.rotation.y, n.flip, (a.hipM || (a.hipY || 0.8) * (a.size || 1) * 0.9));
@@ -3534,22 +3685,24 @@ function crewTick(dt){
   const playerHead = player.head ? player.head.getWorldPosition(headTmp) : null;
   // whoever is being talked to listens: turns to the one talking and nods along
   NPC.forEach(t => { if (t.played || t.a.dog || t.a.state !== 'talk' || chat.n === t) return; let best = null, bd = 2.8;
-    NPC.forEach(o => { if (o === t || o.played || o.a.dog || o.inWater || o.moving || o.a.state === 'talk' || o.a.sitting || o.lg) return; const dd = Math.hypot(o.x - t.x, o.z - t.z); if (dd < bd){ bd = dd; best = o; } });
+    NPC.forEach(o => { if (o === t || o.played || o.a.dog || o.inWater || o.moving || o.a.state === 'talk' || o.a.sitting || o.lg || o.on || o.inLine) return; const dd = Math.hypot(o.x - t.x, o.z - t.z); if (dd < bd){ bd = dd; best = o; } });
     if (best){ best.a.listenT = 0.5; best.a.g.rotation.y += angTo(best.a.g.rotation.y, Math.atan2(t.x - best.x, t.z - best.z)) * Math.min(1, dt * 4); } });
   ballRest(dt); PG.step(dt, me.x, me.z); SWG.step(dt); if (playTipT > 0 && (playTipT -= dt) <= 0) playTip.classList.remove('on'); HUGS.step(dt); ORDERS.step(dt); if (RANGER && !RANGER.on) RANGER.park(dt); if (RANGERS) RANGERS.step(dt); if (POINT && (POINT.t -= dt) <= 0) POINT = null; if (POINTER.visible !== !!POINT) POINTER.visible = !!POINT; if (POINT){ const o = POINT.n; POINTER.position.set(o.a.g.position.x, o.a.g.position.y + (o.a.height || (o.a.dog ? 0.8 : 1.7)) + 0.72 + Math.abs(Math.sin(camNow * 4)) * 0.16, o.a.g.position.z); }
-  NPC.forEach(n => { if (n.rb === 'hug' && n.a.state === 'hug' && n.a.face) hugFace(n.a.face); if (n.played || n.rb) return; const d = Math.hypot(n.x - me.x, n.z - me.z); if (d < nd && !n.fast){ nd = d; near = n; }
+  NPC.forEach(n => { if ((n.on || n.side || n.held || n.inLine || n.a.eg) && (n.rb || n.played || !(n.plan && (n.plan.fam || (n.plan.steps[n.plan.i] && n.plan.steps[n.plan.i].fam))))) CROWD.DAY.api.let(n);      /* something else has them now */ if (n.rb === 'hug' && n.a.state === 'hug' && n.a.face) hugFace(n.a.face); if (n.played || n.rb) return; const d = Math.hypot(n.x - me.x, n.z - me.z); if (d < nd && !n.fast){ nd = d; near = n; }
     // hello: walk up and they wave, once in a while. The kids wave big. The dogs get excited.
     if (d < 6.2 && !n.inWater && !n.cmd){ if (n.a.dog){ if (d < 3.5) n.a.pant = 1.2; }
       else if (d > 1.5 && (n.hiT === undefined || camNow - n.hiT > 70) && n.a.state !== 'talk' && !n.seated){ n.hiT = camNow; gesture(n.a, KIDS.includes(n.id) ? 'waveBig' : 'wave'); if (!n.extra) credit('hello', n.id); } }
     if (n.a.face){ const F = n.a.face; if (!F.robot && n.feel){ const md = FACE_MOODS[moodOf(n)] || FACE_MOODS.chill; F.want.brow = md.brow; F.want.tilt = md.tilt; F.want.lid = md.lid; F.want.squint = md.squint; F.want.smile = md.smile * (0.5 + F.smileBase * 0.7); if (chat.n === n){ F.want.smile = Math.min(1, F.want.smile + 0.25); F.want.brow += 0.15; } } F.target = d < 6 && playerHead ? playerHead : null; }
+    if (n.tagH && !n.lg){ const ty = n.on === 'edge' ? n.tagH * 0.58 : n.tagH; if (Math.abs(ty - n.tag.position.y) > 0.004) n.tag.position.y += (ty - n.tag.position.y) * Math.min(1, dt * 4); } if (n.held) CROWD.DAY.api.hands(n, dt, d < 34); if (n.moving && !n.inWater) n.legs = (n.legs || 0) + dt; else if (n.lg || n.on || n.inWater || n.a.state === 'lawn' || n.a.state === 'sit') n.legs = Math.max(0, (n.legs || 0) - dt * 1.5);
     if (n.own){ n.own(dt, d); n.tag.visible = !n.extra && !(n.seated && RANGERS && RANGERS.riding) && d < (n.seated ? 16 : 7); return; }      // the rangers have their own day
-    if (n.id !== 'gma' && !n.a.dog && !n.moving && !n.busy && !n.inWater && !n.lg){ if (d < 6){ const want = Math.atan2(me.x - n.x, me.z - n.z); let dd = want - n.a.g.rotation.y; while (dd > Math.PI) dd -= Math.PI * 2; while (dd < -Math.PI) dd += Math.PI * 2; n.a.g.rotation.y += dd * Math.min(1, dt * 6); } else n.a.g.rotation.y += (n.face - n.a.g.rotation.y) * Math.min(1, dt * 2); }
+    if (n.id !== 'gma' && !n.a.dog && !n.moving && !n.busy && !n.inWater && !n.lg && !n.on){ if (d < 6){ const want = Math.atan2(me.x - n.x, me.z - n.z); let dd = want - n.a.g.rotation.y; while (dd > Math.PI) dd -= Math.PI * 2; while (dd < -Math.PI) dd += Math.PI * 2; n.a.g.rotation.y += dd * Math.min(1, dt * 6); } else n.a.g.rotation.y += (n.face - n.a.g.rotation.y) * Math.min(1, dt * 2); }
     if (n.a.dog && (n.cmd || n.fetch)){ if (n.fetch) fetchStep(n, dt); else dogCmdStep(n, dt); n.tag.visible = d < 18; return; }   // a command or a fetch comes first
     // walk up to somebody and they stop for you: they hold still and turn to you while you're close or talking, and go back to what they were doing a moment after you leave
     { const talking = chat.n === n, st_ = n.plan && n.plan.steps[n.plan.i], fetched = n.id === 'luke' && st_ && st_.k === 'follow';
-      const job = n.plan && (n.pl || n.plan.order || (st_ && st_.k === 'lounge' && (n.lg || me.lg) && !(n.lg && n.lg.k === 'on'))); if (n.stay > 0) n.stay -= dt;
+      const job = n.plan && (n.pl || n.plan.order || (st_ && st_.tight) || (st_ && st_.k === 'lounge' && (n.lg || me.lg) && !(n.lg && n.lg.k === 'on'))); if (n.stay > 0) n.stay -= dt;
       n.near = talking || d > 4.4 ? 0 : d < 3.2 ? (n.near || 0) + dt : n.near || 0;      // they stop for you, but not all day: stand there and say nothing, and they go on with what they were doing
       if (!n.played && !job && (talking || n.stay > 0 || (d < 3.2 && n.near < 9 && !fetched && !n.inWater))) n.hold = talking ? 2.5 : 1.5; else n.hold = job ? 0 : Math.max(0, (n.hold || 0) - dt);
+      if (n.hold > 0 && n.on === 'edge'){ CROWD.DAY.api.keep(n, dt); n.tag.visible = d < 7; return; }      // same with their feet in the water
       if (n.hold > 0 && n.lg){ LOUNGE.keep(n, dt); n.tag.visible = d < 7; return; }      // they stay in the chair and talk to you from there
       if (n.hold > 0){ n.moving = false; n.nudge = null; n.stuck = 0; if (n.a.state === 'lawn') n.a.set('idle');      // up off the towel to say hi
         if (n.id !== 'gma'){ const want = Math.atan2(me.x - n.x, me.z - n.z); let dd = want - n.a.g.rotation.y; while (dd > Math.PI) dd -= Math.PI * 2; while (dd < -Math.PI) dd += Math.PI * 2; n.a.g.rotation.y += dd * Math.min(1, dt * 6); }
@@ -3563,6 +3716,7 @@ function crewTick(dt){
   // the shade under your feet stays on the ground: none in the air, on a board or in the water
   NPC.forEach(n => { if (n.played || n.rb) return; const b = n.a.g.userData.blob, up = !n.inWater && !n.lg && Math.abs(n.y || 0) < 0.06; if (b && b.visible !== up) b.visible = up; }); if (player && !player.seat){ const b = player.g.userData.blob, up = me.ground && Math.abs(me.y) < 0.06 && !inWater && !me.dive && !me.exit && !me.tube && !me.lg; if (b && b.visible !== up) b.visible = up; }
   if (mode === 'look' && !(HUD && HUD.on)) NPC.forEach(n => { if (n.tag.visible && camera.position.distanceTo(n.a.g.position) > 45) n.tag.visible = false; });      // from up high the names only pile up on each other
+  labelStep(dt);
   if (ballGame() || RACK.on) NPC.forEach(n => { n.tag.visible = false; });      // the score has the names on it, and the rack has them on its buttons
   guardsStep(dt); toyStep(dt); heartsStep(dt); playerToyStep(dt); if (wantWave){ wantWave = false; if (!toyUsed && !me.act) emote(); } toyUsed = false;   // F waves, unless there was a toy to pick up or throw
   if (PLAYER.id === 'leva' && !courtOn() && !WALK.active && MIND.plan && MIND.plan.goal === 'sneak' && MIND.plan.steps[MIND.plan.i].kind === 'paddle' && !MIND.plan.told){ MIND.plan.told = true; hint('Ari is in the lap pool. Go get him out.', 5000); }
@@ -3623,7 +3777,7 @@ let swapIn = null; function setPlayer(id){
   PLAYER = {id, name: PLAYABLE[id]}; save.who = id; store();
   const n = byId[id]; if (n){ n.played = true; n.a.g.visible = false; if (chat.n === n) closeChat(); if (nearNpc === n) nearNpc = null; }
   player = MINE[id]; if (player){ scene.add(player.g); player.set('idle'); if (player.cast) player.cast.wet(0); if (player.face) player.face.target = null; } else { player = MINE[id] = actorFrom(LOOKS[id]); player.id = id; blob(player.g, 0.5); } player.g.position.set(px, 0, pz); player.g.rotation.set(0, face, 0);
-  if (HUD) HUD.paint();
+  if (HUD){ HUD.paint(); CARD.refresh(); }
 }
 document.querySelectorAll('.pick-who button').forEach(b => b.addEventListener('click', () => { if (HUD.on){ HUD.pick(b.dataset.who); return; } if (b.dataset.who === PLAYER.id) return; if (WATCH.active){ hint('Finish your time-out first.'); return; } setPlayer(b.dataset.who); toast(`You're ${PLAYER.name} now.`); menuShow(false); }));
 setPlayer(save.who || 'leva'); { const sp = startSpot(); me.x = sp[0]; me.z = sp[1]; me.face = sp[2]; player.g.position.set(me.x, 0, me.z); player.g.rotation.y = me.face; }
@@ -3660,7 +3814,7 @@ function camHold(dt, x, y, z, dist, want){ if (pad.on && Math.abs(pad.cx) + Math
 function WATCHED(){
   SWIM = createSwim({THREE, me, scene, X, Z, save, store, sfx, credit, kit: KIT, hint, water, splash, bubbles: bubblesAt, boxes: POOLS_M, who: () => PLAYER.id, player: () => player, rope: (k, z, how) => WATCH.rope(k, z, how), out: why => WATCH.out(why),
     band(id, i, b, text){ CARD.note({kind: b.name, title: text, icon: 'lane', tone: 'big', secs: 6}); heartsAt(me.x, 1.6, me.z, 7); const n = byId[id]; if (n && n.a) SWIM.wear(n.a, id); if (CROWD.ready) CROWD.react(me.x, me.z, 1); }, tiring(){ const gd = GUARDS.find(g => g.task === 'sit' && Math.hypot(g.stand.x - me.x, g.stand.z - me.z) < 24); if (gd) KIT.say(gd.a, `Grab the wall, ${PLAYER.name}!`, 2.8); }});
-  WATCH = createWatch({THREE, me, X, Z, scene, stands: STANDS, guards: GUARDS, chains: CHAINS, leaves: guardLeaves, kit: KIT, sfx, gesture, hint, credit, save, store, splash, bigSplash, bubbles: bubblesAt, boxes: POOLS_M, inPool, zeroDepth, reach: camReach, tubeM, player: () => player, who: () => PLAYER.id, grandma: () => byId.gma, crowd: () => CROWD.ready ? CROWD.G : null, stepTo: (g, x, z, v, dt) => CROWD.walkTo(g, x, z, v, dt), walking: () => mode === 'walk', quiet: () => !!(chat.n || talker || insideOpen || courtOn()), note: (kind, title) => CARD.note({kind, title, icon: 'shield', secs: 4.4}), cheer: (x, z) => { if (CROWD.ready) CROWD.react(x, z, 1); }, easy: () => { SPRINT.latch = false; CARD.hush(); }, fade: quickFade, cam: camHold, camTo(yaw, pitch){ camYaw = yaw; camPitch = pitch; camTouched = camNow - 9; camFresh = true; },
+  WATCH = createWatch({THREE, me, X, Z, scene, stands: STANDS, guards: GUARDS, chains: CHAINS, leaves: guardLeaves, kit: KIT, sfx, gesture, hint, credit, save, store, splash, bigSplash, bubbles: bubblesAt, boxes: POOLS_M, inPool, zeroDepth, reach: camReach, tubeM, player: () => player, who: () => PLAYER.id, grandma: () => byId.gma, letGo: g => CROWD.DAY.drop(g), crowd: () => CROWD.ready ? CROWD.G : null, stepTo: (g, x, z, v, dt) => CROWD.walkTo(g, x, z, v, dt), walking: () => mode === 'walk', quiet: () => !!(chat.n || talker || insideOpen || courtOn()), note: (kind, title) => CARD.note({kind, title, icon: 'shield', secs: 4.4}), cheer: (x, z) => { if (CROWD.ready) CROWD.react(x, z, 1); }, easy: () => { SPRINT.latch = false; CARD.hush(); }, fade: quickFade, cam: camHold, camTo(yaw, pitch){ camYaw = yaw; camPitch = pitch; camTouched = camNow - 9; camFresh = true; },
     take(){ CARD.hush(); closeInside(); closeChat(); talkBox.classList.remove('on'); talker = null; if (me.tube) TUBE.off(false); if (me.lg) LOUNGE.drop(); if (me.pl) PG.drop(); me.dive = me.sub = me.exit = me.act = me.cine = null; me.boost = 0; me.squash = 1; me.uw = 0; me.vx = me.vz = me.vy = 0; HUGS.stop(); letGo(); wantJump = wantWave = toyWant = wantHug = false; document.body.classList.remove('cine', 'deep'); deepWas = false; HUD.entryRing(false); jumpsKey = ''; jumpsEl.innerHTML = ''; jumpsEl.classList.remove('on'); prompt.classList.remove('on'); talkBtn.classList.remove('on'); hugBtn.classList.remove('on'); player.g.rotation.x = 0; player.gest = null; player.g.scale.setScalar(player.gs || player.size || 1); camAim.set(me.x, 1.2, me.z); }, put: putMe,
     give(x, z, yaw){ me.x = x; me.z = z; me.y = 0; me.vx = me.vz = me.vy = 0; me.face = yaw; me.ground = true; me.air = 0; me.jumps = 0; inWater = false; player.g.position.set(x, 0, z); player.g.rotation.set(0, yaw, 0); camNear = undefined; camTouched = camNow; SWIM.fill(); }});
   GAMES.push(WATCH); SWIM.rings(); for (const id of KIDS) if (byId[id]) SWIM.wear(byId[id].a, id); }
@@ -3681,7 +3835,7 @@ const hooks = name => ({X, Z, S, scene, camera, kit: KIT, tag: PAD.tag, save, st
     NPC.forEach(n => { if (n.played || n.a.dog) return; const px = n.x - x, pz = n.z - z, along = px * sx + pz * sz, off = px * sz - pz * sx; if (along < -0.9 || along > camDist + 0.8 || Math.abs(off) > 1.1) return; const s = off === 0 ? (k++ % 2 ? 1 : -1) : Math.sign(off); let to = s * (1.35 + (k++ % 3) * 0.5); const nx = x + sx * along + sz * to, nz = z + sz * along - sx * to; if (!onDeck(nx, nz) || inPool(nx, nz)) return; n.x = nx; n.z = nz; n.wps = null; n.plan = null; n.arrived = false; n.a.g.position.set(nx, 0, nz); n.a.g.rotation.y = Math.atan2(x - nx, z - nz); }); }, report(kind, v){ credit(name, Object.assign({kind}, v)); }});
 let fitDrag = 0; const RACK = createRack({scene, camera, X, Z, solids, me, player: () => player, who: () => PLAYER.id, byId, mine: id => MINE[id], LOOKS, save, store, sfx, gesture, credit, pad, fade: () => quickFade(), put: (x, z, yaw) => { putMe(x, z, yaw); }, dock: () => measureDock(), shades: shadesOn, say: (a, t) => KIT.say(a, t, 2.6), drag: () => { const d = fitDrag; fitDrag = 0; return d; }});
 const HUGS = createHugs({me, player: () => player, npcs: NPC, inPool, floor: (x, z) => inPool(x, z) === 'zero' ? -zeroDepth(x, z) : 0, free: (x, z) => { if (inPool(x, z) && inPool(x, z) !== 'zero') return false; const q = {x, z}; collide(q, 0, 0.16); return Math.hypot(q.x - x, q.z - z) < 0.12; }, hearts: heartsAt, bubble, sfx, paired(a, b){ a.cool = a.cool || {}; b.cool = b.cool || {}; a.cool['hug' + b.id] = b.cool['hug' + a.id] = camNow; }, camera(){ camFresh = false; }, done: id => { credit('hug', id); remember(id, PLAYER.name + ' gave me a hug'); event(id, `${PLAYER.name} gave me a hug.`); if (chat.n) acts(chat.n); }});
-LOUNGE = createLounge({CHAIR, fit: loungeFit, me, chairs: LOUNGERS, player: () => player, who: () => PLAYER.id, npcs: NPC, byId, inPool, solids, trunks, walls, move: moveNpc, plan, say: (n, t) => bubble(n, t, 4), sfx, hint, credit, chatting: n => chat.n === n, busy: () => !!chat.n || !!talker || HUGS.on, family: ['em', 'mel', 'hunt', 'yen'],
+LOUNGE = createLounge({CHAIR, fit: loungeFit, me, chairs: LOUNGERS, player: () => player, who: () => PLAYER.id, npcs: NPC, byId, inPool, solids, trunks, walls, around: (x, z) => NEAR.at(x, z), move: moveNpc, plan, say: (n, t) => bubble(n, t, 4), sfx, hint, credit, chatting: n => chat.n === n, busy: () => !!chat.n || !!talker || HUGS.on, family: ['em', 'mel', 'hunt', 'yen'],
   sat(S){ closeInside(); if (held()) letGo(); const back = S.l.yaw + Math.PI, ok = a => camReach(S.l.x, S.l.z, S.l.x + Math.sin(back + a) * 4.6, S.l.z + Math.cos(back + a) * 4.6, 2.2), a = 0.62; S.at0 = camNow + 0.001; S.yawTo = back + (ok(a) >= 0.9 && ok(-a) >= 0.9 ? (Math.abs(angTo(camYaw, back + a)) < Math.abs(angTo(camYaw, back - a)) ? a : -a) : ok(a) >= ok(-a) ? a : -a); }});
 const ORDERS = createOrders({THREE, X, Z, scene, me, byId, S: {go: S_go, act: S_act, fn: S_fn, hop: S_hop, swim: S_swim, tread: S_tread, climb: S_climb, wade: S_wade}, plan, tell, splash, sfx, credit, ladder: LADDER, boards: BOARDS, boardTrip, zeroIn: ZERO_IN, zeroWade: ZERO_WADE, chair: p => LOUNGE.spot(p.x, p.z, 60), playAt: (x, z, what) => PG.find(x, z, what, 300), playNear: (x, z) => PG.near(x, z), hug: n => HUGS.begin(n), pair: (a, b) => HUGS.pair(a, b), apart: (a, b) => region(a.x, a.z) !== region(b.x, b.z), heel: d => { if (d.id === 'ari'){ MIND.plan = null; } startCmd(d, {k: 'come'}); }, sparkle: (x, y, z) => KIT.wave(x, y, z, 0.6, '#ffe6a8'), fixed: k => { if (k === 'board') me.bouncy = 3; }, hint, sport: what => { const g = what === 'hockey' ? HOCKEY : what === 'tennis' ? TENNIS : what === 'soccer' ? SOCCER : what === 'football' ? FLAG : null; return g ? g.meet : null; }});
 const RB = createRoofBall(hooks('roofball')), FS = createFourSquare(Object.assign(hooks('foursquare'), {at: [232, 326], roof: () => RB.spot}));
@@ -3707,7 +3861,7 @@ TUBE = createTube({me, floats: FLOATS, inPool, boxes: POOLS_M, deep: zeroDepth, 
   bumped(o, f){ if (o.a && !o.a.dog && o.name) KIT.say(o.a, ['Hey!', 'Bumper boats!', 'Watch it, captain!', 'Got me!'][(Math.random() * 4) | 0], 1.8); }});
 CARD.ready();
 // ---------------- everybody else at the pool ----------------
-const headV = new THREE.Vector3(), CROWD = createCrowd({shoes: (a, i) => suitUp(a, {shoes: SHOES[i % SHOES.length]}), lounge: {CHAIR, fit: loungeFit}, strolls: WAYS.filter(w => w.i === 0 || w.i === 6).map(w => PATHS.paced(w.pts, 3)), THREE, CAST, TIER, X, Z, S, scene, actorFrom, loungers: LOUNGERS, zeroDepth, splash, bigSplash, bubbles: bubblesAt, water, deck: DECK, beachBall: PROPS.beachBall, sfx, inZero: (x, z) => inPool(x, z) === 'zero', pop: (t, x, y, z) => KIT.pop(t, x, y, z, 'small'), rush: /[?&]rush=1/.test(location.search), me: () => me, head: () => player && player.head ? player.head.getWorldPosition(headV) : null,
+const headV = new THREE.Vector3(), CROWD = createCrowd({shoes: (a, i) => suitUp(a, {shoes: SHOES[i % SHOES.length]}), lounge: LOUNGE, steps: {go: S_go, act: S_act, fn: S_fn, hop: S_hop, swim: S_swim, tread: S_tread, float: S_float, climb: S_climb, wade: S_wade}, run: (g, dt) => runPlan(g, dt), move: moveNpc, now: () => camNow, hour: hourNow, open: (x, z) => WAY.open(x, z), ready: () => WAY.ready, gesture, ladders: LADDER, onLadder: q => NPC.some(n => !n.played && n.a.state === 'climb' && Math.hypot(n.x - q.deck[0], n.z - q.deck[1]) < 3) || (!!me.exit && Math.hypot(me.x - q.deck[0], me.z - q.deck[1]) < 3), zeroIn: ZERO_IN, poke: (...a) => water.poke(...a), wet: (...a) => DECK.wet(...a), close: (g, r) => Math.hypot(g.x - me.x, g.z - me.z) < r, robot: () => PLAYER.id === 'leva', busy: () => mode !== 'walk' || !!chat.n || !!overlay() || courtOn() || insideOpen || !!(WATCH && WATCH.active) || (HUD && HUD.on), say: (g, t) => { if (onScreen(g)) KIT.say(g.a, t, 3); }, hail: g => { me.face = Math.atan2(g.x - me.x, g.z - me.z); if (player) gesture(player, 'wave'); sfx('tick', 0.4); }, strolls: WAYS.filter(w => w.i === 0 || w.i === 6).map(w => PATHS.paced(w.pts, 3)), THREE, CAST, TIER, X, Z, S, scene, actorFrom, loungers: LOUNGERS, zeroDepth, splash, bigSplash, bubbles: bubblesAt, water, deck: DECK, beachBall: PROPS.beachBall, sfx, inZero: (x, z) => inPool(x, z) === 'zero', pop: (t, x, y, z) => KIT.pop(t, x, y, z, 'small'), rush: /[?&]rush=1/.test(location.search), me: () => me, npcs: NPC, head: () => player && player.head ? player.head.getWorldPosition(headV) : null,
   dive: {JUMPS, divePose, diveRot, pivotPitch, G}, boardBusy: y => { const zc = Z(y); return mode === 'walk' && me.y > 0.6 && Math.abs(me.z - zc) < 1; }, spring: y => { const b = SPRINGS.find(q => Math.abs(q.z - Z(y)) < 0.2); if (b) b.v = -2.2; }});
 // kids on the playgrounds, whichever one you're near
 const PKIDS = createKids({actorFrom, tier: TIER.name, me: () => me, ready: () => !!CAST && CROWD.ready, shoes: (a, i) => suitUp(a, {shoes: SHOES[i % SHOES.length]})}); PG.sets.forEach((s, i) => playgroundKids(PKIDS, PG, s, {me: () => me, head: () => player && player.head ? player.head.getWorldPosition(headV) : null, clear: (x, z) => { const q = {x, z}; collide(q, 0.4, 0.3); return [q.x, q.z]; }}, i));
@@ -3743,7 +3897,7 @@ if (CAST){ const more = {kids: PKIDS, take: RHOOKS.take, home: RHOOKS.home, at: 
 // ---------------- the rangers themselves ----------------
 const PLAY = D.playgrounds.concat(D.pitches.filter(q => q.sport !== 'baseball').map(q => q.pts), PLAN.DIAMONDS.map(d => PLAN.dirt(d))).map(q => [q, ...bounds(q)]);      // the playgrounds, the courts and the infields
 RANGERS = createRangers(Object.assign({}, RHOOKS, {RANGER, camera, known, play: (x, z) => PLAY.some(([q, x0, z0, x1, z1]) => x > x0 - 1.5 && x < x1 + 1.5 && z > z0 - 1.5 && z < z1 + 1.5 && (inPoly(x, z, q) || [[1.4, 0], [-1.4, 0], [0, 1.4], [0, -1.4]].some(([a, b]) => inPoly(x + a, z + b, q)))), chat: () => chat.n, talking: n => talker === n, walking: () => mode === 'walk' && !courtOn() && !me.act}));
-GAMES.push(RANGERS.ride, RANGERS.trash);
+GAMES.push(RANGERS.ride, RANGERS.trash, CROWD.greet);
 // ---------------- the park map (pool/park-map.js): the round one in the corner, and the whole thing on M ----------------
 const pixel = n => `<img class="px-icon" alt="" src="${LevaCard.icon(n).toDataURL()}">`;
 // the closest dry, open spot to stand
@@ -3793,7 +3947,7 @@ let nearNow = 0.1, bladesAt = null;
 let shadowAt = null;   // a test hook: put the shadow square somewhere else
 // one frame: move the sky with the camera, keep the shadow square on whoever matters, draw
 function drawFrame(dt = 0.016){
-  { const S_ = SEE.value, a = player && player.g.position, b = camera.position, ten = TENNIS && TENNIS.playing, on = ten || mode === 'walk' && a && !(HUD && HUD.on) && walls.some(s => s.see && segHit(a.x, a.z, b.x, b.z, s[0], s[1], s[2], s[3]) !== null); S_.y += ((on ? 1 : 0) - S_.y) * Math.min(1, dt * 9); if (player) S_.x = Math.max(0, camera.position.distanceTo(player.g.position) - ((RANGER && RANGER.on) || (RANGERS && RANGERS.riding) ? 1.9 : 0.8)); if (ten) S_.x = Math.max(1, camera.position.distanceTo(player.g.position) - 0.6); }
+  { const S_ = SEE.value, a = player && player.g.position, b = camera.position, ten = TENNIS && TENNIS.playing, on = ten || mode === 'walk' && a && !(HUD && HUD.on) && NEAR.along(a.x, a.z, b.x, b.z).w.some(s => s.see && segHit(a.x, a.z, b.x, b.z, s[0], s[1], s[2], s[3]) !== null); S_.y += ((on ? 1 : 0) - S_.y) * Math.min(1, dt * 9); if (player) S_.x = Math.max(0, camera.position.distanceTo(player.g.position) - ((RANGER && RANGER.on) || (RANGERS && RANGERS.riding) ? 1.9 : 0.8)); if (ten) S_.x = Math.max(1, camera.position.distanceTo(player.g.position) - 0.6); }
   sky.follow(camera);
   const low = HUD.on && camera.position.y < 20; if (shadowAt) sunRig.focus(shadowAt[0], shadowAt[1], shadowAt[2] || TIER.shadowHalf); else if (low) sunRig.focus(HUD.sel ? player.g.position.x : HUD.look.x, HUD.sel ? player.g.position.z : HUD.look.z, TIER.shadowHalf); else if (mode === 'walk') sunRig.focus(me.x, me.z, TIER.shadowHalf); else { const d = camera.position.distanceTo(orbit.target); sunRig.focus(orbit.target.x, orbit.target.z, Math.max(80, Math.min(330, d * 0.85))); }
   // the near plane: close in when you walk, pushed out when you look from above, so far ground doesn't shimmer
@@ -3830,6 +3984,7 @@ const inWaterNow = []; function poolsideStep(dt){ const walking = mode === 'walk
   const f = walking ? [me.x, me.z] : HUD.on ? (HUD.sel ? [player.g.position.x, player.g.position.z - 6] : [HUD.look.x, HUD.look.z]) : [orbit.target.x, orbit.target.z]; if (shadowAt) f.splice(0, 2, shadowAt[0], shadowAt[1]); FLOATS.step(dt, inWaterNow); SHROOM.step(dt, Math.hypot(f[0] - X(367.5), f[1] - Z(209.5)) < 13); water.step(dt, f[0], f[1], true); DECK.step(dt); }
 // one tick of everything. A dive runs in slow motion; the camera and the screen do not.
 let blurK = 0, shookWas = 0; function tick(rdt, draw){ realDt = rdt; if (PAD.on){ const s = mode !== 'walk' ? 0 : Math.max(me.shake || 0, RANGER.on ? RANGER.C.bump : 0); if (s > shookWas + 0.07) PAD.rumble(s * 1.1, 0.3 + s * 0.6, 110 + s * 260); shookWas = s; } PAD.poll(rdt); viewStep(rdt); const D0 = me.dive; timeK += ((D0 && me.cine && D0.t > 0.2 && D0.t < D0.T * 0.96 ? 0.45 : WHEEL.on ? 0.16 : courtOn() ? courtOn().slow : 1) - timeK) * Math.min(1, rdt * 10); const paused = menuBox.classList.contains('on') || helpBox.classList.contains('on') || (MAP.on && !!RANGER.J), dt = paused && mode === 'walk' ? 0 : rdt * timeK; if (dt === 0 && paused) for (const R of [RANGER, RANGERS]) if (R) R.cart.hush(rdt);
+  wayLeft = 1; if (!WAY.ready) WAY.build(4); else { if (!GRASS.ready) GRASS.build(4); wayWork(); } GUESTS = CROWD.G;
   ambience(rdt); GFX.tick(rdt); dayStep(dt); poolsideStep(dt || 1e-4); printsStep(dt); let dof = 0, fd = 5;
   if (mode === 'walk'){ if (dt > 0) walkStep(dt); if (chat.n && !chat.n.a.dog){ dof = 1; fd = camera.position.distanceTo(chat.n.a.g.position); } else if (me.cine){ dof = 0.55; fd = Math.hypot(camera.position.x - me.x, camera.position.z - me.z); } }
   else { camNow += rdt; if (player) player.tick(rdt); crewTick(rdt); splashStep(rdt); if (HUD.on){ const b = HUD.camera(camera, rdt); if (b){ dof = 1; fd = b; } } else orbit.update(); }
@@ -3840,7 +3995,7 @@ if (!/[?&]rush=1/.test(location.search) && renderer.compileAsync){ try { dayStep
 await boot(96, 'Letting everybody in'); clock.getDelta(); { tick(0.016); } renderer.setAnimationLoop(() => { const rdt = Math.min(0.05, clock.getDelta()); GOV.step(performance.now(), document.hidden); tick(rdt); }); boot(100, 'The pool is open'); setTimeout(() => HUD.ready(), 260);
 // Em's, Mel's and Yenny's ponytails get made while nobody's looking, one at a time, so the first game doesn't wait for them
 if (!/[?&]rush=1/.test(location.search)) ['em', 'mel', 'yen'].forEach((id, i) => setTimeout(() => { try { const n = byId[id], a = PLAYER.id === id ? player : n && n.a, c = a && a.cast; if (!c || !c.pony || c.tail || !c.pony('high')) return; c.pony(''); c.tail.G.visible = true; if (renderer.compileAsync) renderer.compileAsync(c.tail.G, camera, scene).catch(() => {}); c.tail.G.visible = false; } catch (e) { console.warn('hair', e); } }, 5000 + i * 2600));
-window.__park3d = {renderer, get GROUND(){ return GROUND; }, surfY, get SEEN(){ return SEEN; }, WAYS2: Object.assign({}, PATHWAY, {signs, ways: WAYS, gap: wayGap}), PKIDS, CROWD, plan, get RANGERS(){ return RANGERS; }, get LOUNGE(){ return LOUNGE; }, get PG(){ return PG; }, get HOCKEY(){ return HOCKEY; }, RINK, get TENNIS(){ return TENNIS; }, get SOCCER(){ return SOCCER; }, get FLAG(){ return FLAG; }, SFIELD, FFIELD, TCOURTS, UMB: UMBRELLAS, inFence: PLAN.inFence, async askTest(n, text){ const off = guarded(text) || !!careLine(n, text); n.lastLearned = off ? [] : learnAbout(n.id, text); return answer(n, text); }, CROWDG: () => CROWD.G.map(g => ['crowd ' + g.kind, g.x, g.y, g.z, g]), get SWIM(){ return SWIM; }, get WATCH(){ return WATCH; }, POOLS_M, RANGER, moveNpc, WHEEL, PADCARD, MAP, SPOTS, travel, RACK, HUGS, ORDERS, hugNow, tell, say, chat, answer, gmaSays, DOCK, measureDock, TUBE, SPRINT, overlay, THREE, PAD, KIT, FS, WALK, GAMES, trunks, solids, walls, byId, setPlayer, startDive, enterWater, gesture, CAST, LOOKS, actorFrom, RB, CARD, SND, GOV, sfx, credit, helpShow, menuShow, crewTick, scene, camera, me, setMode, D, poolC, X, Z, S, SITE, inPool, onDeck, placeName, NPC, STARS, talk, save, keys, MIND, FOUND, openInside, closeInside, openChat, closeChat, ask, pocket, CARDS, memOf, endOfDay, moodOf, region, routeWps, brain, get player(){ return player; }, jump: () => { wantJump = true; }, cam: () => [camYaw, camPitch], setCam: (y, p) => { camYaw = y; camPitch = p; camTouched = camNow; }, setDay: t => { dayT = t; sky.dirty = true; envT = -1; }, step: (dt, n = 1) => { for (let i = 0; i < n; i++) walkStep(dt); }, tick, get post(){ return post; }, HUD, FLY, play, get timeK(){ return timeK; }, pause: () => renderer.setAnimationLoop(null), draw: () => { drawFrame(0.5); }, poolside: (dt, n = 1) => { for (let i = 0; i < n; i++){ GFX.tick(dt); poolsideStep(dt); SPL.step(dt); } }, render: () => { dayStep(0.001); camLod.copy(camera.position); for (let i = 0; i < 20; i++){ NPC.forEach(n => { if (n.id !== 'ari') n.a.tick(0.03); }); if (player) player.tick(0.03); } drawFrame(); }, sky, sunRig, sun, renderer, TIER, GFX, orbit, get mode(){ return mode; }, gesture, GEST, fade: a => fadePlayer(a), lod: () => camLod.copy(camera.position), shadowAt: v => { shadowAt = v; }, bladesAt: v => { bladesAt = v; }, BATCH, water, forest, blades, get post(){ return post; }, walls, solids, trunks, STANDS, GUARDS, CHAINS, guardChange: startChanges, zeroDepth, setPlayer, get who(){ return PLAYER.id; }, byId, bubble, runPlan, get levaN(){ return levaN; }, LUKE, poolDetour, moveNpc, ROOMS3, roomAt, ROOF_GROUPS, JUMPS, startDive, waterAhead, startExit, exitOptions, bigSplash, get DROPS(){ return SPL.D; }, CROWD, SPL, DECK, SHROOM, FLOATS, SPRINGS, LOUNGERS, LADDERS, TOYS, DOGS, hearCue, reward, playerDog, fetchPlay, throwToy, setToy, dogOf, skillOf, ari, playerToy, dogHears};
+window.__park3d = {renderer, bump: {walls, solids, trunks, NEAR, collide, camReach, solidDetour, WAY, GRASS, wayTo}, get GROUND(){ return GROUND; }, surfY, get SEEN(){ return SEEN; }, WAYS2: Object.assign({}, PATHWAY, {signs, ways: WAYS, gap: wayGap}), PKIDS, CROWD, plan, get RANGERS(){ return RANGERS; }, get LOUNGE(){ return LOUNGE; }, get PG(){ return PG; }, get HOCKEY(){ return HOCKEY; }, RINK, get TENNIS(){ return TENNIS; }, get SOCCER(){ return SOCCER; }, get FLAG(){ return FLAG; }, SFIELD, FFIELD, TCOURTS, UMB: UMBRELLAS, inFence: PLAN.inFence, async askTest(n, text){ const off = guarded(text) || !!careLine(n, text); n.lastLearned = off ? [] : learnAbout(n.id, text); return answer(n, text); }, CROWDG: () => CROWD.G.map(g => ['crowd ' + g.kind, g.x, g.y, g.z, g]), get SWIM(){ return SWIM; }, get WATCH(){ return WATCH; }, POOLS_M, RANGER, moveNpc, WHEEL, PADCARD, MAP, SPOTS, travel, RACK, HUGS, ORDERS, hugNow, tell, say, chat, answer, gmaSays, DOCK, measureDock, TUBE, SPRINT, overlay, THREE, PAD, KIT, FS, WALK, GAMES, trunks, solids, walls, byId, setPlayer, startDive, enterWater, gesture, CAST, LOOKS, actorFrom, RB, CARD, SND, GOV, sfx, credit, helpShow, menuShow, crewTick, scene, camera, me, setMode, D, poolC, X, Z, S, SITE, inPool, onDeck, placeName, NPC, STARS, talk, save, keys, MIND, FOUND, openInside, closeInside, openChat, closeChat, ask, pocket, CARDS, memOf, endOfDay, moodOf, region, routeWps, brain, get player(){ return player; }, jump: () => { wantJump = true; }, cam: () => [camYaw, camPitch], setCam: (y, p) => { camYaw = y; camPitch = p; camTouched = camNow; }, setDay: t => { dayT = t; sky.dirty = true; envT = -1; }, step: (dt, n = 1) => { for (let i = 0; i < n; i++) walkStep(dt); }, tick, get post(){ return post; }, HUD, FLY, play, get timeK(){ return timeK; }, pause: () => renderer.setAnimationLoop(null), draw: () => { drawFrame(0.5); }, poolside: (dt, n = 1) => { for (let i = 0; i < n; i++){ GFX.tick(dt); poolsideStep(dt); SPL.step(dt); } }, render: () => { dayStep(0.001); camLod.copy(camera.position); for (let i = 0; i < 20; i++){ NPC.forEach(n => { if (n.id !== 'ari') n.a.tick(0.03); }); if (player) player.tick(0.03); } drawFrame(); }, sky, sunRig, sun, renderer, TIER, GFX, orbit, get mode(){ return mode; }, gesture, GEST, fade: a => fadePlayer(a), lod: () => camLod.copy(camera.position), shadowAt: v => { shadowAt = v; }, bladesAt: v => { bladesAt = v; }, BATCH, water, forest, blades, get post(){ return post; }, walls, solids, trunks, STANDS, GUARDS, CHAINS, guardChange: startChanges, zeroDepth, setPlayer, get who(){ return PLAYER.id; }, byId, bubble, runPlan, get levaN(){ return levaN; }, LUKE, poolDetour, moveNpc, ROOMS3, roomAt, ROOF_GROUPS, JUMPS, startDive, waterAhead, startExit, exitOptions, bigSplash, get DROPS(){ return SPL.D; }, CROWD, SPL, DECK, SHROOM, FLOATS, SPRINGS, LOUNGERS, LADDERS, TOYS, DOGS, hearCue, reward, playerDog, fetchPlay, throwToy, setToy, dogOf, skillOf, ari, playerToy, dogHears};
 </script>
 </body>
 </html>

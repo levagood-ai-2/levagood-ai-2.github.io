@@ -2,7 +2,7 @@
 // Bodies, faces and motion capture come from Microsoft's Rocketbox library (MIT license, see pool/cast/LICENSE.txt), repainted for the park by tools/cast.
 // loadCast() fetches the pack once; person() makes one of them; Poser drives the skeleton from motion capture, from the park's own poses, or a mix.
 import * as THREE from 'three';
-import { suitPatch, suitUniforms, dress, skirt } from './park-suits.js?v=3';
+import { suitPatch, suitUniforms, dress, skirt, SUITFX } from './park-suits.js?v=4';
 import { kitPatch, kitUniforms, dressKit } from './park-kit.js?v=3';
 import {plant} from './park-feet.js?v=1';
 import {createPony} from './park-pony.js?v=1';
@@ -19,10 +19,10 @@ async function unzip(url){
 function texLoader(base, ver, tier, aniso){
   const cache = {}, K = tier.name === 'low' ? 0.25 : tier.name === 'medium' ? 0.5 : 1;
   return (name, srgb, max = 4096) => cache[name] || (cache[name] = new Promise(res => {
-    const im = new Image(); im.crossOrigin = 'anonymous'; im.decoding = 'async';
-    im.onload = () => { let src = im; const want = Math.max(256, Math.min(max, im.naturalWidth * K)); if (im.naturalWidth > want * 1.01){ const c = document.createElement('canvas'); c.width = c.height = want; const g = c.getContext('2d'); g.imageSmoothingQuality = 'high'; g.drawImage(im, 0, 0, want, want); src = c; }
+    const im = new Image(); im.crossOrigin = 'anonymous'; im.decoding = 'async'; let cut = K < 1 && !/_m\.webp$|zones/.test(name) ? (K < 0.5 ? 's/' : 'm/') : '';      // smaller copies are made ahead of time (cast/m, cast/s), so nobody downloads a picture four times the size they'll see
+    im.onload = () => { let src = im; const want = Math.max(256, Math.min(max, cut ? im.naturalWidth : im.naturalWidth * K)); if (im.naturalWidth > want * 1.01){ const c = document.createElement('canvas'); c.width = c.height = want; const g = c.getContext('2d'); g.imageSmoothingQuality = 'high'; g.drawImage(im, 0, 0, want, want); src = c; }
       const t = src === im ? new THREE.Texture(im) : new THREE.CanvasTexture(src); t.flipY = false; t.wrapS = t.wrapT = THREE.RepeatWrapping; t.anisotropy = aniso; if (srgb) t.colorSpace = THREE.SRGBColorSpace; t.needsUpdate = true; res(t); };
-    im.onerror = () => res(null); im.src = base + name + ver; }));
+    im.onerror = () => { if (cut){ cut = ''; im.src = base + name + ver; } else res(null); }; im.src = base + cut + name + ver; }));
 }
 // fine grain for skin and cloth, so neither one goes smooth when you walk up close: pores in one half of the channels, weave in the other
 let DETAIL = null;
@@ -65,6 +65,7 @@ function skinPatch(m, U, kind, suit, UK){
           cm = vec3(0.4, 0.0, 0.0); eyeK = 0.0;
         #else
         cm = texture2D(tMask, vMapUv).rgb; eyeK = smoothstep(0.86, 0.95, cm.r) * (1.0 - cm.g);
+        { float lu = dot(diffuseColor.rgb, vec3(0.2126, 0.7152, 0.0722)); diffuseColor.rgb *= 1.0 - 0.26 * cm.g * smoothstep(0.34, 0.72, lu); }      // light skin in full sun keeps its color
         diffuseColor.rgb *= mix(vec3(1.0), uSkin, cm.g) * mix(vec3(1.0), uCloth, cm.b * (1.0 - cm.g));
         /*SUIT*/
         /*KIT*/
@@ -72,11 +73,13 @@ function skinPatch(m, U, kind, suit, UK){
         #endif`)
       .replace('#include <roughnessmap_fragment>', `float roughnessFactor = roughness * mix(0.96 - cm.r * 0.42, 0.60 - cm.r * 0.24, cm.g); roughnessFactor = mix(roughnessFactor, mix(0.34, 0.20, cm.g), uWet * 0.85); roughnessFactor = mix(roughnessFactor, 0.06, eyeK);`)
       .replace('#include <normal_fragment_maps>', THREE.ShaderChunk.normal_fragment_maps.replace('mapN.xy *= normalScale;', `mapN.xy *= normalScale * (1.0 - eyeK);
-        { vec4 dt = texture2D(tDetail, vNormalMapUv * ${kind === 'head' ? '26.0' : '22.0'}) * 2.0 - 1.0; float near = clamp(1.0 - length(fwidth(vNormalMapUv)) * ${kind === 'head' ? '700.0' : '620.0'}, 0.0, 1.0); mapN.xy += mix(dt.zw * 0.42, dt.xy * 0.24, cm.g) * near * (1.0 - eyeK) * (1.0 - uWet * 0.6); }`))
+        { vec4 dt = texture2D(tDetail, vNormalMapUv * ${kind === 'head' ? '26.0' : '22.0'}) * 2.0 - 1.0; float near = clamp(1.0 - length(fwidth(vNormalMapUv)) * ${kind === 'head' ? '700.0' : '620.0'}, 0.0, 1.0); mapN.xy += mix(dt.zw * 0.42, dt.xy * 0.24, cm.g) * near * (1.0 - eyeK) * (1.0 - uWet * 0.6); }`) + '\n/*FOLD*/')
       .replace('#include <lights_fragment_end>', `#include <lights_fragment_end>
         #if NUM_DIR_LIGHTS > 0
-        { vec3 Ls = directionalLights[ 0 ].direction, Vs = normalize(vViewPosition), Cs = directionalLights[ 0 ].color; float lit = sunAt(), nl = dot(normal, Ls), nv = saturate(dot(normal, Vs));
-          vec3 w = vec3(0.46, 0.17, 0.10); vec3 soft = saturate((nl + w) / (1.0 + w)); soft *= soft; vec3 extra = max(vec3(0.0), soft - vec3(saturate(nl))) * vec3(1.0, 0.62, 0.5);
+        { vec3 Ls = directionalLights[ 0 ].direction, Vs = normalize(vViewPosition), Cs = directionalLights[ 0 ].color; float lit = sunAt(), nl = dot(normal, Ls), nv = saturate(dot(normal, Vs)), way = smoothstep(-0.16, 0.10, dot(nonPerturbedNormal, Ls));
+          reflectedLight.directDiffuse *= mix(1.0, way, cm.g); reflectedLight.directSpecular *= mix(1.0, way, cm.g);      // a side that's turned away from the sun doesn't catch it in its little bumps, like the inside of an ear
+          reflectedLight.directSpecular = mix(reflectedLight.directSpecular, min(reflectedLight.directSpecular, vec3(mix(0.13, 1.4, uWet))), cm.g); reflectedLight.indirectSpecular = mix(reflectedLight.indirectSpecular, min(reflectedLight.indirectSpecular, vec3(mix(0.06, 1.4, uWet))), cm.g);      // no white-hot spots inside an ear or beside a nose
+          vec3 w = vec3(0.34, 0.16, 0.11); vec3 soft = saturate((nl + w) / (1.0 + w)); soft *= soft; vec3 extra = max(vec3(0.0), soft - vec3(saturate(nl))) * vec3(1.0, 0.68, 0.56);
           reflectedLight.directDiffuse += extra * Cs * lit * diffuseColor.rgb * RECIPROCAL_PI * cm.g * 1.15;
           float back = pow(saturate(dot(Vs, -Ls)), 3.0) * pow(1.0 - nv, 2.2);                      // the sun behind an ear, a cheek, an arm: a rim of light
           reflectedLight.directDiffuse += Cs * lit * back * mix(vec3(0.10), vec3(0.55, 0.20, 0.10), cm.g) * (0.35 + diffuseColor.rgb) * 0.55 * (1.0 - eyeK);
@@ -85,6 +88,17 @@ function skinPatch(m, U, kind, suit, UK){
       .replace('#include <opaque_fragment>', THIN); if (suit) suitPatch(sh, suit, U, kind); if (UK) kitPatch(sh, UK); };
   m.customProgramCacheKey = () => 'castskin' + kind + (suit || '') + (UK ? 'k' : ''); return m;
 }
+// Light doesn't stop dead on hair. Its own shadow on itself is soft and wide, and the last few inches of it don't count
+const HAIR_SUN = `
+  float hLit = 1.0;
+  float hairSun(){
+    #if defined( USE_SHADOWMAP ) && ( NUM_DIR_LIGHT_SHADOWS > 1 )
+      vec3 c = vDirectionalShadowCoord[ 0 ].xyz / vDirectionalShadowCoord[ 0 ].w; vec2 e = abs(c.xy - 0.5); if (max(e.x, e.y) > 0.47 || c.z >= 1.0) return sunShadow();
+      float a = ignPark(gl_FragCoord.xy) * 6.2831853, ca = cos(a), sa = sin(a); DirectionalLightShadow A = directionalLightShadows[ 0 ]; return sunMap(directionalShadowMap[ 0 ], A.shadowMapSize, c, uSssBias * 0.55, 0.0, 0.0, 0.045 * A.shadowRadius, mat2(ca, sa, -sa, ca), false);
+    #else
+      return sunAt();
+    #endif
+  }`;
 function hairPatch(m, U){
   OWN.add(m);
   m.onBeforeCompile = sh => { Object.assign(sh.uniforms, U);
@@ -95,8 +109,8 @@ function hairPatch(m, U){
           transformed = uCap.xyz + mix(q, vec3(q.x * k, q.y > 0.072 ? 0.072 + (q.y - 0.072) * k : q.y, uCapS.w + (q.z - uCapS.w) * k), up); }
         #endif`);
     sh.fragmentShader = sh.fragmentShader.replace('#include <common>', '#include <common>\nuniform float uWet; uniform float uSssBias; uniform float uFade; uniform vec3 uHair; uniform float uIn;')
-      .replace('#include <shadowmap_pars_fragment>', '#include <shadowmap_pars_fragment>\nvec4 hairSC(vec4 c){ c.z -= uSssBias * 1.5 * c.w; return c; }\n' + SUN_AT)
-      .replace('#include <lights_fragment_begin>', THREE.ShaderChunk.lights_fragment_begin.replace(/vDirectionalShadowCoord\[ i \]/g, 'hairSC( vDirectionalShadowCoord[ i ] )'))
+      .replace('#include <shadowmap_pars_fragment>', '#include <shadowmap_pars_fragment>\n' + SUN_AT + HAIR_SUN)
+      .replace('#include <lights_fragment_begin>', '{ hLit = hairSun(); }\n' + THREE.ShaderChunk.lights_fragment_begin.replace('sunShadow()', 'mix(0.08, 1.0, hLit)'))
       .replace('#include <map_fragment>', '#include <map_fragment>\ndiffuseColor.rgb *= uHair * mix(1.0, 0.55, uWet) * (gl_FrontFacing ? 1.0 : uIn);')
       .replace('#include <alphatest_fragment>', '#ifdef USE_ALPHATEST\n diffuseColor.a = smoothstep(alphaTest, alphaTest + max(fwidth(diffuseColor.a), 0.02) * 1.6, diffuseColor.a); if (diffuseColor.a <= 0.02) discard;\n#endif')
       .replace('#include <lights_fragment_end>', `#include <lights_fragment_end>
@@ -108,10 +122,17 @@ function hairPatch(m, U){
             vec2 ux = vec2(0.0, 1.0), uy = vec2(1.0, 0.0);
           #endif
           vec3 T = normalize(py * ux.x - px * uy.x + vec3(1e-6)); T = normalize(T - normal * dot(T, normal));
-          vec3 Ls = directionalLights[ 0 ].direction, Vs = normalize(vViewPosition), Hs = normalize(Ls + Vs); float lit = sunAt(), wl = saturate(dot(normal, Ls) * 0.6 + 0.4), g = dot(diffuseColor.rgb, vec3(0.33)) * 6.0;
-          float t1 = dot(normalize(T + normal * (0.12 + (g - 0.5) * 0.10)), Hs), t2 = dot(normalize(T - normal * (0.10 - (g - 0.5) * 0.12)), Hs), s1 = pow(max(0.0, 1.0 - t1 * t1), mix(46.0, 90.0, uWet)), s2 = pow(max(0.0, 1.0 - t2 * t2), 14.0);
-          reflectedLight.directSpecular *= 0.38; reflectedLight.indirectSpecular *= 0.6;       // hair shines in bands, not all over
-          reflectedLight.directSpecular += directionalLights[ 0 ].color * lit * wl * (s1 * vec3(0.050, 0.047, 0.043) * (1.0 + uWet * 1.6) + s2 * diffuseColor.rgb * 0.34);
+          // which way the strands run: down, where the hair hangs, so the shine is one smooth band and not a patchwork of triangles. On top of the head, the way the picture runs
+          vec3 upV = (viewMatrix * vec4(0.0, 1.0, 0.0, 0.0)).xyz, dn = upV - normal * dot(upV, normal); float dl = length(dn); T *= dot(T, upV) < 0.0 ? -1.0 : 1.0; T = normalize(mix(T, dn / max(dl, 0.001), 0.85 * smoothstep(0.12, 0.50, dl)));
+          vec3 Ls = directionalLights[ 0 ].direction, Vs = normalize(vViewPosition), Hs = normalize(Ls + Vs); float lit = hLit, wl = saturate(dot(normal, Ls) * 0.6 + 0.4);
+          #ifdef USE_MAP
+            float su = vMapUv.x * 210.0, sw = saturate(1.6 - fwidth(su) * 1.4), g = mix(0.5, fract(sin(floor(su) * 12.9898) * 43758.5453), sw);      // every strand catches the sun at a slightly different place
+          #else
+            float g = 0.5;
+          #endif
+          float t1 = dot(normalize(T + normal * (0.10 + (g - 0.5) * 0.16)), Hs), t2 = dot(normalize(T - normal * (0.12 - (g - 0.5) * 0.16)), Hs), s1 = pow(max(0.0, 1.0 - t1 * t1), mix(110.0, 190.0, uWet)), s2 = pow(max(0.0, 1.0 - t2 * t2), 24.0);
+          reflectedLight.directSpecular *= 0.07; reflectedLight.indirectSpecular *= 0.5;       // hair shines in bands, not all over
+          reflectedLight.directSpecular += directionalLights[ 0 ].color * lit * wl * (s1 * vec3(0.034, 0.032, 0.029) * (0.45 + 1.1 * g) * (1.0 + uWet * 1.6) + s2 * diffuseColor.rgb * (0.16 + 0.24 * g));
           reflectedLight.directDiffuse += directionalLights[ 0 ].color * lit * diffuseColor.rgb * pow(saturate(dot(Vs, -Ls)), 4.0) * 0.30; }
         #endif`)
       .replace('#include <opaque_fragment>', THIN); };
@@ -129,7 +150,7 @@ function yoke(at, E){ const n = at.position.count, m = YOKE.at.length, N = m + Y
 /** The pack. tier: {name}. Returns {person, clips, ...}. */
 export async function loadCast(base = 'pool/cast/', {tier = {name: 'high'}, ver = '', aniso = 4} = {}){
   const man = await (await fetch(base + 'cast.json' + (ver && ver + 'b'))).json(), packs = {}, [main, clipBuf] = await Promise.all([unzip(base + 'cast-main.bin.gz' + ver), unzip(base + 'clips.bin.gz' + ver)]); packs.main = main;
-  const tex = texLoader(base, ver, tier, aniso), geos = {}, NB = man.clipBones.length, CI = {}; man.clipBones.forEach((b, i) => { CI[b] = i; });
+  SUITFX.folds = tier.name !== 'low'; const tex = texLoader(base, ver, tier, aniso), geos = {}, NB = man.clipBones.length, CI = {}; man.clipBones.forEach((b, i) => { CI[b] = i; });
   const nBody = man.clipBones.findIndex(b => b[0] === 'f' && b[1] >= '0' && b[1] <= '9'), clips = {};
   for (const k in man.clips){ const c = man.clips[k], nf = c.f, fb = NB - nBody, a = new Int16Array(clipBuf, c.o, nf * nBody * 4 + (c.ff ? 1 : nf) * fb * 4 + nf * 3); clips[k] = {name: k, n: nf, dur: c.dur, sp: c.sp, hip: c.hip, feet: c.feet, body: a.subarray(0, nf * nBody * 4), fing: a.subarray(nf * nBody * 4, nf * nBody * 4 + (c.ff ? 1 : nf) * fb * 4), still: !!c.ff, pos: a.subarray(a.length - nf * 3)}; }
   const arr = (pk, T, d) => new TYPES[T](packs[pk], d[0], d[1]);
@@ -207,6 +228,7 @@ const mul = (o, oi, a, ai, b, bi) => { const ax = a[ai], ay = a[ai + 1], az = a[
 const cmul = (o, oi, a, ai, b, bi) => { const ax = -a[ai], ay = -a[ai + 1], az = -a[ai + 2], aw = a[ai + 3], bx = b[bi], by = b[bi + 1], bz = b[bi + 2], bw = b[bi + 3]; o[oi] = ax * bw + aw * bx + ay * bz - az * by; o[oi + 1] = ay * bw + aw * by + az * bx - ax * bz; o[oi + 2] = az * bw + aw * bz + ax * by - ay * bx; o[oi + 3] = aw * bw - ax * bx - ay * by - az * bz; };   // conj(a) * b
 const eul = (o, oi, x, y, z) => { const c1 = Math.cos(x / 2), c2 = Math.cos(y / 2), c3 = Math.cos(z / 2), s1 = Math.sin(x / 2), s2 = Math.sin(y / 2), s3 = Math.sin(z / 2); o[oi] = s1 * c2 * c3 + c1 * s2 * s3; o[oi + 1] = c1 * s2 * c3 - s1 * c2 * s3; o[oi + 2] = c1 * c2 * s3 + s1 * s2 * c3; o[oi + 3] = c1 * c2 * c3 - s1 * s2 * s3; };   // XYZ, the order the park's poses use
 const mix4 = (o, oi, a, ai, b, bi, t) => { const d = a[ai] * b[bi] + a[ai + 1] * b[bi + 1] + a[ai + 2] * b[bi + 2] + a[ai + 3] * b[bi + 3], s = d < 0 ? -t : t, r = 1 - t; let x = a[ai] * r + b[bi] * s, y = a[ai + 1] * r + b[bi + 1] * s, z = a[ai + 2] * r + b[bi + 2] * s, w = a[ai + 3] * r + b[bi + 3] * s; const l = 1 / (Math.sqrt(x * x + y * y + z * z + w * w) || 1); o[oi] = x * l; o[oi + 1] = y * l; o[oi + 2] = z * l; o[oi + 3] = w * l; };
+const CURL0 = [0.3, 0.45, 0.6], CURL1 = [1.2, 1.4, 0.9], BACKB = ['spine', 'spine1', 'spine2'], NECKB = ['neck', 'head'], SIDEB = ['L', 'R'].map((s, i) => { const q = {s, sg: i ? -1 : 1}; for (const k of ['arm', 'fore', 'hand', 'clav', 'thigh', 'calf', 'foot', 'toe', 'leg', 'shin', 'grip']) q[k] = k + s; return q; }), ZERO3 = [0, 0, 0];
 const TMP = new Float32Array(16 * 4), ang = (a, b) => { let d = (b - a) % 6.283185307; if (d > Math.PI) d -= 6.283185307; if (d < -Math.PI) d += 6.283185307; return d; };
 const CLIPSETS = {
   f: {idle: ['f_idle1', 'f_idle2', 'f_idle3', 'f_wait'], talk: ['f_talk1', 'f_talk2', 'f_talk3'], listen: ['f_listen'], walk: 'f_walk', jog: 'f_jog', run: 'f_run', sprint: 'f_sprint', sit: ['f_sit1', 'f_sit2'], cheer: ['f_cheer', 'f_clap'], sing: ['f_dance'], pet: ['f_crouch'], wave: 'f_wave', laugh: 'f_laugh', shrug: 'f_shrug', stretch: 'f_stretch', hair: 'f_hair', scratch: 'm_scratch', look: 'f_look', drink: 'f_drink', dance: ['f_dance', 'f_silly'], hip0: 0.923},
@@ -268,28 +290,28 @@ export class Poser {
     const o = this.out; for (let i = 0; i < nb; i++){ const w = Math.max(this.wp, this.armB[i] ? (pet ? 0.75 : r.holding && r.holdSide && this.armS[i] !== r.holdSide ? 0 : this.gw) : 0); if (w <= 0) for (let j = i * 4, e = j + 4; j < e; j++) o[j] = q[j]; else if (w >= 1) for (let j = i * 4, e = j + 4; j < e; j++) o[j] = this.qp[j]; else mix4(o, i * 4, q, i * 4, this.qp, i * 4, w); }
     const wp = this.wp, hy = pa[1] * (1 - wp) + (this.p.hip + (s.hipY || 0)) * wp, hx = pa[0] * (1 - wp) - (s.hipX || 0) * wp, hz = pa[2] * (1 - wp);
     // ---- the lean into a turn or a start, and the head: it looks where the eyes went
-    const la = Math.min(1, dt * 7), L = this.look, H = s.head || [0, 0, 0], hk = cap ? (st === 'talk' || st === 'cheer' || st === 'sing' ? 0.45 : GAIT[st] ? 0.0 : 0.8) : 0, yw = (r.face && r.face.headYaw) || 0, pt = (r.face && r.face.headPitch) || 0;
+    const la = Math.min(1, dt * 7), L = this.look, H = s.head || ZERO3, hk = cap ? (st === 'talk' || st === 'cheer' || st === 'sing' ? 0.45 : GAIT[st] ? 0.0 : 0.8) : 0, yw = (r.face && r.face.headYaw) || 0, pt = (r.face && r.face.headPitch) || 0;
     L[0] += ((cap ? Math.max(-1.0, Math.min(1.0, (yw - (H[1] + yw) * hk * (gArms || hk ? 1 : 0)) * 1)) : 0) - L[0]) * la; L[1] += ((cap ? pt + (H[0] - pt) * hk * 0.8 : 0) - L[1]) * la;
     { const T = TMP, bank = cap ? (r.bank || 0) : 0, ln = cap ? (r.lean || 0) + (this.gaitNow === 'sprint' && GAIT[st] ? 0.05 : 0) : 0; this.lean[0] += (ln - this.lean[0]) * la; this.lean[1] += (bank - this.lean[1]) * la;
       if (Math.abs(this.lean[0]) + Math.abs(this.lean[1]) > 0.002){ eul(T, 0, this.lean[0] * 0.6, 0, this.lean[1] * 0.75); mul(T, 4, T, 0, o, I.pelvis * 4); for (let i = 0; i < 4; i++) o[I.pelvis * 4 + i] = T[4 + i]; }
-      if (Math.abs(L[0]) + Math.abs(L[1]) > 0.004){ const G = this.G; let a = I.pelvis * 4; for (let i = 0; i < 4; i++) G[i] = o[a + i]; for (const b of ['spine', 'spine1', 'spine2']){ mul(T, 0, G, 0, o, I[b] * 4); for (let i = 0; i < 4; i++) G[i] = T[i]; }
-        for (const [b, w] of [['neck', 0.4], ['head', 0.6]]){ const j = I[b] * 4; eul(T, 8, L[1] * w, L[0] * w, 0); mul(T, 0, G, 0, o, j); mul(T, 4, T, 8, T, 0); cmul(o, j, G, 0, T, 4); for (let i = 0; i < 4; i++) G[i] = T[4 + i]; } } }
+      if (Math.abs(L[0]) + Math.abs(L[1]) > 0.004){ const G = this.G; let a = I.pelvis * 4; for (let i = 0; i < 4; i++) G[i] = o[a + i]; for (let n = 0; n < 3; n++){ mul(T, 0, G, 0, o, I[BACKB[n]] * 4); for (let i = 0; i < 4; i++) G[i] = T[i]; }
+        for (let n = 0; n < 2; n++){ const j = I[NECKB[n]] * 4, w = n ? 0.6 : 0.4; eul(T, 8, L[1] * w, L[0] * w, 0); mul(T, 0, G, 0, o, j); mul(T, 4, T, 8, T, 0); cmul(o, j, G, 0, T, 4); for (let i = 0; i < 4; i++) G[i] = T[4 + i]; } } }
     // ---- the feet stay where they're put down (park-feet.js)
-    let fx = hx, fy = hy, fz = hz; if (r.stand && !r.play && !(r.playT > 0.12) && !far && !seated && st !== 'sit' && st !== 'pet' && Math.abs(r.g.rotation.x) + Math.abs(r.g.rotation.z) < 0.02){ const h = this.h3 || (this.h3 = [0, 0, 0]), g3 = r.g.position, at = this.at3 || (this.at3 = {}); h[0] = hx; h[1] = hy; h[2] = hz; at.x = g3.x; at.y = g3.y; at.z = g3.z; at.yaw = r.g.rotation.y; at.k = r.g.scale.x; at.up = this.p.root.position.y; at.fresh = false; plant(this, at, o, h, dt, 1 - wp, !!GAIT[st] && (r.vel || 0) > 0.12, wp >= 0.97 || !this.cur.c); fx = h[0]; fy = h[1]; fz = h[2]; } else if (this.fs) this.fs = null;
+    let fx = hx, fy = hy, fz = hz; if (r.stand && !r.play && !(r.playT > 0.12) && !far && !seated && st !== 'sit' && st !== 'pet' && st !== 'edge' && Math.abs(r.g.rotation.x) + Math.abs(r.g.rotation.z) < 0.02){ const h = this.h3 || (this.h3 = [0, 0, 0]), g3 = r.g.position, at = this.at3 || (this.at3 = {}); h[0] = hx; h[1] = hy; h[2] = hz; at.x = g3.x; at.y = g3.y; at.z = g3.z; at.yaw = r.g.rotation.y; at.k = r.g.scale.x; at.up = this.p.root.position.y; at.fresh = false; plant(this, at, o, h, dt, 1 - wp, !!GAIT[st] && (r.vel || 0) > 0.12, wp >= 0.97 || !this.cur.c); fx = h[0]; fy = h[1]; fz = h[2]; } else if (this.fs) this.fs = null;
     // ---- onto the bones
     const Bn = this.p.bones, mp = this.map; for (let i = 0; i < nb; i++){ const b = Bn[mp[i]].quaternion, j = i * 4; b._x = o[j]; b._y = o[j + 1]; b._z = o[j + 2]; b._w = o[j + 3]; }
     Bn[mp[I.pelvis]].position.set(fx, fy, fz); this.hipY = fy;
   }
   park(r, s){
-    const T = TMP, N = this.N, I = this.C.CI, q = this.qp, Z = [0, 0, 0], e = (o, a, f = 1) => eul(T, o, a[0] * f, -a[1] * f, -a[2] * f), loc = (b, W, Gp) => { const j = I[b] * 4; mul(T, 56, T, W, N, j); if (Gp < 0) for (let i = 0; i < 4; i++) q[j + i] = T[56 + i]; else cmul(q, j, T, Gp, T, 56); };
+    const T = TMP, N = this.N, I = this.C.CI, q = this.qp, Z = ZERO3, e = (o, a, f = 1) => eul(T, o, a[0] * f, -a[1] * f, -a[2] * f), loc = (b, W, Gp) => { const j = I[b] * 4; mul(T, 56, T, W, N, j); if (Gp < 0) for (let i = 0; i < 4; i++) q[j + i] = T[56 + i]; else cmul(q, j, T, Gp, T, 56); };
     // offsets into T: 0 pelvis, 4 spine, 8 spine1, 12 spine2, 16 neck, 20 head as turns from neutral; 24.. the same as finished bones for the parents
     e(0, s.hips || Z); e(60, s.torso || Z, 0.5); mul(T, 4, T, 0, T, 60); mul(T, 8, T, 4, T, 60); e(60, s.chest || Z); mul(T, 12, T, 8, T, 60); e(60, s.head || Z, 0.4); mul(T, 16, T, 12, T, 60); e(60, s.head || Z, 0.6); mul(T, 20, T, 16, T, 60);
     const fin = (o, b, W) => mul(T, o, T, W, N, I[b] * 4); loc('pelvis', 0, -1); fin(24, 'pelvis', 0); loc('spine', 4, 24); fin(28, 'spine', 4); loc('spine1', 8, 28); fin(32, 'spine1', 8); loc('spine2', 12, 32); fin(36, 'spine2', 12); loc('neck', 16, 36); fin(40, 'neck', 16); loc('head', 20, 40);
-    for (const sd of ['L', 'R']){ const a = s['arm' + sd] || Z, f = s['fore' + sd] || Z, h = s['hand' + sd] || Z, lift = Math.min(0.5, Math.max(0, Math.abs(a[2]) - 0.9) * 0.3 + Math.max(0, -a[0] - 1.4) * 0.22), sg = sd === 'L' ? 1 : -1;
-      const cp = this.par[I['clav' + sd]] === I.neck ? 40 : 36; eul(T, 60, 0, 0, sg * lift); mul(T, 44, T, 12, T, 60); loc('clav' + sd, 44, cp); fin(48, 'clav' + sd, 44);
-      e(60, a); mul(T, 44, T, 12, T, 60); loc('arm' + sd, 44, 48); fin(48, 'arm' + sd, 44); e(60, f); mul(T, 52, T, 44, T, 60); loc('fore' + sd, 52, 48); fin(48, 'fore' + sd, 52); eul(T, 60, h[0] * 0.6, 0, 0); mul(T, 44, T, 52, T, 60); loc('hand' + sd, 44, 48);
-      const tp = this.par[I['thigh' + sd]] === I.pelvis ? 24 : 28; e(60, s['leg' + sd] || Z); mul(T, 44, T, 0, T, 60); loc('thigh' + sd, 44, tp); fin(48, 'thigh' + sd, 44); e(60, s['shin' + sd] || Z); mul(T, 52, T, 44, T, 60); loc('calf' + sd, 52, 48); fin(48, 'calf' + sd, 52); e(60, s['foot' + sd] || Z); mul(T, 44, T, 52, T, 60); loc('foot' + sd, 44, 48); fin(48, 'foot' + sd, 44); eul(T, 60, s['toe' + sd] || 0, 0, 0); mul(T, 52, T, 44, T, 60); loc('toe' + sd, 52, 48); }
-    const wt = r.state === 'swim' || r.state === 'tread' || r.state === 'float' || r.state === 'pencil'; for (const f of this.fing){ const g = s['grip' + f.s] !== undefined ? s['grip' + f.s] : wt ? 0.06 : 0.3, a = f.f === 0 ? g * [0.3, 0.45, 0.6][f.k] : g * [1.2, 1.4, 0.9][f.k] * (1 + f.f * 0.06); Q1.setFromAxisAngle(f.ax, a).multiply(f.loc); const j = f.i * 4; q[j] = Q1._x; q[j + 1] = Q1._y; q[j + 2] = Q1._z; q[j + 3] = Q1._w; }
+    for (let n = 0; n < 2; n++){ const D = SIDEB[n]; const a = s[D.arm] || Z, f = s[D.fore] || Z, h = s[D.hand] || Z, lift = Math.min(0.5, Math.max(0, Math.abs(a[2]) - 0.9) * 0.3 + Math.max(0, -a[0] - 1.4) * 0.22), sg = D.sg;
+      const cp = this.par[I[D.clav]] === I.neck ? 40 : 36; eul(T, 60, 0, 0, sg * lift); mul(T, 44, T, 12, T, 60); loc(D.clav, 44, cp); fin(48, D.clav, 44);
+      e(60, a); mul(T, 44, T, 12, T, 60); loc(D.arm, 44, 48); fin(48, D.arm, 44); e(60, f); mul(T, 52, T, 44, T, 60); loc(D.fore, 52, 48); fin(48, D.fore, 52); eul(T, 60, h[0] * 0.6, 0, 0); mul(T, 44, T, 52, T, 60); loc(D.hand, 44, 48);
+      const tp = this.par[I[D.thigh]] === I.pelvis ? 24 : 28; e(60, s[D.leg] || Z); mul(T, 44, T, 0, T, 60); loc(D.thigh, 44, tp); fin(48, D.thigh, 44); e(60, s[D.shin] || Z); mul(T, 52, T, 44, T, 60); loc(D.calf, 52, 48); fin(48, D.calf, 52); e(60, s[D.foot] || Z); mul(T, 44, T, 52, T, 60); loc(D.foot, 44, 48); fin(48, D.foot, 44); eul(T, 60, s[D.toe] || 0, 0, 0); mul(T, 52, T, 44, T, 60); loc(D.toe, 52, 48); }
+    const wt = r.state === 'swim' || r.state === 'tread' || r.state === 'float' || r.state === 'pencil'; for (const f of this.fing){ const g3 = f.s === 'L' ? s.gripL : s.gripR, g = g3 !== undefined ? g3 : wt ? 0.06 : 0.3, a = f.f === 0 ? g * CURL0[f.k] : g * CURL1[f.k] * (1 + f.f * 0.06); Q1.setFromAxisAngle(f.ax, a).multiply(f.loc); const j = f.i * 4; q[j] = Q1._x; q[j + 1] = Q1._y; q[j + 2] = Q1._z; q[j + 3] = Q1._w; }
   }
   // hair that hangs and swings: each lock is two beads on a string that would rather be where the hairdresser left them
   hair(r, dt, wet){

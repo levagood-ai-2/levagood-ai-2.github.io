@@ -1,7 +1,7 @@
 // leva's head: a brushed steel helmet with real panel lines, a wraparound glass visor with a face made of light behind it, a speaker on each side, a corrugated neck, the pink antenna.
 // It hangs on the head bone of his body from the cast (see park-cast.js). The face is drawn by a small shader: two eyes that blink, squint, look around and smile.
 import * as THREE from 'three';
-import {fuse} from './park-gfx.js?v=6';
+import {fuse} from './park-gfx.js?v=7';
 const V3 = THREE.Vector3;
 // the shape of the helmet: a sphere pushed into a head. phi goes around from the front, th comes down from the top
 const HX = 0.108, HY = 0.128, HZ = 0.122;

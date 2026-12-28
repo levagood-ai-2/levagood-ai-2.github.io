@@ -1,7 +1,7 @@
 // The water. Four things make it look like water: the ripples (a patch of real wave math, repeated), the light those ripples bend onto the floor (worked out from the same ripples, so they agree),
 // the rings and wakes people make (a small simulation that follows you around), and what light does going down and coming back up (it bends, and it loses its red first).
 import * as THREE from 'three';
-import {drawPass, fsMat, SKY_GLSL} from './park-look.js?v=3';
+import {drawPass, fsMat, SKY_GLSL} from './park-look.js?v=4';
 const V2 = THREE.Vector2, V3 = THREE.Vector3, V4 = THREE.Vector4, M4 = THREE.Matrix4;
 export const TILE = 5.12, WATER_Y = 0.02;
 const NW = 26;
