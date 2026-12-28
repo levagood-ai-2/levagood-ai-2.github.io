@@ -1,6 +1,7 @@
 /* The bottom of every page is the deep end: half in the water, half out of it. The picture and the film both came out of the game. */
 footer.deep{--fd:"Barlow Condensed","Arial Narrow","Roboto Condensed",system-ui,sans-serif;--fb:"Nunito","Inter Tight",system-ui,-apple-system,sans-serif;position:relative;isolation:isolate;overflow:hidden;margin:0;padding:0;border:0;background:#05263c;color:#fff;text-align:left;font:600 17px/1.5 var(--fb);letter-spacing:0;-webkit-font-smoothing:antialiased}
 footer.deep *,footer.deep ::before,footer.deep ::after{box-sizing:border-box}
+footer.deep p{text-wrap:pretty}
 .deep-pic{position:relative;z-index:-1;height:clamp(430px,51vw,940px);-webkit-mask:linear-gradient(#000 74%,transparent);mask:linear-gradient(#000 74%,transparent)}
 .deep-pic img,.deep-pic video{position:absolute;inset:0;width:100%;height:100%;max-width:none;object-fit:cover;object-position:50% 0;border-radius:0}
 .deep-pic video{opacity:0;transition:opacity .5s}.deep-pic video.up{opacity:1}

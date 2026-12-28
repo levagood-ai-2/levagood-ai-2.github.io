@@ -1,0 +1,35 @@
+/* The menu at the top of every page, and it's the same one on all of them. The HTML for it is the same on every page too, so if you change it on one, change it on all of them.
+   On a computer the pages are across the bar and the rest are under More. On a phone they're all under Menu. */
+:root{--bar:calc(62px + env(safe-area-inset-top,0px))}
+.site-nav{--sd:"Barlow Condensed","Arial Narrow","Roboto Condensed",system-ui,sans-serif;--sp:clamp(20px,4.6vw,76px);position:fixed;inset:0 0 auto;z-index:34;height:var(--bar);margin:0;padding:0;border:0;background:#071a26;color:#fff;font:700 21px/1 var(--sd);letter-spacing:.01em;text-align:left;text-transform:none;-webkit-font-smoothing:antialiased;-webkit-tap-highlight-color:transparent}
+.site-nav *,.site-nav ::before,.site-nav ::after{box-sizing:border-box}
+.site-nav a,.site-nav summary{margin:0;border:0;color:#fff;font:inherit;letter-spacing:inherit;text-decoration:none;white-space:nowrap}
+.sn-in{display:flex;align-items:center;gap:clamp(18px,2vw,32px);height:100%;max-width:1500px;margin:0 auto;padding:env(safe-area-inset-top,0px) var(--sp) 0}
+.site-nav .sn-logo{display:inline-flex;align-items:baseline;gap:.14em;margin-right:auto;padding:9px 0;font:900 27px/1 "Inter Tight",system-ui,-apple-system,sans-serif;letter-spacing:-.04em}.sn-logo svg{display:block;width:auto;height:.78em}
+.sn-links{display:flex;align-items:center;gap:clamp(18px,2vw,32px)}
+.site-nav .sn-links a,.site-nav .sn-sign{padding:10px 0;color:#d9e6ee}
+.site-nav .sn-links a:hover,.site-nav .sn-sign:hover,.site-nav .sn-more summary:hover{color:#fff}
+.site-nav .sn-links a[aria-current],.site-nav .sn-sign[aria-current],.site-nav .sn-more[data-here] summary{color:#fff;box-shadow:0 3px 0 #ff2e88}
+.site-nav .sn-play{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:0 20px;border-radius:12px;background:#ff2e88;font-weight:800;transition:background .16s}.site-nav .sn-play:hover{background:#e0146c}
+.sn-more{position:relative}.site-nav .sn-more summary{display:flex;align-items:center;gap:8px;padding:10px 0;color:#d9e6ee;cursor:pointer;list-style:none;user-select:none;-webkit-user-select:none}.sn-more summary::-webkit-details-marker{display:none}
+.sn-w::after{content:"";display:inline-block;width:8px;height:8px;margin:0 2px 0 9px;border:solid currentColor;border-width:0 2.5px 2.5px 0;translate:0 -4px;rotate:45deg}.sn-more[open] .sn-w::after{translate:0 1px;rotate:225deg}
+.sn-m,.sn-all,.site-nav .sn-acct{display:none}
+.sn-sheet{position:absolute;right:-18px;top:calc(100% + 13px);min-width:216px;padding:9px;border-radius:14px;background:#0d2b3e;box-shadow:0 18px 44px rgba(2,12,20,.46),inset 0 0 0 1px rgba(255,255,255,.10)}
+.sn-sheet::before{content:"";position:absolute;left:0;right:0;top:-15px;height:15px}      /* so the mouse can get from the word to the list */
+.sn-rest{display:grid}.site-nav .sn-rest a{padding:12px 14px;border-radius:9px}.site-nav .sn-rest a:hover{background:rgba(255,255,255,.10)}.site-nav .sn-rest a[aria-current]{color:#ff9cc6}.site-nav a[hidden]{display:none}
+.site-nav a:focus-visible,.site-nav summary:focus-visible{outline:3px solid #22d3ee;outline-offset:3px;border-radius:6px}
+@media (max-width:1079px){
+  .sn-links,.site-nav .sn-sign,.sn-w{display:none}.sn-in{gap:10px}.sn-more{position:static;order:3}
+  .site-nav .sn-more summary{gap:10px;min-height:44px;padding:0 15px;border-radius:12px;background:#17384c;color:#fff}.site-nav .sn-more[data-here] summary{box-shadow:none}
+  .sn-m{display:inline}.sn-more summary::before{content:"";flex:none;width:18px;height:14px;background:linear-gradient(currentColor 0 0) 0 0/100% 2.5px no-repeat,linear-gradient(currentColor 0 0) 0 50%/100% 2.5px no-repeat,linear-gradient(currentColor 0 0) 0 100%/100% 2.5px no-repeat}
+  .sn-more[open] summary::before{background:linear-gradient(45deg,transparent calc(50% - 1.4px),currentColor 0 calc(50% + 1.4px),transparent 0),linear-gradient(-45deg,transparent calc(50% - 1.4px),currentColor 0 calc(50% + 1.4px),transparent 0)}
+  .sn-sheet{position:fixed;inset:var(--bar) 0 auto;min-width:0;max-height:calc(100vh - var(--bar));max-height:calc(100dvh - var(--bar));overflow:auto;overscroll-behavior:contain;padding:14px var(--sp) calc(24px + env(safe-area-inset-bottom,0px));border-radius:0 0 18px 18px;background:#071a26;box-shadow:0 34px 60px rgba(2,12,20,.5),inset 0 1px 0 rgba(255,255,255,.13)}.sn-sheet::before{display:none}
+  .sn-all,.sn-rest{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 20px}.site-nav .sn-acct{display:block}
+  .site-nav .sn-all a{padding:13px 0;font-size:31px;font-weight:800}.site-nav .sn-all a[aria-current]{color:#ff9cc6}
+  .sn-rest{margin-top:12px;padding-top:12px;border-top:1px solid rgba(255,255,255,.16)}.site-nav .sn-rest a{padding:12px 0;border-radius:0;color:#c4dcea;font-size:22px}.site-nav .sn-rest a:hover{background:none;color:#fff}
+}
+@media (min-width:680px) and (max-width:1079px){.sn-all,.sn-rest{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media (max-width:359px){.site-nav{--sp:16px}.sn-in{gap:8px}.site-nav .sn-play{padding:0 15px}.site-nav .sn-more summary{padding:0 13px}.sn-m{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}}
+@media (max-height:430px) and (max-width:1079px){.sn-all,.sn-rest{grid-template-columns:repeat(4,minmax(0,1fr))}.site-nav .sn-all a{padding:9px 0;font-size:26px}.site-nav .sn-rest a{padding:9px 0;font-size:20px}}
+@media (prefers-reduced-motion:reduce){.site-nav .sn-play{transition:none}}
+@media print{.site-nav{display:none}}

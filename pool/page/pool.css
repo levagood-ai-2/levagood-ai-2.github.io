@@ -18,13 +18,6 @@ p{text-wrap:pretty}
 .btn.quiet{min-height:64px;padding:0 26px;border-radius:15px;font-size:24px;background:rgba(7,24,36,.66);box-shadow:inset 0 0 0 1px rgba(255,255,255,.22)}.btn.quiet:hover{background:rgba(7,24,36,.9)}
 .go{display:flex;flex-wrap:wrap;gap:12px}
 
-/* the bar up top, same as the game's page */
-.nav{position:fixed;inset:0 0 auto;z-index:30;display:flex;align-items:center;gap:clamp(16px,2.2vw,34px);padding:calc(9px + env(safe-area-inset-top,0px)) var(--g) 9px;color:#fff;background:rgba(7,26,38,.94);border:0}
-.logo{font:900 25px/1 "Inter Tight",system-ui,sans-serif;letter-spacing:-.04em;text-decoration:none;color:#fff;display:inline-flex;align-items:baseline;gap:.14em}.logo svg{height:.78em;width:auto}
-.nav .logo{margin-right:auto}
-.nav-links{display:flex;gap:clamp(16px,2.2vw,34px)}
-.nav-links a{font:700 20px/1 var(--disp);letter-spacing:.01em;text-decoration:none;padding:10px 0;opacity:.88}.nav-links a:hover,.nav-links [aria-current]{opacity:1}.nav-links [aria-current]{box-shadow:0 3px 0 var(--pink)}
-@media (max-width:860px){.nav-links{display:none}}
 
 /* ---------------- five lanes, one pool ---------------- */
 .eras{position:relative;isolation:isolate;height:100vh;height:100svh;min-height:620px;max-height:1180px;margin-top:0;overflow:hidden;background:#3bb0de;color:#fff;touch-action:pan-y}
@@ -136,7 +129,7 @@ p{text-wrap:pretty}
 .badge.locked{border:0;background:rgba(255,250,236,.62);box-shadow:none}.badge.locked .px-icon{filter:grayscale(1);opacity:.38}.badge.locked b{color:#3d3222}.badge.locked div span{color:#54452f}.badge.locked .b-pts{color:#54452f}
 .badge.new{box-shadow:0 0 0 4px var(--pink),0 8px 14px rgba(60,34,10,.35)}
 .badges .pin-h{order:1;grid-column:1/-1;margin:12px 0 -2px;font:800 clamp(24px,1.9vw,30px)/1 var(--disp);color:#3a220d}.badges .pin-h.old{order:3;margin-top:20px}
-.pins.short .badges{max-height:466px;overflow:hidden;-webkit-mask:linear-gradient(#000 76%,transparent);mask:linear-gradient(#000 76%,transparent)}
+.pins.short .badges{position:relative;max-height:466px;overflow:hidden;-webkit-mask:linear-gradient(#000 76%,transparent);mask:linear-gradient(#000 76%,transparent)}
 .see-all{display:flex;margin:18px auto 0;align-items:center;min-height:52px;padding:0 26px;border:0;border-radius:12px;background:#3a220d;color:#fff;font:800 24px/1 var(--disp);cursor:pointer}.see-all:hover{background:#231405}
 @media (max-width:620px){.badges{grid-template-columns:minmax(0,1fr)}.pins{border-width:10px;padding:16px 12px}}
 
@@ -173,7 +166,7 @@ p{text-wrap:pretty}
 @media (max-width:900px){.log-row{grid-template-columns:minmax(0,1fr)}.log-list{max-height:460px}}
 
 /* ---------------- the chat, dressed like the one in the game ---------------- */
-.lchat{transition:opacity .25s,translate .25s}.attop .lchat:not(.on){opacity:0;translate:0 20px;pointer-events:none}.attop .lchat:not(.on)>*{pointer-events:none;visibility:hidden}
+.lchat{transition:opacity .25s,translate .25s}:is(.attop,.atfoot) .lchat:not(.on){opacity:0;translate:0 20px;pointer-events:none}:is(.attop,.atfoot) .lchat:not(.on)>*{pointer-events:none;visibility:hidden}
 .lchat-open{border:0;border-radius:14px;background:var(--pink);color:#fff;font:800 21px/1 var(--disp);letter-spacing:.01em;box-shadow:0 10px 26px rgba(2,12,20,.4);padding:14px 20px}.lchat-open:hover{transform:none;background:var(--pink-d);box-shadow:0 10px 26px rgba(2,12,20,.4)}.lchat-open .lchat-heart path{fill:#fff}
 .lchat-panel{width:min(410px,calc(100vw - 32px));border:0;border-radius:18px;overflow:hidden;background:#0c2a3a;color:#fff;box-shadow:0 24px 60px rgba(2,12,20,.55)}
 .lchat-top{border:0;background:#0a2230;padding:12px 12px 12px 14px}.lchat-face{width:50px;height:50px;border:0;border-radius:12px;background:#8fd0ea url(../faces/leva.webp) 50% 18%/112% auto no-repeat;image-rendering:auto}
@@ -193,5 +186,3 @@ p{text-wrap:pretty}
 .film-btn{position:absolute;z-index:6;right:var(--g);bottom:calc(100% + 14px);min-height:40px;padding:0 15px;border:0;border-radius:10px;background:rgba(7,24,36,.55);color:#fff;font:700 18px/1 var(--disp);cursor:pointer}.film-btn:hover{background:rgba(7,24,36,.85)}.film-btn[hidden]{display:none}
 /* on a phone the board already says it's all free, so the names get the whole line */
 @media (max-width:560px){.rows em{display:none}.rows b{grid-column:2/span 2}}
-/* the chat button sits in this corner, so the last line of the page stays above it */
-footer.deep .deep-end{padding-bottom:66px}

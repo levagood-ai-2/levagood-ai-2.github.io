@@ -69,4 +69,5 @@
 
   // ---------------- the chat button waits until you're past the top, so it isn't sitting on the Play button ----------------
   if (E && window.IntersectionObserver) new IntersectionObserver(function(L){ document.body.classList.toggle('attop', L[0].intersectionRatio > 0.45); }, {threshold: [0, 0.45, 0.6]}).observe(E);
+  var foot = q('.deep-cols'); if (foot && window.IntersectionObserver) new IntersectionObserver(function(L){ document.body.classList.toggle('atfoot', L[0].isIntersecting); }, {rootMargin: '0px 0px -90px 0px'}).observe(foot);      // and it gets out of the way of the footer
 })();

@@ -4,9 +4,6 @@
   var calm = matchMedia('(prefers-reduced-motion: reduce)').matches, thrifty = !!(navigator.connection && navigator.connection.saveData);
   var seen = function(el, f, margin){ if (!el) return; if (!('IntersectionObserver' in window)) return f(true); new IntersectionObserver(function(es){ f(es[es.length - 1].isIntersecting); }, {rootMargin: margin || '0px'}).observe(el); };
 
-  // ---------------- the bar gets a floor once you leave the top ----------------
-  var nav = $('.nav'), solid = function(){ nav.classList.toggle('solid', scrollY > innerHeight * 0.6); }; addEventListener('scroll', solid, {passive: true}); solid();
-
   // ---------------- the film: it runs by itself unless you asked your device for less motion or less data ----------------
   (function(){
     var v = $('#film'), b = $('#film-btn'); if (!v || !v.canPlayType) return; var want = !calm && !thrifty, there = true, loaded = false;

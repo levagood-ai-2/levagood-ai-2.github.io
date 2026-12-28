@@ -2,6 +2,9 @@
 (function(){
   'use strict';
   var F = document.querySelector('footer.deep'), P = F && F.querySelector('.deep-pic'), H = new Date().getHours(), want = new URLSearchParams(location.search), t = want.get('time') || (H >= 7 && H < 20 ? 'day' : 'night');
+  // the page you're on
+  var page = function(p){ return p.split('/').pop().replace(/\.html$/, '') || 'index'; }, on = page(location.pathname);
+  if (F) [].forEach.call(F.querySelectorAll('.deep-cols li a'), function(a){ var h = a.getAttribute('href'); if (!/[#?:]/.test(h) && page(h) === on) a.setAttribute('aria-current', 'page'); });
   // the arcade in the guard shack still runs: index.html?play=1 starts it
   if (window.siStart && want.get('play') === '1' && !window.matchMedia('(pointer:coarse)').matches) setTimeout(window.siStart, 900);
   if (!P) return; var img = P.querySelector('img'), src = P.querySelector('source'), v = P.querySelector('video'), b = F.querySelector('.deep-stop'), calm = window.matchMedia('(prefers-reduced-motion: reduce)').matches, off = false, here = false, name = t === 'night' ? 'eve' : 'day', D = P.getAttribute('data-dir');

@@ -54,7 +54,7 @@ export function createPad(o){
     let go = false; if (!key){ dirWas = ''; } else if (dirWas === 'x'){ go = false; } else if (key !== dirWas){ dirWas = key; rep = 0.36; go = true; } else if ((rep -= dt) <= 0){ rep = 0.12; go = true; }
     if (go){ const t = box.id === 'title', range = cur && cur.type === 'range';
       if (t && dx){ rep = Math.max(rep, 0.3); o.who(dx); }
-      else if (t){ const L = ['#t-play', '#t-look', '#t-help', '.title-top a[href="pool.html"]', '[data-menu]'].map(s => box.querySelector(s)).filter(e => e && seen(e)), i = L.indexOf(cur); land(L[Math.max(0, Math.min(L.length - 1, (i < 0 ? 0 : i + dy)))]); }
+      else if (t){ const L = ['#t-play', '#t-look', '#t-help', '[data-menu]'].map(s => box.querySelector(s)).filter(e => e && seen(e)), i = L.indexOf(cur); land(L[Math.max(0, Math.min(L.length - 1, (i < 0 ? 0 : i + dy)))]); }
       else if (range && dx) slide(cur, dx);
       else { const e = cur && mine() ? toward(box, cur, dx, dy) : first(box); if (e){ auto = false; land(e); o.tick(); } else if (dy){ const s = scroller(box, cur || box); if (s) s.scrollBy({top: dy * 90, behavior: 'smooth'}); } } }
     if (Math.abs(ry) > 0.1 && box.id !== 'bigmap'){ const s = scroller(box, cur || box); if (s) s.scrollTop += ry * Math.abs(ry) * dt * 1500; }

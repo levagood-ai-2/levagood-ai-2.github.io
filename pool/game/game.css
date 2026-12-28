@@ -5,7 +5,7 @@
   --g:clamp(20px,4.6vw,76px);--v:clamp(72px,10vw,150px)
 }
 *{box-sizing:border-box}
-html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+html{-webkit-text-size-adjust:100%}@media (prefers-reduced-motion:no-preference){html:focus-within{scroll-behavior:smooth}}
 body{margin:0;background:var(--deep);color:var(--ink);font:600 18px/1.58 var(--font);-webkit-font-smoothing:antialiased;overflow-x:hidden}
 img{display:block;max-width:100%;height:auto}
 h1,h2,h3,p,ul,ol,dl,dd,figure{margin:0;padding:0}
@@ -28,14 +28,6 @@ a{color:inherit}
 .go{display:flex;flex-wrap:wrap;gap:12px}
 kbd{display:inline-grid;place-items:center;min-width:34px;height:34px;padding:0 9px;border-radius:5px;background:var(--tile);color:var(--tile-ink);box-shadow:inset 0 0 0 1.5px #d5cfbf,0 2px 0 rgba(0,0,0,.35);font:800 20px/1 var(--disp)}
 
-/* the bar up top */
-.nav{position:fixed;inset:0 0 auto;z-index:30;display:flex;align-items:center;gap:clamp(16px,2.2vw,34px);padding:calc(14px + env(safe-area-inset-top,0px)) var(--g) 14px;color:#fff;transition:background .25s,padding .25s}
-.nav.solid{background:rgba(7,26,38,.94);padding-top:calc(9px + env(safe-area-inset-top,0px));padding-bottom:9px}
-.logo{font:900 25px/1 "Inter Tight",system-ui,sans-serif;letter-spacing:-.04em;text-decoration:none;color:#fff;display:inline-flex;align-items:baseline;gap:.14em}.logo svg{height:.78em;width:auto}
-.nav .logo{margin-right:auto}
-.nav-links{display:flex;gap:clamp(16px,2.2vw,34px)}
-.nav-links a{font:700 20px/1 var(--disp);letter-spacing:.01em;text-decoration:none;padding:10px 0;opacity:.88}.nav-links a:hover,.nav-links [aria-current]{opacity:1}.nav-links [aria-current]{box-shadow:0 3px 0 var(--pink)}
-@media (max-width:860px){.nav-links{display:none}}
 
 /* the film */
 .hero{position:relative;isolation:isolate;min-height:640px;height:100vh;height:100svh;max-height:1240px;display:flex;align-items:flex-end;color:#fff;background:#123a56 url(hero.webp) 50% 50%/cover no-repeat}
